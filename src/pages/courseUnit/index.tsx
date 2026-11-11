@@ -1311,7 +1311,7 @@ function CourseUnitPage() {
                             Level
                           </TableHead>
                           <TableHead className="w-20 text-[11px] font-semibold uppercase tracking-wide text-black">
-                            GLS
+                            GLH
                           </TableHead>
                           <TableHead className="w-20 text-[11px] font-semibold uppercase tracking-wide text-black">
                             Credit
@@ -2047,7 +2047,7 @@ function CourseUnitPage() {
                 />
               </div>
               <div className="space-y-1.5">
-                <Label className="text-xs">GLS *</Label>
+                <Label className="text-xs">GLH *</Label>
                 <Input
                   value={gls}
                   onChange={(e) => setGls(e.target.value)}
