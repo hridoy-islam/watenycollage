@@ -17,7 +17,8 @@ export function ProfilePictureStep({
   defaultValues,
   onSaveAndContinue,
   setCurrentStep,
-  refreshData
+  refreshData,
+  saveAndLogout
 }) {
   const [profilePictureUrl, setProfilePictureUrl] = useState<string | null>(
     defaultValues?.image || null
@@ -92,7 +93,7 @@ const isValidImageUrl = (url) => {
 
         <Button
           variant="default"
-          className="bg-watney text-white hover:bg-watney/90 w-full sm:w-auto"
+                  className="bg-watney  text-lg text-white hover:bg-watney/90"
           onClick={() => setUploadOpen(true)}
         >
           Upload Image
@@ -131,12 +132,15 @@ const isValidImageUrl = (url) => {
     </div>
 
     <div className="flex flex-col sm:flex-row justify-end gap-2 pt-4">
+
+
+
       <Button
         onClick={handleNext}
-        className="bg-watney text-white hover:bg-watney/90 w-full sm:w-auto"
+                  className="bg-watney  text-white hover:bg-watney/90"
         disabled={!isValidImageUrl(profilePictureUrl)}
       >
-        Next
+        Save And Next
       </Button>
     </div>
 

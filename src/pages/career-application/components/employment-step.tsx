@@ -10,7 +10,6 @@ import {
   FormControl,
   FormMessage
 } from '@/components/ui/form';
-
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -24,15 +23,23 @@ import { Textarea } from '@/components/ui/textarea';
 import { CustomDatePicker } from '@/components/shared/CustomDatePicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import Select from 'react-select';
+import moment from 'moment';
+import { HelperTooltip } from '@/helper/HelperTooltip';
+import { DATE_FORMAT } from '@/lib/date-utils';
 
-// Zod Schema for Employment Form
-const employmentSchema = z
+// Helper function to calculate months between dates
+const monthsBetween = (a: Date, b: Date) =>
+  moment(b).startOf('day').diff(moment(a).startOf('day'), 'months', true);
+
+// Employment schema with gap validation
+export const employmentSchema = z
   .object({
-    isEmployed: z.string(),
-    hasPreviousEmployment: z.string(),
+    isEmployed: z.string().min(1, 'Please select an option'),
+    hasPreviousEmployment: z.string().min(1, 'Please select an option'),
     currentEmployment: z
       .object({
         employer: z.string().optional(),
+        employerAddress: z.string().optional(),
         jobTitle: z.string().optional(),
         startDate: z.date().nullable().optional(),
         employmentType: z.string().optional(),
@@ -42,23 +49,23 @@ const employmentSchema = z
     previousEmployments: z
       .array(
         z.object({
-          employer: z.string({ required_error: 'Employer is required.' }),
-          jobTitle: z.string({ required_error: 'Job title is required.' }),
+          employer: z.string().optional(),
+          employerAddress: z.string().optional(),
+          jobTitle: z.string().optional(),
           startDate: z.date().nullable().optional(),
           endDate: z.date().nullable().optional(),
-          reasonForLeaving: z.string(),
-          responsibilities: z.string()
+          reasonForLeaving: z.string().optional(),
+          responsibilities: z.string().optional(),
+          hasEmploymentGaps: z.string().optional(),
+          employmentGapsExplanation: z.string().optional()
         })
       )
-      .optional(),
-    hasEmploymentGaps: z.string().optional(),
-    employmentGapsExplanation: z.string().optional()
+      .optional()
   })
   .superRefine((data, ctx) => {
-    // Validate current employment if employed
+    // ✅ Current employment validation
     if (data.isEmployed === 'yes') {
       const current = data.currentEmployment;
-
       if (!current) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
@@ -68,26 +75,51 @@ const employmentSchema = z
         return;
       }
 
-      const requiredFields: Array<keyof typeof current> = [
-        'employer',
-        'jobTitle',
-        'startDate',
-        'employmentType',
-        'responsibilities'
-      ];
-
-      requiredFields.forEach((field) => {
-        if (!current[field]) {
-          ctx.addIssue({
-            code: z.ZodIssueCode.custom,
-            message: `${field.charAt(0).toUpperCase() + field.slice(1)} is required.`,
-            path: ['currentEmployment', field]
-          });
-        }
-      });
+      if (!current.employer?.trim()) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: 'Employer name is required.',
+          path: ['currentEmployment', 'employer']
+        });
+      }
+      if (!current.employerAddress?.trim()) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: 'Employer address is required.',
+          path: ['currentEmployment', 'employerAddress']
+        });
+      }
+      if (!current.jobTitle?.trim()) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: 'Job title is required.',
+          path: ['currentEmployment', 'jobTitle']
+        });
+      }
+      if (!(current.startDate instanceof Date)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: 'Start date is required.',
+          path: ['currentEmployment', 'startDate']
+        });
+      }
+      if (!current.employmentType?.trim()) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: 'Employment type is required.',
+          path: ['currentEmployment', 'employmentType']
+        });
+      }
+      if (!current.responsibilities?.trim()) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: 'Responsibilities are required.',
+          path: ['currentEmployment', 'responsibilities']
+        });
+      }
     }
 
-    // Validate previous employment if applicable
+    // ✅ Previous employment validation
     if (data.hasPreviousEmployment === 'yes') {
       if (!data.previousEmployments?.length) {
         ctx.addIssue({
@@ -99,51 +131,191 @@ const employmentSchema = z
       }
 
       data.previousEmployments.forEach((job, index) => {
-        const requiredFields: Array<keyof typeof job> = [
-          'employer',
-          'jobTitle',
-          'startDate',
-          'endDate',
-          'reasonForLeaving',
-          'responsibilities'
-        ];
-
-        requiredFields.forEach((field) => {
-          if (
-            (typeof job[field] === 'string' && !job[field]?.trim()) ||
-            ((field === 'startDate' || field === 'endDate') &&
-              !(job[field] instanceof Date))
-          ) {
+        if (!job.employer?.trim()) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: 'Employer name is required.',
+            path: ['previousEmployments', index, 'employer']
+          });
+        }
+        if (!job.employerAddress?.trim()) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: 'Employer address is required.',
+            path: ['previousEmployments', index, 'employerAddress']
+          });
+        }
+        if (!job.jobTitle?.trim()) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: 'Job title is required.',
+            path: ['previousEmployments', index, 'jobTitle']
+          });
+        }
+        if (!(job.startDate instanceof Date)) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: 'Start date is required.',
+            path: ['previousEmployments', index, 'startDate']
+          });
+        }
+        if (!(job.endDate instanceof Date)) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: 'End date is required.',
+            path: ['previousEmployments', index, 'endDate']
+          });
+        }
+        if (!job.reasonForLeaving?.trim()) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: 'Reason for leaving is required.',
+            path: ['previousEmployments', index, 'reasonForLeaving']
+          });
+        }
+        if (!job.responsibilities?.trim()) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: 'Responsibilities are required.',
+            path: ['previousEmployments', index, 'responsibilities']
+          });
+        }
+        if (!job.hasEmploymentGaps?.trim()) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: 'Please select if there were employment gaps.',
+            path: ['previousEmployments', index, 'hasEmploymentGaps']
+          });
+        }
+        if (
+          job.hasEmploymentGaps === 'yes' &&
+          !job.employmentGapsExplanation?.trim()
+        ) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: 'Explanation for employment gaps is required.',
+            path: ['previousEmployments', index, 'employmentGapsExplanation']
+          });
+        }
+        // ✅ Start must be before end
+        if (job.startDate instanceof Date && job.endDate instanceof Date) {
+          if (!moment(job.startDate).isBefore(moment(job.endDate))) {
             ctx.addIssue({
               code: z.ZodIssueCode.custom,
-              message: `${field.charAt(0).toUpperCase() + field.slice(1)} is required.`,
-              path: ['previousEmployments', index, field]
+              message: 'Start date must be before end date.',
+              path: ['previousEmployments', index, 'endDate']
             });
           }
-        });
+        }
       });
-    }
 
-    if (
-      data.hasPreviousEmployment === 'yes' &&
-      !data.hasEmploymentGaps?.trim()
-    ) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        message: 'Please specify if there were employment gaps.',
-        path: ['hasEmploymentGaps']
-      });
-    }
+      // ✅ Gap validation logic
+      const datedJobs = (data.previousEmployments || [])
+        .map((job, idx) => ({ ...job, originalIndex: idx }))
+        .filter(
+          (j) => j.startDate instanceof Date && j.endDate instanceof Date
+        );
 
-    if (
-      data.hasEmploymentGaps === 'yes' &&
-      !data.employmentGapsExplanation?.trim()
-    ) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        message: 'Explanation for employment gaps is required.',
-        path: ['employmentGapsExplanation']
-      });
+      if (datedJobs.length > 0) {
+        // Sort jobs by start date
+        const sorted = [...datedJobs].sort((a, b) =>
+          moment(a.startDate).isBefore(moment(b.startDate)) ? -1 : 1
+        );
+
+        // 1️⃣ Gaps between previous jobs
+        for (let i = 1; i < sorted.length; i++) {
+          const earlier = sorted[i - 1];
+          const later = sorted[i];
+
+          const endM = moment(earlier.endDate).startOf('day');
+          const startM = moment(later.startDate).startOf('day');
+
+          if (endM.isBefore(startM)) {
+            const gapMonths = monthsBetween(
+              earlier.endDate as Date,
+              later.startDate as Date
+            );
+
+            if (gapMonths > 1 && earlier.hasEmploymentGaps !== 'yes') {
+              ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: `Gap of ${gapMonths.toFixed(
+                  1
+                )} months detected between jobs (ended ${endM.format(DATE_FORMAT)} → started ${startM.format(DATE_FORMAT)}). You must select 'Yes' for employment gaps.`,
+                path: [
+                  'previousEmployments',
+                  earlier.originalIndex,
+                  'hasEmploymentGaps'
+                ]
+              });
+            }
+          }
+        }
+
+        // 2️⃣ Gap between most recent job and current job
+        if (
+          data.isEmployed === 'yes' &&
+          data.currentEmployment?.startDate instanceof Date
+        ) {
+          const mostRecent = sorted.reduce((latest, cur) =>
+            moment(cur.endDate).isAfter(moment(latest.endDate)) ? cur : latest
+          );
+
+          const lastEnd = moment(mostRecent.endDate).startOf('day');
+          const currentStart = moment(data.currentEmployment.startDate).startOf(
+            'day'
+          );
+
+          if (lastEnd.isBefore(currentStart)) {
+            const gapMonths = monthsBetween(
+              mostRecent.endDate as Date,
+              data.currentEmployment.startDate as Date
+            );
+
+            if (gapMonths > 1 && mostRecent.hasEmploymentGaps !== 'yes') {
+              ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: `Gap of ${gapMonths.toFixed(
+                  1
+                )} months detected between your last job (ended ${lastEnd.format(DATE_FORMAT)}) and your current job (started ${currentStart.format(DATE_FORMAT)}). You must select 'Yes' for employment gaps.`,
+                path: [
+                  'previousEmployments',
+                  mostRecent.originalIndex,
+                  'hasEmploymentGaps'
+                ]
+              });
+            }
+          }
+        }
+
+        // 3️⃣ Gap from most recent job to today (if unemployed)
+        if (data.isEmployed === 'no') {
+          const mostRecent = sorted.reduce((latest, cur) =>
+            moment(cur.endDate).isAfter(moment(latest.endDate)) ? cur : latest
+          );
+
+          const lastEnd = moment(mostRecent.endDate).startOf('day');
+          const today = moment().startOf('day');
+
+          const gapMonths = monthsBetween(
+            mostRecent.endDate as Date,
+            today.toDate()
+          );
+          if (gapMonths > 1 && mostRecent.hasEmploymentGaps !== 'yes') {
+            ctx.addIssue({
+              code: z.ZodIssueCode.custom,
+              message: `Gap of ${gapMonths.toFixed(
+                1
+              )} months detected since your last job (ended ${lastEnd.format(DATE_FORMAT)}). You must select 'Yes' for employment gaps.`,
+              path: [
+                'previousEmployments',
+                mostRecent.originalIndex,
+                'hasEmploymentGaps'
+              ]
+            });
+          }
+        }
+      }
     }
   });
 
@@ -152,15 +324,15 @@ type EmploymentData = z.infer<typeof employmentSchema>;
 export function EmploymentStep({
   defaultValues,
   onSaveAndContinue,
-  setCurrentStep
+  setCurrentStep,
+  saveAndLogout
 }: any) {
   const form = useForm<EmploymentData>({
     resolver: zodResolver(employmentSchema),
     defaultValues: defaultValues || {
       isEmployed: '',
       hasPreviousEmployment: '',
-      previousEmployments: [],
-      hasEmploymentGaps: ''
+      previousEmployments: []
     }
   });
 
@@ -175,7 +347,7 @@ export function EmploymentStep({
             : undefined
         },
         previousEmployments:
-          defaultValues.previousEmployments?.map((employment) => ({
+          defaultValues.previousEmployments?.map((employment: any) => ({
             ...employment,
             startDate: employment.startDate
               ? new Date(employment.startDate)
@@ -188,13 +360,12 @@ export function EmploymentStep({
     }
   }, [defaultValues, form]);
 
-  const { fields, append } = useFieldArray({
+  const { fields, append, remove } = useFieldArray({
     control: form.control,
     name: 'previousEmployments'
   });
 
   const watchIsEmployed = form.watch('isEmployed');
-  const watchHasGaps = form.watch('hasEmploymentGaps');
 
   const onSubmit = (data: EmploymentData) => {
     onSaveAndContinue(data);
@@ -209,17 +380,18 @@ export function EmploymentStep({
     setShowFullForm(true);
   };
 
-  const currentlyEmployed = form.watch('isEmployed');
-
   useEffect(() => {
     if (form.watch('hasPreviousEmployment') === 'yes' && fields.length === 0) {
       append({
         employer: '',
+        employerAddress: '',
         jobTitle: '',
         startDate: undefined,
         endDate: undefined,
         reasonForLeaving: '',
-        responsibilities: ''
+        responsibilities: '',
+        hasEmploymentGaps: '',
+        employmentGapsExplanation: ''
       });
     }
   }, [form.watch('hasPreviousEmployment')]);
@@ -238,11 +410,6 @@ export function EmploymentStep({
     { value: 'Freelance', label: 'Freelance' }
   ];
 
-  const contactPermissionOptions = [
-    { value: 'yes', label: 'Yes' },
-    { value: 'no', label: 'No' }
-  ];
-
   const previousEmploymentOptions = [
     { value: 'yes', label: 'Yes' },
     { value: 'no', label: 'No' }
@@ -254,20 +421,20 @@ export function EmploymentStep({
   ];
 
   function handleBack() {
-    setCurrentStep(4);
+    setCurrentStep(7);
   }
 
   return (
-    <Card className="border-none shadow-none ">
+    <Card className="border-none shadow-none">
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)}>
-          <div className="space-y-8 ">
+          <div className="space-y-8">
             <div>
               <CardHeader>
                 <CardTitle className="text-2xl font-semibold">
                   Employment History
                 </CardTitle>
-                <CardDescription>
+                <CardDescription className="text-lg">
                   Please provide your current and previous employment details.
                   This information helps us understand your experience and
                   assess your application more accurately.
@@ -279,9 +446,12 @@ export function EmploymentStep({
                   name="isEmployed"
                   render={({ field }) => (
                     <FormItem className="max-w-md">
-                      <FormLabel>
-                        Are you currently employed?{' '}
-                        <span className="text-red-500">*</span>
+                      <FormLabel className="text-lg font-medium">
+                        <div>
+                          Are you currently employed?{' '}
+                          <span className="text-red-500">*</span>
+                        </div>
+                        <HelperTooltip text="Select 'Yes' if you are employed at the moment, otherwise select 'No'." />
                       </FormLabel>
 
                       <Select
@@ -297,12 +467,25 @@ export function EmploymentStep({
                           field.onChange(option ? option.value : '');
                           handleEmploymentStatusChange(option?.value);
                         }}
-                        className="text-sm"
+                        className="text-lg"
+                        styles={{
+                          control: (base) => ({
+                            ...base,
+                            height: '3rem',
+                            borderRadius: '16px',
+                            fontSize: '1.125rem'
+                          }),
+                          placeholder: (base) => ({
+                            ...base,
+                            fontSize: '1.125rem'
+                          }),
+                          singleValue: (base) => ({
+                            ...base,
+                            fontSize: '1.125rem'
+                          }),
+                          input: (base) => ({ ...base, fontSize: '1.125rem' })
+                        }}
                       />
-
-                      <p className="text-xs text-gray-400">
-                        Select "Yes" if you are employed at the moment.
-                      </p>
 
                       <FormMessage />
                     </FormItem>
@@ -312,7 +495,7 @@ export function EmploymentStep({
                 <>
                   {/* Current Employment Section */}
                   {watchIsEmployed === 'yes' && (
-                    <div className="rounded-lg border border-gray-200  p-6 shadow-sm">
+                    <div className="rounded-lg border border-gray-200 p-6 shadow-sm">
                       <h3 className="mb-4 text-xl font-medium">
                         Current Employment
                       </h3>
@@ -323,21 +506,45 @@ export function EmploymentStep({
                           control={form.control}
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel>
-                                Employer Name{' '}
-                                <span className="text-red-500">*</span>
+                              <FormLabel className="text-watney">
+                                <div>
+                                  Employer Name{' '}
+                                  <span className="text-red-500">*</span>
+                                </div>
+                                <HelperTooltip text="Enter the name of your current company or organization. Example: NHS Trust." />
                               </FormLabel>
                               <FormControl>
                                 <Input
                                   {...field}
                                   placeholder="Company Name"
-                                  className="!placeholder:text-gray-400   placeholder:text-xs  placeholder:text-gray-400"
+                                  className=" !placeholder:text-gray-400"
                                 />
                               </FormControl>
-                              <p className="text-xs  text-gray-400">
-                                Enter the name of your current employer (e.g.,
-                                NHS Trust){' '}
-                              </p>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+
+                        {/* Employer Address */}
+                        <FormField
+                          name="currentEmployment.employerAddress"
+                          control={form.control}
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel className="text-watney">
+                                <div>
+                                  Employer Address{' '}
+                                  <span className="text-red-500">*</span>
+                                </div>
+                                <HelperTooltip text="Enter the full address of your current employer." />
+                              </FormLabel>
+                              <FormControl>
+                                <Input
+                                  {...field}
+                                  placeholder="Employer Address"
+                                  className=" !placeholder:text-gray-400"
+                                />
+                              </FormControl>
                               <FormMessage />
                             </FormItem>
                           )}
@@ -349,21 +556,20 @@ export function EmploymentStep({
                           control={form.control}
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel>
-                                Job Position{' '}
-                                <span className="text-red-500">*</span>
+                              <FormLabel className="text-watney">
+                                <div>
+                                  Job Position{' '}
+                                  <span className="text-red-500">*</span>
+                                </div>
+                                <HelperTooltip text="State your current job title. Example: Support Worker." />
                               </FormLabel>
                               <FormControl>
                                 <Input
                                   {...field}
                                   placeholder="Position"
-                                  className="!placeholder:text-gray-400   placeholder:text-xs  placeholder:text-gray-400"
+                                  className=" !placeholder:text-gray-400"
                                 />
                               </FormControl>
-                              <p className="text-xs  text-gray-400">
-                                State your current job title (e.g., Support
-                                Worker)
-                              </p>
                               <FormMessage />
                             </FormItem>
                           )}
@@ -377,41 +583,42 @@ export function EmploymentStep({
                             const selectedDate = field.value
                               ? new Date(field.value)
                               : null;
-
                             return (
                               <FormItem>
-                                <FormLabel>
-                                  Start Date (MM/DD/YYYY){' '}
-                                  <span className="text-red-500">*</span>
+                                <FormLabel className="text-watney">
+                                  <div>
+                                    Start Date (DD-MM-YYYY){' '}
+                                    <span className="text-red-500">*</span>
+                                  </div>
+                                  <HelperTooltip text="Select the date you started this position. Format: DD-MM-YYYY. Example: 11-01-2000." />
                                 </FormLabel>
                                 <FormControl>
                                   <CustomDatePicker
                                     selected={selectedDate}
                                     onChange={(date) => field.onChange(date)}
                                     placeholder="Employment Start Date"
-                                    
+                                    className=" w-full text-lg"
                                   />
                                 </FormControl>
-                                <p className="text-xs  text-gray-400">
-                                  Select the date you started this position(e.g.
-                                  11/01/2000)
-                                </p>
                                 <FormMessage />
                               </FormItem>
                             );
                           }}
                         />
 
+                        {/* Employment Type */}
                         <FormField
                           name="currentEmployment.employmentType"
                           control={form.control}
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel>
-                                Employment Type{' '}
-                                <span className="text-red-500">*</span>
+                              <FormLabel className="text-watney">
+                                <div>
+                                  Employment Type{' '}
+                                  <span className="text-red-500">*</span>
+                                </div>
+                                <HelperTooltip text="Choose your employment type: Full-Time, Part-Time, Contract, or Freelance." />
                               </FormLabel>
-
                               <FormControl>
                                 <Select
                                   options={employmentTypeOptions}
@@ -425,15 +632,17 @@ export function EmploymentStep({
                                   onChange={(option) =>
                                     field.onChange(option ? option.value : '')
                                   }
-                                  className="text-sm"
+                                  className="text-lg"
+                                  styles={{
+                                    control: (base) => ({
+                                      ...base,
+                                      height: '3rem',
+                                      borderRadius: '16px',
+                                      fontSize: '1.125rem'
+                                    })
+                                  }}
                                 />
                               </FormControl>
-
-                              <p className="mt-1 text-xs text-gray-400">
-                                Select from options: Full-Time, Part-Time,
-                                Contract, Freelance
-                              </p>
-
                               <FormMessage />
                             </FormItem>
                           )}
@@ -445,20 +654,20 @@ export function EmploymentStep({
                           control={form.control}
                           render={({ field }) => (
                             <FormItem className="sm:col-span-2 lg:col-span-3">
-                              <FormLabel>
-                                Main Responsibilities{' '}
-                                <span className="text-red-500">*</span>
+                              <FormLabel className="text-watney">
+                                <div>
+                                  Main Responsibilities{' '}
+                                  <span className="text-red-500">*</span>
+                                </div>
+                                <HelperTooltip text="Briefly describe the key responsibilities and duties of your current role." />
                               </FormLabel>
                               <FormControl>
                                 <Textarea
                                   {...field}
-                                  className="!placeholder:text-gray-400 min-h-[80px] border border-gray-200   placeholder:text-xs  placeholder:text-gray-400"
+                                  className="min-h-[100px] resize-none border border-gray-200 p-4 text-lg"
                                   placeholder="Job Duties"
                                 />
                               </FormControl>
-                              <p className="mt-1 text-xs text-gray-400">
-                                Briefly describe your key responsibilities{' '}
-                              </p>
                               <FormMessage />
                             </FormItem>
                           )}
@@ -473,11 +682,13 @@ export function EmploymentStep({
                       control={form.control}
                       render={({ field }) => (
                         <FormItem className="mt-4">
-                          <FormLabel>
-                            Do you have previous employment history?{' '}
-                            <span className="text-red-500">*</span>
+                          <FormLabel className="text-lg font-medium">
+                            <div>
+                              Do you have previous employment history?{' '}
+                              <span className="text-red-500">*</span>
+                            </div>
+                            <HelperTooltip text="Select 'Yes' if you have held previous jobs, otherwise select 'No'." />
                           </FormLabel>
-
                           <FormControl>
                             <Select
                               options={previousEmploymentOptions}
@@ -491,15 +702,17 @@ export function EmploymentStep({
                               onChange={(option) =>
                                 field.onChange(option ? option.value : '')
                               }
-                              className="text-sm"
+                              className="text-lg"
+                              styles={{
+                                control: (base) => ({
+                                  ...base,
+                                  height: '3rem',
+                                  borderRadius: '16px',
+                                  fontSize: '1.125rem'
+                                })
+                              }}
                             />
                           </FormControl>
-
-                          <p className="mt-1 text-xs text-gray-400">
-                            List any previous jobs you've held. Include job
-                            title, employer, dates, and responsibilities.
-                          </p>
-
                           <FormMessage />
                         </FormItem>
                       )}
@@ -515,7 +728,7 @@ export function EmploymentStep({
                       {fields.map((fieldItem, index) => (
                         <div
                           key={fieldItem.id}
-                          className="mb-6 rounded-md border border-gray-200 p-4 shadow-sm"
+                          className="mb-6 rounded-lg border border-gray-200 p-6 shadow-sm"
                         >
                           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                             {/* Employer */}
@@ -524,20 +737,45 @@ export function EmploymentStep({
                               control={form.control}
                               render={({ field }) => (
                                 <FormItem>
-                                  <FormLabel>
-                                    Employer Name{' '}
-                                    <span className="text-red-500">*</span>
+                                  <FormLabel className="text-watney">
+                                    <div>
+                                      Employer Name{' '}
+                                      <span className="text-red-500">*</span>
+                                    </div>
+                                    <HelperTooltip text="Enter the name of the company or organization for your previous role." />
                                   </FormLabel>
                                   <FormControl>
                                     <Input
                                       {...field}
                                       placeholder="Company Name"
+                                      className=""
                                     />
                                   </FormControl>
-                                  <p className="text-xs  text-gray-400">
-                                    Enter the name of your current employer
-                                    (e.g., NHS Trust){' '}
-                                  </p>
+                                  <FormMessage />
+                                </FormItem>
+                              )}
+                            />
+
+                            {/* Employer Address */}
+                            <FormField
+                              name={`previousEmployments.${index}.employerAddress`}
+                              control={form.control}
+                              render={({ field }) => (
+                                <FormItem>
+                                  <FormLabel className="text-watney">
+                                    <div>
+                                      Employer Address{' '}
+                                      <span className="text-red-500">*</span>
+                                    </div>
+                                    <HelperTooltip text="Enter the full address of your previous employer." />
+                                  </FormLabel>
+                                  <FormControl>
+                                    <Input
+                                      {...field}
+                                      placeholder="Employer Address"
+                                      className=""
+                                    />
+                                  </FormControl>
                                   <FormMessage />
                                 </FormItem>
                               )}
@@ -549,17 +787,20 @@ export function EmploymentStep({
                               control={form.control}
                               render={({ field }) => (
                                 <FormItem>
-                                  <FormLabel>
-                                    Job position{' '}
-                                    <span className="text-red-500">*</span>
+                                  <FormLabel className="text-watney">
+                                    <div>
+                                      Job Position{' '}
+                                      <span className="text-red-500">*</span>
+                                    </div>
+                                    <HelperTooltip text="State your job title in your previous role. Example: Support Worker." />
                                   </FormLabel>
                                   <FormControl>
-                                    <Input {...field} placeholder="Position" />
+                                    <Input
+                                      {...field}
+                                      placeholder="Position"
+                                      className=""
+                                    />
                                   </FormControl>
-                                  <p className="text-xs  text-gray-400">
-                                    State your current job title (e.g., Support
-                                    Worker)
-                                  </p>
                                   <FormMessage />
                                 </FormItem>
                               )}
@@ -573,12 +814,14 @@ export function EmploymentStep({
                                 const selectedDate = field.value
                                   ? new Date(field.value)
                                   : null;
-
                                 return (
                                   <FormItem>
-                                    <FormLabel>
-                                      Start Date (MM/DD/YYYY){' '}
-                                      <span className="text-red-500">*</span>
+                                    <FormLabel className="text-watney">
+                                      <div>
+                                        Start Date (DD-MM-YYYY){' '}
+                                        <span className="text-red-500">*</span>
+                                      </div>
+                                      <HelperTooltip text="Select the date you started this previous job. Format: DD-MM-YYYY." />
                                     </FormLabel>
                                     <FormControl>
                                       <CustomDatePicker
@@ -587,13 +830,10 @@ export function EmploymentStep({
                                           field.onChange(date)
                                         }
                                         placeholder="Employment Start Date"
-                                         futureDate={true}
+                                        futureDate={true}
+                                        className=" w-full text-lg"
                                       />
                                     </FormControl>
-                                    <p className="text-xs  text-gray-400">
-                                      Select the date you started this position
-                                      (e.g. 11/01/2000)
-                                    </p>{' '}
                                     <FormMessage />
                                   </FormItem>
                                 );
@@ -608,12 +848,14 @@ export function EmploymentStep({
                                 const selectedDate = field.value
                                   ? new Date(field.value)
                                   : null;
-
                                 return (
                                   <FormItem>
-                                    <FormLabel>
-                                      End Date (MM/DD/YYYY){' '}
-                                      <span className="text-red-500">*</span>
+                                    <FormLabel className="text-watney">
+                                      <div>
+                                        End Date (DD-MM-YYYY){' '}
+                                        <span className="text-red-500">*</span>
+                                      </div>
+                                      <HelperTooltip text="Select the date you ended this previous job. Format: DD-MM-YYYY." />
                                     </FormLabel>
                                     <FormControl>
                                       <CustomDatePicker
@@ -622,12 +864,10 @@ export function EmploymentStep({
                                           field.onChange(date)
                                         }
                                         placeholder="Employment End Date"
-                                         futureDate={true}
+                          futureDate={true}
+                                        className=" w-full text-lg"
                                       />
                                     </FormControl>
-                                    <p className="mt-1 text-xs text-gray-400">
-                                      Select the end date (e.g. 11/01/2000)
-                                    </p>
                                     <FormMessage />
                                   </FormItem>
                                 );
@@ -640,19 +880,20 @@ export function EmploymentStep({
                               control={form.control}
                               render={({ field }) => (
                                 <FormItem>
-                                  <FormLabel>
-                                    Reason for Leaving{' '}
-                                    <span className="text-red-500">*</span>
+                                  <FormLabel className="text-watney">
+                                    <div>
+                                      Reason for Leaving{' '}
+                                      <span className="text-red-500">*</span>
+                                    </div>
+                                    <HelperTooltip text="Provide the reason for leaving this previous role. Example: Career change, relocation." />
                                   </FormLabel>
                                   <FormControl>
                                     <Input
                                       {...field}
                                       placeholder="Enter the reason"
+                                      className=""
                                     />
                                   </FormControl>
-                                  <p className="mt-1 text-xs text-gray-400">
-                                    Reason for Leaving the Position
-                                  </p>
                                   <FormMessage />
                                 </FormItem>
                               )}
@@ -663,26 +904,107 @@ export function EmploymentStep({
                               name={`previousEmployments.${index}.responsibilities`}
                               control={form.control}
                               render={({ field }) => (
-                                <FormItem className="sm:col-span-2 lg:col-span-3 ">
-                                  <FormLabel>
-                                    Main Responsibilities{' '}
-                                    <span className="text-red-500">*</span>
+                                <FormItem className="sm:col-span-2 lg:col-span-3">
+                                  <FormLabel className="text-watney">
+                                    <div>
+                                      Main Responsibilities{' '}
+                                      <span className="text-red-500">*</span>
+                                    </div>
+                                    <HelperTooltip text="Briefly describe the key responsibilities and duties of your previous role." />
                                   </FormLabel>
                                   <FormControl>
                                     <Textarea
                                       {...field}
-                                      className="min-h-[80px] border border-gray-200"
+                                      className="min-h-[100px] resize-none border border-gray-200 p-4 text-lg"
                                       placeholder="Job Duties"
                                     />
                                   </FormControl>
-                                  <p className="mt-1 text-xs text-gray-400">
-                                    Briefly describe your key responsibilities{' '}
-                                  </p>
                                   <FormMessage />
                                 </FormItem>
                               )}
                             />
+
+                            {/* Employment Gaps */}
+                            <FormField
+                              name={`previousEmployments.${index}.hasEmploymentGaps`}
+                              control={form.control}
+                              render={({ field }) => (
+                                <FormItem className="max-w-md">
+                                  <FormLabel className="text-watney">
+                                    <div>
+                                      Any gaps of more than 1 month after this
+                                      role?{' '}
+                                      <span className="text-red-500">*</span>
+                                    </div>
+                                    <HelperTooltip text="Indicate if there were employment gaps of more than 1 month after this role." />
+                                  </FormLabel>
+                                  <Select
+                                    options={employmentGapOptions}
+                                    placeholder="Select"
+                                    isClearable
+                                    value={
+                                      employmentGapOptions.find(
+                                        (option) => option.value === field.value
+                                      ) || null
+                                    }
+                                    onChange={(option) =>
+                                      field.onChange(option ? option.value : '')
+                                    }
+                                    className="text-lg"
+                                    styles={{
+                                      control: (base) => ({
+                                        ...base,
+                                        height: '3rem',
+                                        borderRadius: '16px',
+                                        fontSize: '1.125rem'
+                                      })
+                                    }}
+                                  />
+                                  <FormMessage />
+                                </FormItem>
+                              )}
+                            />
+
+                            {/* Explanation if gaps = yes */}
+                            {form.watch(
+                              `previousEmployments.${index}.hasEmploymentGaps`
+                            ) === 'yes' && (
+                              <FormField
+                                name={`previousEmployments.${index}.employmentGapsExplanation`}
+                                control={form.control}
+                                render={({ field }) => (
+                                  <FormItem className="sm:col-span-2 lg:col-span-3">
+                                    <FormLabel className="text-watney">
+                                      <div>
+                                        Please explain the reason{' '}
+                                        <span className="text-red-500">*</span>
+                                      </div>
+                                      <HelperTooltip text="If there were employment gaps, briefly explain the reason. Example: study break, health, relocation." />
+                                    </FormLabel>
+                                    <FormControl>
+                                      <Textarea
+                                        {...field}
+                                        className="min-h-[100px]  resize-none border border-gray-200 p-4 text-lg"
+                                        placeholder="Explanation for gaps after this employment"
+                                      />
+                                    </FormControl>
+                                    <FormMessage />
+                                  </FormItem>
+                                )}
+                              />
+                            )}
                           </div>
+
+                          {fields.length > 1 && (
+                            <Button
+                              type="button"
+                              variant="destructive"
+                              onClick={() => remove(index)}
+                              className="mt-4  text-lg"
+                            >
+                              Remove This Experience
+                            </Button>
+                          )}
                         </div>
                       ))}
 
@@ -692,129 +1014,46 @@ export function EmploymentStep({
                         onClick={() =>
                           append({
                             employer: '',
+                            employerAddress: '',
                             jobTitle: '',
                             startDate: undefined,
                             endDate: undefined,
                             reasonForLeaving: '',
                             responsibilities: '',
+                            hasEmploymentGaps: '',
+                            employmentGapsExplanation: ''
                           })
                         }
-                        className="bg-watney text-white hover:bg-watney/90"
+                        className=" bg-watney text-lg text-white hover:bg-watney/90"
                       >
-                        Add More Experiance
+                        Add More Experience
                       </Button>
                     </div>
                   )}
 
-                  {form.watch('hasPreviousEmployment') === 'yes' && (
-                    <>
-                      <FormField
-                        control={form.control}
-                        name="hasEmploymentGaps"
-                        render={({ field }) => (
-                          <FormItem className="max-w-md">
-                            <FormLabel>
-                              Any gaps of more than 1 month in the last 5 years?{' '}
-                              <span className="text-red-500">*</span>
-                            </FormLabel>
-
-                            <Select
-                              options={employmentGapOptions}
-                              placeholder="Select"
-                              isClearable
-                              value={
-                                employmentGapOptions.find(
-                                  (option) => option.value === field.value
-                                ) || null
-                              }
-                              onChange={(option) =>
-                                field.onChange(option ? option.value : '')
-                              }
-                              className="text-sm"
-                            />
-
-                            <p className="mt-1 text-xs text-gray-400">
-                              Have you had any periods of 1 month or more
-                              without employment in the past 5 years?
-                            </p>
-
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-
-                      {watchHasGaps === 'yes' && (
-                        <FormField
-                          name="employmentGapsExplanation"
-                          control={form.control}
-                          render={({ field }) => (
-                            <FormItem className="">
-                              <FormLabel>
-                                Please explain the reason{' '}
-                                <span className="text-red-500">*</span>
-                              </FormLabel>
-                              <FormControl>
-                                <Textarea
-                                  {...field}
-                                  className="min-h-[100px] border-gray-200"
-                                  placeholder="Explanation for Gaps
-"
-                                />
-                              </FormControl>
-                              <p className="mt-1 text-xs text-gray-400">
-                                Briefly explain the reason for any gaps (e.g.,
-                                study break, health reasons, relocation)
-                              </p>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-                      )}
-                    </>
-                  )}
-                  {/* <FormField
-                    name="declaration"
-                    control={form.control}
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>
-                          <label className="flex items-center space-x-2">
-                            <input
-                              type="checkbox"
-                              checked={field.value}
-                              onChange={(e) => field.onChange(e.target.checked)}
-                            />
-                            <span>
-                              I confirm that the information provided is
-                              accurate.
-                            </span>
-                          </label>
-                        </FormLabel>
-                      </FormItem>
-                    )}
-                  /> */}
-
                   {/* Navigation Buttons */}
-                  <div className="flex justify-between pt-4">
+                  <div className="flex flex-col gap-3 pt-3 sm:flex-row sm:justify-between">
                     <Button
                       type="button"
                       variant="outline"
-                      className="bg-watney text-white hover:bg-watney/90"
-                      onClick={() => {
-                        if (showFullForm) {
-                          setShowFullForm(false);
-                        } else {
-                          handleBack();
-                        }
-                      }}
+                      onClick={handleBack}
+                      className="w-full bg-watney text-lg text-white hover:bg-watney/90 sm:w-auto"
                     >
                       Back
                     </Button>
+
+                    <Button
+                      onClick={() => saveAndLogout()}
+                      className="w-full bg-watney text-white hover:bg-watney/90 sm:w-auto"
+                    >
+                      Save And Exit
+                    </Button>
+
                     <Button
                       type="submit"
-                      className="bg-watney text-white hover:bg-watney/90"
+                      className="w-full bg-watney text-lg text-white hover:bg-watney/90 sm:w-auto"
                     >
-                      Next
+                      Save And Next
                     </Button>
                   </div>
                 </>

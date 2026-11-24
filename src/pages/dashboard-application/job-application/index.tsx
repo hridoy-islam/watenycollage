@@ -23,6 +23,7 @@ import { useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 import moment from 'moment';
 import { MoveLeft } from 'lucide-react';
+import { DATE_FORMAT } from '@/lib/date-utils';
 
 // Types
 interface Job {
@@ -125,7 +126,7 @@ export default function JobApplicationPage() {
         {user.role === 'admin' ? (
           <Button
             variant="outline"
-            onClick={() => navigate('/dashboard/jobs')}
+            onClick={() => navigate('/dashboard/recruitment/jobs')}
             className="y mt-4 bg-watney text-white hover:bg-watney/90"
           >
             <MoveLeft />
@@ -156,7 +157,7 @@ export default function JobApplicationPage() {
         {/* Application Deadline */}
         <div className="mt-2 inline-flex items-center rounded-full bg-watney/10 px-3 py-1 text-xs sm:text-sm text-watney">
           <span>
-            Deadline: {moment(job.applicationDeadline).format('MMM Do, YYYY')}
+            Deadline: {moment(job.applicationDeadline).format(DATE_FORMAT)}
           </span>
         </div>
       </div>
@@ -166,7 +167,7 @@ export default function JobApplicationPage() {
         {user.role === 'admin' ? (
           <Button
             variant="outline"
-            onClick={() => navigate('/dashboard/jobs')}
+            onClick={() => navigate('/dashboard/recruitment/jobs')}
             className="flex items-center gap-2 bg-watney text-white hover:bg-watney/90 px-4 py-2 text-sm sm:text-base"
           >
             <MoveLeft />

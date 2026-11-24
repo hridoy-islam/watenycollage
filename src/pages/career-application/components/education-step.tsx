@@ -33,12 +33,14 @@ import { CustomDatePicker } from '@/components/shared/CustomDatePicker';
 import Select from 'react-select';
 import { useSelector } from 'react-redux';
 import { ImageUploader } from './document-uploader';
+import { HelperTooltip } from '@/helper/HelperTooltip';
+import { Label } from '@/components/ui/label';
 
 export function EducationStep({
   defaultValues,
   onSaveAndContinue,
   setCurrentStep,
-  setCurrentSubStep
+  saveAndLogout
 }) {
   const [currentPage, setCurrentPage] = useState(1);
   // Track upload context (which field initiated the upload)
@@ -185,404 +187,458 @@ export function EducationStep({
 
   function handleBack() {
     if (currentPage === 1) {
-      setCurrentStep(3);
+      setCurrentStep(5);
     } else {
-      setCurrentPage(1);
+      setCurrentPage(5);
     }
   }
 
- const renderAcademicQualificationsStep = () => (
-  <div className="space-y-8">
-    <CardHeader>
-      <CardTitle className="text-2xl">Academic Qualification</CardTitle>
-      <CardDescription>
-        Please provide your highest level of academic qualification. This
-        information is mandatory and will help us assess your educational
-        background. You may add more than one qualification if applicable.
-      </CardDescription>
-    </CardHeader>
+  const renderAcademicQualificationsStep = () => (
+    <div className="space-y-8">
+      <CardHeader>
+        <CardTitle className="text-2xl">Academic Qualification</CardTitle>
+        <CardDescription className="text-lg">
+          Please provide your highest level of academic qualification. This
+          information is mandatory and will help us assess your educational
+          background. You may add more than one qualification if applicable.
+        </CardDescription>
+      </CardHeader>
 
-    <CardContent className="mt-2 p-0 px-6">
-      <div className="-mt-8">
-        {fields.length === 0 ? (
+      <CardContent className="mt-2 p-0 px-6">
+        <div className="-mt-8">
           <Button
             type="button"
             variant="outline"
             onClick={addEducationEntry}
-            className="mb-4 bg-watney text-white hover:bg-watney/90"
+            className="mb-4 bg-watney text-white hover:bg-watney/90 "
           >
-            Add Qualification
+            {fields.length === 0
+              ? 'Add Qualification'
+              : 'Add More Qualification'}
           </Button>
-        ) : (
-          <Button
-            type="button"
-            variant="outline"
-            onClick={addEducationEntry}
-            className="mb-4 bg-watney text-white hover:bg-watney/90"
-          >
-            Add More Qualification
-          </Button>
-        )}
-      </div>
+        </div>
 
-      {fields.length > 0 && (
-        <>
-          {/* Desktop/Tablet View: Table */}
-          <div className="hidden md:block overflow-x-auto">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>
-                    Qualifications <span className="text-red-500">*</span>
-                  </TableHead>
-                  <TableHead>
-                    Grade <span className="text-red-500">*</span>
-                  </TableHead>
-                  <TableHead className="min-w-[300px]">
-                    Name of the Institution{' '}
-                    <span className="text-red-500">*</span>
-                  </TableHead>
-                  <TableHead>
-                    Date of Award (MM/DD/YYYY){' '}
-                    <span className="text-red-500">*</span>
-                  </TableHead>
-                  <TableHead>
-                    Certificate <span className="text-red-500">*</span>
-                  </TableHead>
-                  <TableHead className="w-[80px]">Actions</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {fields.map((field, index) => (
-                  <TableRow key={field.id}>
-                    <TableCell className="align-top">
-                      <FormField
-                        control={form.control}
-                        name={`educationData.${index}.qualification`}
-                        render={({ field: formField }) => (
-                          <FormItem>
-                            <FormControl>
-                              <Input
-                                {...formField}
-                                value={formField.value || ''}
-                                placeholder="Enter qualification"
-                              />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                    </TableCell>
-                    <TableCell className="align-top">
-                      <FormField
-                        control={form.control}
-                        name={`educationData.${index}.grade`}
-                        render={({ field: formField }) => (
-                          <FormItem>
-                            <FormControl>
-                              <Input
-                                {...formField}
-                                placeholder="Grade (e.g., 3.91)"
-                              />
-                            </FormControl>
-                            <p className="mt-1 text-xs text-gray-400">
-                              Example: 3.91
-                            </p>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                    </TableCell>
-                    <TableCell className="align-top min-w-[300px]">
-                      <FormField
-                        control={form.control}
-                        name={`educationData.${index}.institution`}
-                        render={({ field: formField }) => (
-                          <FormItem>
-                            <FormControl>
-                              <Input
-                                {...formField}
-                                value={formField.value || ''}
-                                placeholder="Institution name"
-                              />
-                            </FormControl>
-                            <p className="text-xs text-gray-400">
-                              Example: University of Manchester
-                            </p>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                    </TableCell>
-                    <TableCell className="align-top">
-                      <FormField
-                        control={form.control}
-                        name={`educationData.${index}.awardDate`}
-                        render={({ field: formField }) => {
-                          const selectedDate = formField.value
-                            ? new Date(formField.value)
-                            : null;
-                          return (
+        {fields.length > 0 && (
+          <>
+            {/* Desktop/Tablet View: Table */}
+            <div className="hidden overflow-x-auto md:block">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead className="text-lg">
+                      <div className="flex flex-row items-center justify-between">
+                        <div>
+                          Qualifications <span className="text-red-500">*</span>
+                        </div>
+                        <HelperTooltip text="Enter the name of the qualification you have earned. Example: Bachelor of Science in Computer Science" />
+                      </div>
+                    </TableHead>
+                    <TableHead className="text-lg">
+                      <div className="flex flex-row items-center justify-between">
+                        <div>
+                          Grade <span className="text-red-500">*</span>
+                        </div>
+                        <HelperTooltip text="Enter your grade or GPA for this qualification. e.g., 3.91" />
+                      </div>
+                    </TableHead>
+                    <TableHead className="min-w-[300px] text-lg">
+                      <div className="flex flex-row items-center justify-between">
+                        <div>
+                          Name of the Institution{' '}
+                          <span className="text-red-500">*</span>
+                        </div>
+                        <HelperTooltip text="Provide the full name of the institution where you earned this qualification. e.g., University of Manchester" />
+                      </div>
+                    </TableHead>
+                    <TableHead className="text-lg">
+                      <div className="flex flex-row items-center justify-between">
+                        <div>
+                          Date of Award (DD-MM-YYYY){' '}
+                          <span className="text-red-500">*</span>
+                        </div>
+                        <HelperTooltip text="Select the date you were awarded this qualification. Format: DD-MM-YYYY. e.g., 16-01-2022" />
+                      </div>
+                    </TableHead>
+                    <TableHead className="text-lg">
+                      <div className="flex flex-row items-center justify-between">
+                        <div>
+                          Certificate <span className="text-red-500">*</span>
+                        </div>
+                        <HelperTooltip text="Upload your certificate for this qualification. Allowed formats: PDF, JPG, PNG (max size 5MB)." />
+                      </div>
+                    </TableHead>
+                    <TableHead className="w-[80px] text-lg">Actions</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {fields.map((field, index) => (
+                    <TableRow key={field.id}>
+                      <TableCell className="align-top">
+                        <FormField
+                          control={form.control}
+                          name={`educationData.${index}.qualification`}
+                          render={({ field: formField }) => (
                             <FormItem>
                               <FormControl>
-                                <CustomDatePicker
-                                  selected={selectedDate}
-                                  onChange={(date) => formField.onChange(date)}
+                                <Input
+                                  {...formField}
+                                  value={formField.value || ''}
+                                  placeholder="Enter qualification"
+                                  className=""
                                 />
                               </FormControl>
-                              <p className="text-xs text-gray-400">
-                                Example: 01/16/2022
-                              </p>
                               <FormMessage />
                             </FormItem>
-                          );
-                        }}
-                      />
-                    </TableCell>
-                    <TableCell className="align-top">
-                      <FormField
-                        control={form.control}
-                        name={`educationData.${index}.certificate`}
-                        render={({ field: formField }) => (
-                          <FormItem className="flex flex-col">
-                            <Button
-                              type="button"
-                              className="bg-watney text-white hover:bg-watney/90 text-xs py-1"
-                              onClick={() =>
-                                setUploadState({
-                                  isOpen: true,
-                                  field: formField.name
-                                })
-                              }
-                            >
-                              Upload Certificate
-                            </Button>
-                            <p className="text-xs text-gray-500 mt-1">
-                              PDF, JPG, PNG (≤5MB)
-                            </p>
-                            {formField.value && (
-                              <a
-                                href={formField.value}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="mt-1 text-xs text-blue-600 underline"
+                          )}
+                        />
+                      </TableCell>
+                      <TableCell className="align-top">
+                        <FormField
+                          control={form.control}
+                          name={`educationData.${index}.grade`}
+                          render={({ field: formField }) => (
+                            <FormItem>
+                              <FormControl>
+                                <Input
+                                  {...formField}
+                                  placeholder="Grade (e.g., 3.91)"
+                                  className=""
+                                />
+                              </FormControl>
+
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                      </TableCell>
+                      <TableCell className="min-w-[300px] align-top">
+                        <FormField
+                          control={form.control}
+                          name={`educationData.${index}.institution`}
+                          render={({ field: formField }) => (
+                            <FormItem>
+                              <FormControl>
+                                <Input
+                                  {...formField}
+                                  value={formField.value || ''}
+                                  placeholder="Institution name"
+                                  className=""
+                                />
+                              </FormControl>
+
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                      </TableCell>
+                      <TableCell className="align-top">
+                        <FormField
+                          control={form.control}
+                          name={`educationData.${index}.awardDate`}
+                          render={({ field: formField }) => {
+                            const selectedDate = formField.value
+                              ? new Date(formField.value)
+                              : null;
+                            return (
+                              <FormItem>
+                                <FormControl>
+                                  <CustomDatePicker
+                                    selected={selectedDate}
+                                    onChange={(date) =>
+                                      formField.onChange(date)
+                                    }
+                                    className=" w-full"
+                                  />
+                                </FormControl>
+
+                                <FormMessage />
+                              </FormItem>
+                            );
+                          }}
+                        />
+                      </TableCell>
+                      <TableCell className="align-top">
+                        <FormField
+                          control={form.control}
+                          name={`educationData.${index}.certificate`}
+                          render={({ field: formField }) => (
+                            <FormItem className="flex flex-col">
+                              <Button
+                                type="button"
+                                className="bg-watney py-2 text-lg text-white hover:bg-watney/90 "
+                                onClick={() =>
+                                  setUploadState({
+                                    isOpen: true,
+                                    field: formField.name
+                                  })
+                                }
                               >
-                                View File
-                              </a>
-                            )}
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                    </TableCell>
-                    <TableCell>
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => remove(index)}
-                        className="text-red-500 hover:bg-red-500 hover:text-white"
-                      >
-                        Remove
-                      </Button>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
-
-          {/* Mobile View: Stacked Cards */}
-          <div className="md:hidden space-y-6">
-            {fields.map((field, index) => (
-              <div
-                key={field.id}
-                className=" rounded-lg border border-gray-300 p-2 bg-white space-y-4"
-              >
-                {/* Qualification */}
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Qualification <span className="text-red-500">*</span>
-                  </label>
-                  <FormField
-                    control={form.control}
-                    name={`educationData.${index}.qualification`}
-                    render={({ field: formField }) => (
-                      <FormItem>
-                        <FormControl>
-                          <Input
-                            {...formField}
-                            value={formField.value || ''}
-                            placeholder="Enter qualification"
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-
-                {/* Grade */}
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Grade <span className="text-red-500">*</span>
-                  </label>
-                  <FormField
-                    control={form.control}
-                    name={`educationData.${index}.grade`}
-                    render={({ field: formField }) => (
-                      <FormItem>
-                        <FormControl>
-                          <Input {...formField} placeholder="e.g., 3.91" />
-                        </FormControl>
-                        <p className="text-xs text-gray-400">Example: 3.91</p>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-
-                {/* Institution */}
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Institution <span className="text-red-500">*</span>
-                  </label>
-                  <FormField
-                    control={form.control}
-                    name={`educationData.${index}.institution`}
-                    render={({ field: formField }) => (
-                      <FormItem>
-                        <FormControl>
-                          <Input
-                            {...formField}
-                            value={formField.value || ''}
-                            placeholder="University name"
-                          />
-                        </FormControl>
-                        <p className="text-xs text-gray-400">
-                          Example: University of Manchester
-                        </p>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-
-                {/* Award Date */}
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Date of Award <span className="text-red-500">*</span>
-                  </label>
-                  <FormField
-                    control={form.control}
-                    name={`educationData.${index}.awardDate`}
-                    render={({ field: formField }) => {
-                      const selectedDate = formField.value
-                        ? new Date(formField.value)
-                        : null;
-                      return (
-                        <FormItem>
-                          <FormControl>
-                            <CustomDatePicker
-                              selected={selectedDate}
-                              onChange={(date) => formField.onChange(date)}
-                              className="w-full"
-                            />
-                          </FormControl>
-                          <p className="text-xs text-gray-400">
-                            Example: 01/16/2022
-                          </p>
-                          <FormMessage />
-                        </FormItem>
-                      );
-                    }}
-                  />
-                </div>
-
-                {/* Certificate Upload */}
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Certificate <span className="text-red-500">*</span>
-                  </label>
-                  <FormField
-                    control={form.control}
-                    name={`educationData.${index}.certificate`}
-                    render={({ field: formField }) => (
-                      <FormItem className="flex flex-col">
+                                Upload Certificate
+                              </Button>
+                              {/* <p className="text-md mt-1 text-gray-500">
+                                PDF, JPG, PNG (≤5MB)
+                              </p> */}
+                              {formField.value && (
+                                <a
+                                  href={formField.value}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="text-md mt-1 text-blue-600 underline"
+                                >
+                                  View File
+                                </a>
+                              )}
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                      </TableCell>
+                      <TableCell>
                         <Button
                           type="button"
-                          className="bg-watney text-white hover:bg-watney/90 text-xs py-1"
-                          onClick={() =>
-                            setUploadState({
-                              isOpen: true,
-                              field: formField.name
-                            })
-                          }
+                          variant="ghost"
+                          onClick={() => remove(index)}
+                          className=" w-full  text-red-500 hover:bg-red-100 hover:text-red-700"
                         >
-                          Upload Certificate
+                          Remove
                         </Button>
-                        <p className="text-xs text-gray-500 mt-1">
-                          PDF, JPG, PNG (≤5MB)
-                        </p>
-                        {formField.value && (
-                          <a
-                            href={formField.value}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="mt-1 text-xs text-blue-600 underline"
-                          >
-                            View File
-                          </a>
-                        )}
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
 
-                {/* Remove Button */}
-                <div className="pt-2">
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => remove(index)}
-                    className="text-red-500 hover:bg-red-50 hover:text-red-700 text-sm w-full"
-                  >
-                    Remove Qualification
-                  </Button>
+            {/* Mobile View: Stacked Cards */}
+            <div className="space-y-6 md:hidden">
+              {fields.map((field, index) => (
+                <div
+                  key={field.id}
+                  className="space-y-4 rounded-lg border border-gray-300 bg-white p-4"
+                >
+                  {/* Qualification */}
+                  <div>
+                    <Label className="mb-2 block text-lg font-medium text-gray-700">
+                      <div className="flex flex-row items-center justify-between">
+                        <div>
+                          Qualification <span className="text-red-500">*</span>
+                        </div>
+                        <HelperTooltip text="Enter the name of the qualification you have earned. Example: Bachelor of Science in Computer Science" />
+                      </div>
+                    </Label>
+                    <FormField
+                      control={form.control}
+                      name={`educationData.${index}.qualification`}
+                      render={({ field: formField }) => (
+                        <FormItem>
+                          <FormControl>
+                            <Input
+                              {...formField}
+                              value={formField.value || ''}
+                              placeholder="Enter qualification"
+                              className=""
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+
+                  {/* Grade */}
+                  <div>
+                    <Label className="mb-2 block text-lg font-medium text-gray-700">
+                      <div className="flex flex-row items-center justify-between">
+                        <div>
+                          Grade <span className="text-red-500">*</span>
+                        </div>
+                        <HelperTooltip text="Enter your grade or GPA for this qualification. e.g., 3.91" />
+                      </div>
+                    </Label>
+                    <FormField
+                      control={form.control}
+                      name={`educationData.${index}.grade`}
+                      render={({ field: formField }) => (
+                        <FormItem>
+                          <FormControl>
+                            <Input
+                              {...formField}
+                              placeholder="e.g., 3.91"
+                              className=""
+                            />
+                          </FormControl>
+                          {/* <p className="text-md text-gray-400">Example: 3.91</p> */}
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+
+                  {/* Institution */}
+                  <div>
+                    <Label className="mb-2 block text-lg font-medium text-gray-700">
+                      <div className="flex flex-row items-center justify-between">
+                        <div>
+                          Institution <span className="text-red-500">*</span>
+                        </div>
+                        <HelperTooltip text="Provide the full name of the institution where you earned this qualification. e.g., University of Manchester" />
+                      </div>
+                    </Label>
+                    <FormField
+                      control={form.control}
+                      name={`educationData.${index}.institution`}
+                      render={({ field: formField }) => (
+                        <FormItem>
+                          <FormControl>
+                            <Input
+                              {...formField}
+                              value={formField.value || ''}
+                              placeholder="University name"
+                              className=""
+                            />
+                          </FormControl>
+                          {/* <p className="text-md text-gray-400">
+                            Example: University of Manchester
+                          </p> */}
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+
+                  {/* Award Date */}
+                  <div>
+                    <Label className="mb-2 block text-lg font-medium text-gray-700">
+                      <div className="flex flex-row items-center justify-between">
+                        <div>
+                          Date of Award <span className="text-red-500">*</span>
+                        </div>
+                        <HelperTooltip text="Select the date you were awarded this qualification. Format: DD-MM-YYYY. e.g., 16-01-2022" />
+                      </div>
+                    </Label>
+                    <FormField
+                      control={form.control}
+                      name={`educationData.${index}.awardDate`}
+                      render={({ field: formField }) => {
+                        const selectedDate = formField.value
+                          ? new Date(formField.value)
+                          : null;
+                        return (
+                          <FormItem>
+                            <FormControl>
+                              <CustomDatePicker
+                                selected={selectedDate}
+                                onChange={(date) => formField.onChange(date)}
+                                className="h-12  w-full text-lg"
+                              />
+                            </FormControl>
+                            {/* <p className="text-md text-gray-400">
+                              Example: 16-01-2022
+                            </p> */}
+                            <FormMessage />
+                          </FormItem>
+                        );
+                      }}
+                    />
+                  </div>
+
+                  {/* Certificate Upload */}
+                  <div>
+                    <Label className="mb-2 block text-lg font-medium text-gray-700">
+                      <div className="flex flex-row items-center justify-between">
+                        <div>
+                          Certificate <span className="text-red-500">*</span>
+                        </div>
+                        <HelperTooltip text="Upload your certificate for this qualification. Allowed formats: PDF, JPG, PNG (max size 5MB)." />
+                      </div>
+                    </Label>
+                    <FormField
+                      control={form.control}
+                      name={`educationData.${index}.certificate`}
+                      render={({ field: formField }) => (
+                        <FormItem className="flex flex-col">
+                          <Button
+                            type="button"
+                            className="bg-watney py-2 text-lg text-white hover:bg-watney/90 "
+                            onClick={() =>
+                              setUploadState({
+                                isOpen: true,
+                                field: formField.name
+                              })
+                            }
+                          >
+                            Upload Certificate
+                          </Button>
+                          {/* <p className="text-md text-gray-500 mt-1">
+                            PDF, JPG, PNG (≤5MB)
+                          </p> */}
+                          {formField.value && (
+                            <a
+                              href={formField.value}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-md mt-1 text-blue-600 underline"
+                            >
+                              View File
+                            </a>
+                          )}
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+
+                  {/* Remove Button */}
+                  <div className="pt-2">
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => remove(index)}
+                      className="w-full text-lg text-red-500 hover:bg-red-100 hover:text-red-700"
+                    >
+                      Remove Qualification
+                    </Button>
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
-        </>
-      )}
-    </CardContent>
-  </div>
-);
+              ))}
+            </div>
+          </>
+        )}
+      </CardContent>
+    </div>
+  );
 
   return (
     <Card className="border-none shadow-none">
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
           {renderAcademicQualificationsStep()}
-          <div className="flex justify-between p-6">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={handleBack}
-              className="bg-watney text-white hover:bg-watney/90"
-            >
-              Back
-            </Button>
-            <Button
-              type="submit"
-              onClick={form.handleSubmit(onSubmit)}
-              className="bg-watney text-white hover:bg-watney/90"
-            >
-              Next
-            </Button>
-          </div>
+         <div className="flex flex-col sm:flex-row sm:justify-between gap-3 p-6">
+  <Button
+    type="button"
+    variant="outline"
+    onClick={handleBack}
+    className="bg-watney text-lg text-white hover:bg-watney/90 w-full sm:w-auto"
+  >
+    Back
+  </Button>
+
+  <Button
+    onClick={() => saveAndLogout()}
+    className="bg-watney text-white hover:bg-watney/90 w-full sm:w-auto"
+  >
+    Save And Exit
+  </Button>
+
+  <Button
+    type="submit"
+    className="bg-watney text-lg text-white hover:bg-watney/90 w-full sm:w-auto"
+  >
+    Save And Next
+  </Button>
+</div>
+
         </form>
       </Form>
       <ImageUploader

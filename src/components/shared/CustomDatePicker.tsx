@@ -1,6 +1,7 @@
 import { format, getMonth, getYear } from 'date-fns';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
+import { DATE_FORMAT_FNS } from '@/lib/date-utils';
 
 interface CustomDatePickerProps {
   selected: Date | null;
@@ -18,10 +19,17 @@ export function CustomDatePicker({
   futureDate = true 
 
 }: CustomDatePickerProps) {
-  const years = Array.from(
-    { length: 100 },
-    (_, i) => new Date().getFullYear() - i
-  );
+  // const years = Array.from(
+  //   { length: 100 },
+  //   (_, i) => new Date().getFullYear() - i
+  // );
+
+  const currentYear = new Date().getFullYear();
+
+const years = futureDate
+  ? Array.from({ length: 100 }, (_, i) => currentYear - i)
+  : Array.from({ length: 151 }, (_, i) => currentYear - 50 + i);
+  
   const months = [
     'Jan',
     'Feb',
@@ -42,10 +50,10 @@ export function CustomDatePicker({
       <DatePicker
         selected={selected}
         onChange={onChange}
-        dateFormat="MM/dd/yyyy"
+        dateFormat={DATE_FORMAT_FNS}
         disabled={disabled}
         popperClassName="z-[1001]"
-        maxDate={futureDate ? new Date(): undefined  }
+        maxDate={futureDate ? undefined : new Date()}
         portalId="root-portal"
         className="w-full"
         wrapperClassName="w-full block"
@@ -56,7 +64,7 @@ export function CustomDatePicker({
             placeholder={placeholder}
             disabled={disabled}
             value={selected ? format(selected, 'yyyy-MM-dd') : 'Select date'}
-            className="w-full cursor-pointer rounded-md border border-gray-300 bg-white px-3 py-2 text-sm"
+            className="w-full cursor-pointer rounded-2xl h-12  border border-gray-300 bg-white px-3 py-2 text-lg"
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();

@@ -66,7 +66,8 @@ export default function NewPassword() {
     const result: any = await dispatch(
       changePassword({
         password: data.password,
-        userId: userData._id
+        userId: userData._id,
+        token: userData.token
       })
     );
     if (result?.payload?.success) {
@@ -112,7 +113,7 @@ export default function NewPassword() {
                   </Link>
 
                   <div className="h-12 border"></div>
-                  <h1 className='font-semibold text-2xl'>Watney College</h1>
+                  <h1 className='font-semibold text-2xl'>Care Square</h1>
                 </div> */}
                 <h1 className="text-2xl font-semibold tracking-tight">
                   Enter New Password
