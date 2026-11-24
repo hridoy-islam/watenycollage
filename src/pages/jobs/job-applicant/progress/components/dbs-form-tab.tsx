@@ -28,9 +28,11 @@ interface DBSDetails {
 
 interface Props {
   userId: string;
+  applicantName?: string;
+  jobTitle?: string;
 }
 
-export function DBSFormTab({ userId }: Props) {
+export function DBSFormTab({ userId, applicantName, jobTitle }: Props) {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState<DBSDetails | null>(null);
@@ -41,7 +43,15 @@ export function DBSFormTab({ userId }: Props) {
         setLoading(true);
         const res = await axiosInstance.get(`/dbs-form?userId=${userId}`);
         const result = res.data?.data?.result?.[0];
-        setData(result || null);
+        setData(
+          result
+            ? {
+                ...result,
+                name: result.name || applicantName || '',
+                jobPost: result.jobPost || jobTitle || ''
+              }
+            : null
+        );
       } catch {
         setData(null);
       } finally {
@@ -49,7 +59,7 @@ export function DBSFormTab({ userId }: Props) {
       }
     };
     if (userId) fetchData();
-  }, [userId]);
+  }, [userId, applicantName, jobTitle]);
 
   if (loading) {
     return (
@@ -76,9 +86,9 @@ export function DBSFormTab({ userId }: Props) {
   }
 
   const fields = [
-    { label: 'Applicant Name', value: data?.name },
-    { label: 'Applied For', value: data.jobPost },
-    { label: 'Disclosure Number', value: data.disclosureNumber },
+    { label: 'Applicant Name', value: data.name || '—' },
+    { label: 'Applied For', value: data.jobPost || '—' },
+    { label: 'Disclosure Number', value: data.disclosureNumber || '—' },
     { label: 'Date of Issue', value: data.dateOfIssue ? format(new Date(data.dateOfIssue), DATE_FORMAT_FNS) : '—' },
     { label: 'Expiry Date', value: data.expiryDate ? format(new Date(data.expiryDate), DATE_FORMAT_FNS) : '—' },
   ];
@@ -95,7 +105,7 @@ export function DBSFormTab({ userId }: Props) {
             </Button>
             <PDFDownloadLink
               document={<DBSPdf dbsDetails={data} />}
-              fileName={`DBS_${data.name.replace(/\s+/g, '_')}.pdf`}
+              fileName={`DBS_${(data.name || 'applicant').replace(/\s+/g, '_')}.pdf`}
             >
               {({ loading: pdfLoading }) => (
                 <Button size="sm" variant="outline" disabled={pdfLoading}>

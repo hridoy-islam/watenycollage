@@ -145,7 +145,7 @@ export default function ProgressPage() {
                     onClick={() => setActiveTab(tab.id)}
                     className={`w-full flex items-center gap-3 px-4 py-3 text-left transition-all hover:bg-gray-50 ${
                       activeTab === tab.id
-                        ? 'bg-orange-500 text-white hover:bg-orange-600'
+                        ? 'bg-watney text-white hover:bg-watney/90'
                         : 'text-gray-700'
                     }`}
                   >
@@ -176,7 +176,11 @@ export default function ProgressPage() {
               <BankDetailsTab userId={userId || ''} />
             )}
             {activeTab === "dbs" && (
-              <DBSFormTab userId={userId || ''} />
+              <DBSFormTab
+                userId={userId || ''}
+                applicantName={application?.name}
+                jobTitle={applicationJob?.jobId?.jobTitle}
+              />
             )}
             {activeTab === "checklist" && (
               <StarterChecklistTab userId={userId || ''} />

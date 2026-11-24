@@ -62,8 +62,8 @@ export default function EditJobContractForm() {
       postalPostCode: applicant.postalPostCode || '',
       postalCountry: applicant.postalCountry || '',
       availableFromDate: applicant.availableFromDate ? format(new Date(applicant.availableFromDate), DATE_FORMAT_FNS) : '',
-      admin: 'Everycare Romford',
-      adminEmail: 'admin@everycareromford.co.uk',
+      admin: 'Medicare Link',
+      adminEmail: 'info@medicarelink.co.uk',
       userSignature: '',
     };
   }, [applicant, todayDate, appJobData]);
