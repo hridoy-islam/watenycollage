@@ -39,7 +39,6 @@ import {
 } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
 import { BlinkingDots } from '@/components/shared/blinking-dots';
-import { DATE_FORMAT, DATE_FORMAT_FNS } from '@/lib/date-utils';
 
 interface UploadedFile {
   name: string;
@@ -63,8 +62,6 @@ interface AppraisalData {
 
 function AppraisalTab() {
   const { eid } = useParams();
-
-
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { user } = useSelector((state: any) => state.auth);
   const { toast } = useToast();
@@ -78,7 +75,7 @@ function AppraisalTab() {
     'active' | 'expired' | 'expiring-soon' | 'no-check-required' | null
   >(null);
   const [currentCheckDate, setCurrentCheckDate] = useState<string | null>(null);
-  const [checkInterval, setCheckInterval] = useState<number>(0);
+  const [checkInterval, setCheckInterval] = useState<number>(30);
 
   // User Data State
   const [userData, setUserData] = useState<any>(null);
@@ -197,11 +194,11 @@ function AppraisalTab() {
 
     return (
       <div className="flex flex-col items-center justify-center rounded-lg border border-gray-200 bg-white p-8 text-center shadow-sm">
-        <FileText className="mb-4 h-16 w-16 text-gray-400" />
-        <h3 className="text-lg font-medium text-gray-900">
+        <FileText className="mb-4 h-16 w-16 text-black" />
+        <h3 className="text-lg font-medium text-black">
           Preview not available
         </h3>
-        <p className="mb-6 mt-2 text-sm text-gray-500">
+        <p className="mb-6 mt-2 text-sm text-black">
           This file format cannot be safely previewed in the browser.
         </p>
         <Button
@@ -216,6 +213,7 @@ function AppraisalTab() {
 
   // 1. Fetch Schedule Settings (Get Appraisal Interval)
   const fetchScheduleSettings = async () => {
+    if (!eid) return;
     try {
       const res = await axiosInstance.get(`/schedule-check`);
       const result = res.data?.data?.result;
@@ -302,7 +300,7 @@ function AppraisalTab() {
   // 4. Status Calculation (Using Days Logic exactly like Passport)
   useEffect(() => {
     // 1. Check override flag first
-    if (userData?.noRtwCheck || leaverData.length > 0) {
+    if ( leaverData.length > 0) {
       setComplianceStatus('no-check-required');
       return;
     }
@@ -338,7 +336,7 @@ function AppraisalTab() {
     switch (complianceStatus) {
       case 'no-check-required':
         return (
-          <Badge className="bg-gray-100 px-3 py-1 text-gray-800 hover:bg-gray-100">
+          <Badge className="bg-gray-100 px-3 py-1 text-black hover:bg-gray-100">
             No Check Required
           </Badge>
         );
@@ -370,7 +368,7 @@ function AppraisalTab() {
     event: React.ChangeEvent<HTMLInputElement>
   ) => {
     const files = Array.from(event.target.files || []);
-    if (!files.length ) return;
+    if (!files.length || !eid) return;
 
     // Validate all files first
     for (const file of files) {
@@ -421,7 +419,7 @@ function AppraisalTab() {
 
   // Submit Logic
   const handleSubmitUpdate = async () => {
-    if ( uploadedFiles.length === 0 || !newCheckDate) return;
+    if (!eid || uploadedFiles.length === 0 || !newCheckDate) return;
 
     setIsSubmitting(true);
 
@@ -595,22 +593,22 @@ function AppraisalTab() {
         {/* Left Column: Status & Action */}
         <div className="lg:col-span-1">
           <div className="h-auto rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-            <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-gray-900">
-              <Award className="h-5 w-5 text-theme" />
+            <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-black">
+              <Award className="h-5 w-5 text-watney" />
               Appraisal Status
             </h2>
 
             <div className="space-y-8">
               {/* Status Display */}
               <div className="space-y-2">
-                <Label className="text-sm font-medium uppercase tracking-wide text-gray-500">
+                <Label className="text-sm font-medium uppercase tracking-wide text-black">
                   Next Appraisal Date
                 </Label>
-                <div className="text-2xl font-bold text-gray-900">
-                  {userData?.noRtwCheck || leaverData.length > 0
+                <div className="text-2xl font-bold text-black">
+                  { leaverData.length > 0
                     ? 'N/A'
                     : currentCheckDate
-                      ? moment(currentCheckDate).format(DATE_FORMAT)
+                      ? moment(currentCheckDate).format('DD MMMM YYYY')
                       : 'Not Set'}
                 </div>
 
@@ -621,15 +619,15 @@ function AppraisalTab() {
               <div className="border-t border-gray-100 pt-4">
                 <Button
                   onClick={openUpdateModal}
-                  disabled={userData?.noRtwCheck || leaverData.length > 0}
+                  disabled={leaverData.length > 0}
                   className={cn(
                     'w-full text-white',
-                    userData?.noRtwCheck || leaverData.length > 0
+                     leaverData.length > 0
                       ? 'cursor-not-allowed bg-gray-300 hover:bg-gray-300'
                       : 'bg-watney hover:bg-watney/90'
                   )}
                 >
-                  {userData?.noRtwCheck || leaverData.length > 0
+                  { leaverData.length > 0
                     ? 'Update Not Required'
                     : 'Update Next Appraisal Date'}
                 </Button>
@@ -641,8 +639,8 @@ function AppraisalTab() {
         {/* Right Column: History Log & Documents */}
         <div className="lg:col-span-2">
           <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-            <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-gray-900">
-              <History className="h-5 w-5 text-theme" />
+            <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-black">
+              <History className="h-5 w-5 text-watney" />
               History Log
             </h2>
 
@@ -661,7 +659,7 @@ function AppraisalTab() {
                     <TableRow>
                       <TableCell
                         colSpan={4}
-                        className="py-8 text-center italic text-gray-500"
+                        className="py-8 text-center italic text-black"
                       >
                         No history records found.
                       </TableCell>
@@ -676,7 +674,7 @@ function AppraisalTab() {
                       )
                       .map((entry) => (
                         <TableRow key={entry._id} className="hover:bg-gray-50">
-                          <TableCell className="font-medium text-gray-900">
+                          <TableCell className="font-medium text-black">
                             {entry.title || 'Update'}
                           </TableCell>
 
@@ -691,7 +689,7 @@ function AppraisalTab() {
                                     : 'System'}
                                 </span>
                                 <span className="text-xs ">
-                                  {moment(entry.date).format(DATE_FORMAT)}
+                                  {moment(entry.date).format('DD MMM YYYY')}
                                 </span>
                               </div>
                             </div>
@@ -727,7 +725,7 @@ function AppraisalTab() {
                                   Document
                                 </Button>
                               ) : (
-                                <span className="text-gray-300">-</span>
+                                <span className="text-black">-</span>
                               )}
                             </div>
                           </TableCell>
@@ -765,7 +763,7 @@ function AppraisalTab() {
                 <p>
                   Current check expires on{' '}
                   <span className="font-semibold">
-                    {moment(currentCheckDate).format(DATE_FORMAT)}
+                    {moment(currentCheckDate).format('DD MMM YYYY')}
                   </span>
                   .
                 </p>
@@ -774,14 +772,14 @@ function AppraisalTab() {
 
             {/* Date Input */}
             <div className="flex flex-col space-y-2">
-              <Label className="text-sm font-medium text-gray-700">
+              <Label className="text-sm font-medium text-black">
                 New Next Appraisal Date (DD-MM-YYYY)
                 <span className="text-red-500">*</span>
               </Label>
               <DatePicker
                 selected={newCheckDate}
                 onChange={(date) => setNewCheckDate(date)}
-                dateFormat={DATE_FORMAT_FNS}
+                dateFormat="dd-MM-yyyy"
                 className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 placeholderText="Select date..."
                 showMonthDropdown
@@ -814,7 +812,7 @@ function AppraisalTab() {
 
             {/* Document Upload */}
             <div className="space-y-3 pt-2">
-              <Label className="text-sm font-medium text-gray-700">
+              <Label className="text-sm font-medium text-black">
                 Supporting Document(s) <span className="text-red-500">*</span>
               </Label>
 
@@ -876,11 +874,11 @@ function AppraisalTab() {
                   </div>
                 ) : (
                   <div className="flex flex-col items-center gap-1 text-center">
-                    <Upload className="h-6 w-6 text-gray-400" />
-                    <span className="text-sm font-medium text-gray-600">
+                    <Upload className="h-6 w-6 text-black" />
+                    <span className="text-sm font-medium text-black">
                       Upload Proof
                     </span>
-                    <span className="text-xs text-gray-400">
+                    <span className="text-xs text-black">
                       PDF/Images (Max 20MB each)
                     </span>
                   </div>
@@ -928,7 +926,7 @@ function AppraisalTab() {
           <div className="space-y-6 py-4">
             {/* Existing Documents */}
             <div className="space-y-3">
-              <Label className="text-sm font-medium text-gray-700">
+              <Label className="text-sm font-medium text-black">
                 Current Documents
               </Label>
               {(() => {
@@ -946,9 +944,9 @@ function AppraisalTab() {
                         className="flex items-center justify-between rounded-md border border-gray-200 bg-gray-50 p-2"
                       >
                         <div className="flex items-center gap-2 overflow-hidden">
-                          <FileText className="h-4 w-4 flex-shrink-0 text-gray-500" />
+                          <FileText className="h-4 w-4 flex-shrink-0 text-black" />
                           <span
-                            className="truncate text-xs text-gray-700"
+                            className="truncate text-xs text-black"
                             title={docUrl}
                           >
                             {decodeURIComponent(
@@ -981,7 +979,7 @@ function AppraisalTab() {
                     ))}
                   </div>
                 ) : (
-                  <p className="text-xs italic text-gray-400">
+                  <p className="text-xs italic text-black">
                     No documents attached.
                   </p>
                 );
@@ -991,7 +989,7 @@ function AppraisalTab() {
             {/* Newly Uploaded Documents */}
             {editLogFiles.length > 0 && (
               <div className="space-y-2">
-                <Label className="text-sm font-medium text-gray-700">
+                <Label className="text-sm font-medium text-black">
                   New Documents to Add
                 </Label>
                 <div className="max-h-32 space-y-2 overflow-y-auto pr-1">
@@ -1048,11 +1046,11 @@ function AppraisalTab() {
                   </div>
                 ) : (
                   <div className="flex flex-col items-center gap-1 text-center">
-                    <Upload className="h-5 w-5 text-gray-400" />
-                    <span className="text-sm font-medium text-gray-600">
+                    <Upload className="h-5 w-5 text-black" />
+                    <span className="text-sm font-medium text-black">
                       Add Documents
                     </span>
-                    <span className="text-xs text-gray-400">
+                    <span className="text-xs text-black">
                       PDF/Images (Max 20MB)
                     </span>
                   </div>
@@ -1090,9 +1088,9 @@ function AppraisalTab() {
             <DialogTitle className="flex items-center gap-2 text-red-600">
               <AlertCircle className="h-5 w-5" /> Remove Document?
             </DialogTitle>
-            <DialogDescription className="pt-1 text-sm text-gray-600">
+            <DialogDescription className="pt-1 text-sm text-black">
               This document will be permanently removed and{' '}
-              <span className="font-semibold text-gray-800">
+              <span className="font-semibold text-black">
                 cannot be retrieved
               </span>{' '}
               once saved. Are you sure you want to continue?
@@ -1120,10 +1118,10 @@ function AppraisalTab() {
         <DialogContent className="flex h-[85vh] max-w-4xl flex-col gap-0 overflow-hidden p-0 sm:rounded-xl">
           <div className="z-10 flex items-center justify-between border-b bg-white px-6 py-4">
             <div>
-              <DialogTitle className="text-lg font-semibold text-gray-900">
+              <DialogTitle className="text-lg font-semibold text-black">
                 Document Preview
               </DialogTitle>
-              <DialogDescription className="mt-1 max-w-sm truncate text-xs text-gray-500">
+              <DialogDescription className="mt-1 max-w-sm truncate text-xs text-black">
                 {previewUrl?.split('/').pop()?.split('?')[0] ||
                   'Unknown Document'}
               </DialogDescription>

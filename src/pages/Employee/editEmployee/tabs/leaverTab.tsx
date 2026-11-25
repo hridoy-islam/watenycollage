@@ -36,7 +36,6 @@ import {
   AlertDialogTitle
 } from '@/components/ui/alert-dialog';
 import moment from '@/lib/moment-setup';
-import { DATE_FORMAT, DATE_FORMAT_FNS } from '@/lib/date-utils';
 
 interface SettingsTabProps {
   formData: any;
@@ -143,7 +142,8 @@ const LeaverTab: React.FC<SettingsTabProps> = ({
   const [uploadedFiles, setUploadedFiles] = useState<any[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const { eid } = useParams();
+  // Get   eid from params (adjust if eid is prop-based)
+  const {  eid } = useParams();
   const employeeId = eid || formData?._id;
   const user = useSelector((state: any) => state.auth?.user) || null;
 
@@ -280,6 +280,7 @@ const LeaverTab: React.FC<SettingsTabProps> = ({
 
       setIsSubmittingLeaver(true);
       const payload = {
+       
         userId: employeeId,
         approvedBy: user?._id,
         leavingReason: validatedData.leavingReason.value,
@@ -357,7 +358,7 @@ terminationDate: new Date(
                 </Button>
               </div>
             </CardHeader>
-            <CardContent className="grid grid-cols-1 gap-5 text-sm text-gray-800 md:grid-cols-2">
+            <CardContent className="grid grid-cols-1 gap-5 text-sm text-black md:grid-cols-2">
               <div className="space-y-2">
                 <p>
                   <span className="font-semibold">Leaving Reason:</span>{' '}
@@ -380,7 +381,7 @@ terminationDate: new Date(
                 <p>
                   <span className="font-semibold">Termination Date:</span>{' '}
                   {leaverData.terminationDate
-                    ? moment(leaverData.terminationDate).format(DATE_FORMAT)
+                    ? moment(leaverData.terminationDate).format('DD MMM, YYYY')
                     : 'N/A'}
                 </p>
                 {leaverData.note && (
@@ -400,7 +401,7 @@ terminationDate: new Date(
                         href={doc}
                         target="_blank"
                         rel="noreferrer"
-                        className="flex w-fit items-center gap-1.5 rounded-md border border-gray-200 bg-white px-3 py-1.5 text-theme shadow-sm hover:underline"
+                        className="flex w-fit items-center gap-1.5 rounded-md border border-gray-200 bg-white px-3 py-1.5 text-watney shadow-sm hover:underline"
                       >
                         <FileText className="h-4 w-4" /> 
                         {/* <--- Displays the extracted file name here */}
@@ -475,9 +476,9 @@ terminationDate: new Date(
                 onChange={(date: Date) =>
                   setLeaverForm((prev) => ({ ...prev, terminationDate: date }))
                 }
-                className="flex h-10 w-full rounded-md border border-gray-300 bg-transparent px-3 py-2 text-sm placeholder:text-gray-400 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-theme"
+                className="flex h-10 w-full rounded-md border border-gray-300 bg-transparent px-3 py-2 text-sm placeholder:text-black focus:border-transparent focus:outline-none focus:ring-2 focus:ring-watney"
                 placeholderText="Select termination date"
-                dateFormat={DATE_FORMAT_FNS}
+                dateFormat="dd-MM-yyyy"
               />
               {leaverErrors.terminationDate && (
                 <p className="mt-1 text-xs text-red-500">
@@ -489,12 +490,12 @@ terminationDate: new Date(
             <div className="space-y-2">
               <Label>
                 Note{' '}
-                <span className="text-xs font-normal text-gray-400">
+                <span className="text-xs font-normal text-black">
                   (Optional)
                 </span>
               </Label>
               <textarea
-                className="flex min-h-[80px] w-full rounded-md border border-gray-300 bg-transparent px-3 py-2 text-sm placeholder:text-gray-400 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-theme"
+                className="flex min-h-[80px] w-full rounded-md border border-gray-300 bg-transparent px-3 py-2 text-sm placeholder:text-black focus:border-transparent focus:outline-none focus:ring-2 focus:ring-watney"
                 placeholder="Enter any additional notes..."
                 value={leaverForm.note}
                 onChange={(e) =>
@@ -508,9 +509,9 @@ terminationDate: new Date(
 
             {/* Document Upload Implementation */}
             <div className="space-y-2">
-              <Label className="text-sm font-semibold text-gray-700">
+              <Label className="text-sm font-semibold text-black">
                 Attachments{' '}
-                <span className="text-xs font-normal text-gray-400">
+                <span className="text-xs font-normal text-black">
                   (Optional)
                 </span>
               </Label>
@@ -518,7 +519,7 @@ terminationDate: new Date(
                 className={cn(
                   'relative flex flex-col items-center justify-center rounded-xl border-2 border-dashed p-6 transition-all',
                   isUploading
-                    ? 'border-theme bg-watney/5'
+                    ? 'border-watney bg-watney/5'
                     : formErrors.uploadedFiles
                       ? 'border-red-500 bg-red-50 hover:bg-red-100/50'
                       : 'border-gray-300 bg-gray-50 hover:border-gray-400 hover:bg-gray-100/80'
@@ -534,8 +535,8 @@ terminationDate: new Date(
                 />
                 {isUploading ? (
                   <div className="flex flex-col items-center gap-3">
-                    <div className="h-6 w-6 animate-spin rounded-full border-2 border-theme border-t-transparent"></div>
-                    <p className="text-sm font-medium text-theme">
+                    <div className="h-6 w-6 animate-spin rounded-full border-2 border-watney border-t-transparent"></div>
+                    <p className="text-sm font-medium text-watney">
                       Uploading files...
                     </p>
                   </div>
@@ -547,7 +548,7 @@ terminationDate: new Date(
                           'h-5 w-5',
                           formErrors.uploadedFiles
                             ? 'text-red-500'
-                            : 'text-gray-500'
+                            : 'text-black'
                         )}
                       />
                     </div>
@@ -556,12 +557,12 @@ terminationDate: new Date(
                         'text-sm font-semibold',
                         formErrors.uploadedFiles
                           ? 'text-red-600'
-                          : 'text-gray-700'
+                          : 'text-black'
                       )}
                     >
                       Click or drag to upload
                     </span>
-                    <span className="text-xs text-gray-500">(Max 20MB)</span>
+                    <span className="text-xs text-black">(Max 20MB)</span>
                   </div>
                 )}
               </div>
@@ -588,15 +589,15 @@ terminationDate: new Date(
                         className="flex items-center justify-between rounded-md border border-gray-200 bg-white px-3 py-2 text-sm shadow-sm"
                       >
                         <div className="flex items-center gap-2 overflow-hidden">
-                          <FileText className="h-4 w-4 flex-shrink-0 text-theme" />
-                          <span className="truncate font-medium text-gray-700">
+                          <FileText className="h-4 w-4 flex-shrink-0 text-watney" />
+                          <span className="truncate font-medium text-black">
                             {file.name}
                           </span>
                         </div>
                         <button
                           type="button"
                           onClick={() => handleRemoveFile(index)}
-                          className="ml-3 text-gray-400 transition-colors hover:text-red-500"
+                          className="ml-3 text-black transition-colors hover:text-red-500"
                         >
                           &times;
                         </button>

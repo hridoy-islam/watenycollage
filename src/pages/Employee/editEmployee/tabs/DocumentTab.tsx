@@ -15,7 +15,8 @@ import {
   X,
   RefreshCw,
   Check,
-  Download
+  Download,
+  Settings
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -38,10 +39,9 @@ import {
   TableHeader,
   TableRow
 } from '@/components/ui/table';
-import { Badge } from '@/components/ui/badge';
+import { Checkbox } from '@/components/ui/checkbox';
 import moment from '@/lib/moment-setup';
 import { BlinkingDots } from '@/components/shared/blinking-dots';
-import { DATE_FORMAT } from '@/lib/date-utils';
 
 // --- CONSTANTS ---
 export const REQUIRED_DOCUMENTS_LIST = [
@@ -147,13 +147,37 @@ export default function EmployeeDocumentTab() {
 
   // Camera State
   const [isCameraOpen, setIsCameraOpen] = useState(false);
-  const [cameraStream, setCameraStream] = useState<MediaStream | null>(null);
+  /**
+   * Refs, not state: the dialog cleanup effect only re-runs when the dialog
+   * opens or closes, so anything it reads from a closure is stale by the time
+   * it has to release the camera or revoke a preview URL.
+   */
+  const cameraStreamRef = useRef<MediaStream | null>(null);
+  const capturedPreviewRef = useRef<string | null>(null);
 
   // Image Preview State (Captured but not yet accepted)
   const [capturedImageFile, setCapturedImageFile] = useState<File | null>(null);
   const [capturedImagePreview, setCapturedImagePreview] = useState<
     string | null
   >(null);
+
+  // Document Settings Dialog State
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [documentSettings, setDocumentSettings] = useState<any[]>([]);
+  const [isLoadingSettings, setIsLoadingSettings] = useState(false);
+  /** Kept so a toggle does not have to re-fetch the record to find its id. */
+  const [settingId, setSettingId] = useState<string | null>(null);
+  /**
+   * False until an admin has saved these settings at least once. Every
+   * document starts optional, so until someone has been through them the
+   * compliance figures reflect nobody's decision - the dialog says so.
+   */
+  const [isSettingConfigured, setIsSettingConfigured] = useState(true);
+  const [isSavingSettings, setIsSavingSettings] = useState(false);
+  /** The one-off "set your requirements" dialog, shown before anything is configured. */
+  const [isInstructionOpen, setIsInstructionOpen] = useState(false);
+  const hasOfferedInstruction = useRef(false);
+  const [isActionDialogOpen, setIsActionDialogOpen] = useState(false);
 
   // --- Data Fetching ---
   const fetchData = async () => {
@@ -180,7 +204,130 @@ export default function EmployeeDocumentTab() {
 
   useEffect(() => {
     fetchData();
+    // Loaded up front, not just when the dialog opens: the instruction has to
+    // be offered before the admin knows there is anything to set up.
+    fetchDocumentSettings();
   }, [eid]);
+
+  /*
+   * Offer the instruction once per visit, and only while nothing has been
+   * configured. Saving the settings flips the flag, so it does not come back.
+   */
+  useEffect(() => {
+    if (isLoadingSettings || isSettingConfigured) return;
+    if (hasOfferedInstruction.current) return;
+
+    hasOfferedInstruction.current = true;
+    setIsInstructionOpen(true);
+  }, [isLoadingSettings, isSettingConfigured]);
+
+  /**
+   * Documents start optional - an admin opts them in. The fallbacks below
+   * match that, so a failed fetch cannot quietly mark twenty-two documents
+   * mandatory.
+   */
+  const defaultSettings = () =>
+    REQUIRED_DOCUMENTS_LIST.map((name) => ({ name, isRequired: false }));
+
+  const fetchDocumentSettings = async () => {
+    if (!eid) return;
+    setIsLoadingSettings(true);
+    try {
+      const res = await axiosInstance.get(
+        `/employee-document-settings/employee/${eid}`
+      );
+      const record = res.data?.data || {};
+      const data = record?.documents ?? record;
+      const docs = Array.isArray(data) ? data : [];
+
+      setSettingId(record?._id || null);
+      // Absent on records written before the flag existed - those predate the
+      // instruction, so they are treated as already configured.
+      setIsSettingConfigured(record?.isConfigured !== false);
+      setDocumentSettings(docs.length === 0 ? defaultSettings() : docs);
+    } catch (err: any) {
+      console.error('Failed to fetch document settings', err);
+      setSettingId(null);
+      setIsSettingConfigured(true);
+      setDocumentSettings(defaultSettings());
+    } finally {
+      setIsLoadingSettings(false);
+    }
+  };
+
+  /**
+   * An employee marked "no RTW check" has these three switched off for them,
+   * and the checkbox is disabled. Pulled out of the dialog so the bulk buttons
+   * honour the same rule rather than overriding it.
+   */
+  const isAutoDisabledDocument = (name: string) =>
+    !!userData?.noRtwCheck &&
+    ['Immigration Status', 'Right to Work', 'Passport'].includes(name);
+
+  /**
+   * Writes the whole document list and reflects it locally. Saving is what
+   * marks the settings configured, so the first-time instruction goes away
+   * once an admin has made any choice at all - including "none of these".
+   */
+  const persistSettings = async (updatedDocs: any[]) => {
+    setDocumentSettings(updatedDocs);
+
+    if (!settingId) {
+      console.error('No document setting record to update');
+      return;
+    }
+
+    setIsSavingSettings(true);
+    try {
+      await axiosInstance.patch(`/employee-document-settings/${settingId}`, {
+        documents: updatedDocs
+      });
+      setIsSettingConfigured(true);
+      // The required list drives the compliance badges, so re-read them.
+      fetchData();
+    } catch (e) {
+      console.error('Failed to update setting', e);
+    } finally {
+      setIsSavingSettings(false);
+    }
+  };
+
+  /**
+   * Documents switched off automatically for an employee with no
+   * right-to-work check can never be required, so they are left out of the
+   * "is everything selected?" question - otherwise the button could never
+   * reach its "all required" state for those employees.
+   */
+  const selectableSettings = documentSettings.filter(
+    (d) => !isAutoDisabledDocument(d.name)
+  );
+
+  const allSelectableRequired =
+    selectableSettings.length > 0 &&
+    selectableSettings.every((d) => d.isRequired);
+
+  const handleToggleSetting = (name: string, checked: boolean) => {
+    persistSettings(
+      documentSettings.map((d) =>
+        d.name === name ? { ...d, isRequired: checked } : d
+      )
+    );
+  };
+
+  /**
+   * Select all / unselect all. The documents switched off automatically for an
+   * employee with no right-to-work check are left alone - the bulk buttons
+   * must not turn back on what that setting deliberately turned off.
+   */
+  const handleSetAllSettings = (isRequired: boolean) => {
+    persistSettings(
+      documentSettings.map((d) =>
+        isAutoDisabledDocument(d.name)
+          ? { ...d, isRequired: false }
+          : { ...d, isRequired }
+      )
+    );
+  };
 
   // Clean up camera on unmount or dialog close
   useEffect(() => {
@@ -190,7 +337,10 @@ export default function EmployeeDocumentTab() {
     }
     return () => {
       stopCamera();
-      if (capturedImagePreview) URL.revokeObjectURL(capturedImagePreview);
+      if (capturedPreviewRef.current) {
+        URL.revokeObjectURL(capturedPreviewRef.current);
+        capturedPreviewRef.current = null;
+      }
     };
   }, [isDialogOpen]);
 
@@ -201,7 +351,10 @@ export default function EmployeeDocumentTab() {
       (t) => t === 'Reference'
     ).length;
 
-    let dynamicRequiredList = [...REQUIRED_DOCUMENTS_LIST];
+    // Only the documents this employee's settings mark as required.
+    let dynamicRequiredList = documentSettings
+      .filter((d) => d.isRequired)
+      .map((d) => d.name as string);
 
     if (userData?.noRtwCheck) {
       dynamicRequiredList = dynamicRequiredList.filter(
@@ -236,28 +389,31 @@ export default function EmployeeDocumentTab() {
     };
 
     const requiredOpts = filterUploaded(dynamicRequiredList);
-    const optionalOpts = filterUploaded(OPTIONAL_DOCUMENTS_LIST);
+    // const optionalOpts = filterUploaded(OPTIONAL_DOCUMENTS_LIST);
 
     return [
       {
         label: 'Required Documents (Missing)',
         options: requiredOpts
       },
-      {
-        label: 'Optional Documents',
-        options: optionalOpts
-      },
+      // {
+      //   label: 'Optional Documents',
+      //   options: optionalOpts
+      // },
       {
         label: 'Custom',
         options: [{ label: '+ Other (Type Manually)', value: 'Other' }]
       }
     ];
-  }, [documents, userData]);
+  }, [documents, userData, documentSettings]);
 
   // --- Helpers ---
   const clearCaptureState = () => {
     setCapturedImageFile(null);
-    if (capturedImagePreview) URL.revokeObjectURL(capturedImagePreview);
+    if (capturedPreviewRef.current) {
+      URL.revokeObjectURL(capturedPreviewRef.current);
+      capturedPreviewRef.current = null;
+    }
     setCapturedImagePreview(null);
   };
 
@@ -269,13 +425,8 @@ export default function EmployeeDocumentTab() {
       const stream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: 'environment' }
       });
-      setCameraStream(stream);
+      cameraStreamRef.current = stream;
       setIsCameraOpen(true);
-      setTimeout(() => {
-        if (videoRef.current) {
-          videoRef.current.srcObject = stream;
-        }
-      }, 100);
     } catch (err) {
       console.error('Camera access denied:', err);
       setUploadError(
@@ -285,12 +436,24 @@ export default function EmployeeDocumentTab() {
   };
 
   const stopCamera = () => {
-    if (cameraStream) {
-      cameraStream.getTracks().forEach((track) => track.stop());
-      setCameraStream(null);
+    if (cameraStreamRef.current) {
+      cameraStreamRef.current.getTracks().forEach((track) => track.stop());
+      cameraStreamRef.current = null;
     }
+    if (videoRef.current) videoRef.current.srcObject = null;
     setIsCameraOpen(false);
   };
+
+  /*
+   * The <video> is only mounted once the camera view renders, so the stream is
+   * attached here rather than on a timer from startCamera - a slow render used
+   * to leave the preview black.
+   */
+  useEffect(() => {
+    if (isCameraOpen && videoRef.current && cameraStreamRef.current) {
+      videoRef.current.srcObject = cameraStreamRef.current;
+    }
+  }, [isCameraOpen]);
 
   const capturePhoto = () => {
     if (videoRef.current && canvasRef.current) {
@@ -307,8 +470,10 @@ export default function EmployeeDocumentTab() {
             const file = new File([blob], `capture-${Date.now()}.jpg`, {
               type: 'image/jpeg'
             });
+            const previewUrl = URL.createObjectURL(blob);
+            capturedPreviewRef.current = previewUrl;
             setCapturedImageFile(file);
-            setCapturedImagePreview(URL.createObjectURL(blob));
+            setCapturedImagePreview(previewUrl);
             stopCamera();
           }
         },
@@ -349,7 +514,7 @@ export default function EmployeeDocumentTab() {
     setEditingDoc(doc);
     const isStandard = [
       ...REQUIRED_DOCUMENTS_LIST,
-      ...OPTIONAL_DOCUMENTS_LIST
+      // ...OPTIONAL_DOCUMENTS_LIST
     ].includes(doc.documentTitle);
 
     if (isStandard) {
@@ -450,11 +615,11 @@ export default function EmployeeDocumentTab() {
     }
     return (
       <div className="flex flex-col items-center justify-center rounded-lg border border-gray-200 bg-white p-8 text-center shadow-sm">
-        <FileText className="mb-4 h-16 w-16 text-gray-400" />
-        <h3 className="text-lg font-medium text-gray-900">
+        <FileText className="mb-4 h-16 w-16 text-black" />
+        <h3 className="text-lg font-medium text-black">
           Preview not available
         </h3>
-        <p className="mb-6 mt-2 text-sm text-gray-500">
+        <p className="mb-6 mt-2 text-sm text-black">
           This file format cannot be safely previewed in the browser.
         </p>
         <Button
@@ -520,9 +685,23 @@ export default function EmployeeDocumentTab() {
     }
   };
 
+  /**
+   * uploadedDocUrls is the source of truth for what will be saved: when
+   * editing, the document's already-saved files come first and this session's
+   * uploads follow. filesToUpload only covers that tail, so it is offset by
+   * the number of pre-existing URLs.
+   */
+  const existingUrlCount = Math.max(
+    uploadedDocUrls.length - filesToUpload.length,
+    0
+  );
+
   const removeUploadedFile = (index: number) => {
     setUploadedDocUrls((prev) => prev.filter((_, i) => i !== index));
-    setFilesToUpload((prev) => prev.filter((_, i) => i !== index));
+    const fileIndex = index - existingUrlCount;
+    if (fileIndex >= 0) {
+      setFilesToUpload((prev) => prev.filter((_, i) => i !== fileIndex));
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -530,7 +709,7 @@ export default function EmployeeDocumentTab() {
 
     let finalTitle = selectedOption?.value;
     if (finalTitle === 'Other') {
-      finalTitle = customDocTitle;
+      finalTitle = customDocTitle.trim();
     }
 
     if (!eid || uploadedDocUrls.length === 0 || !finalTitle) {
@@ -612,169 +791,207 @@ export default function EmployeeDocumentTab() {
   return (
     <div className="w-full space-y-6">
       {/* 1. Header & Actions */}
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <div className="flex flex-col gap-4 ">
         <div>
-          <h3 className="text-2xl font-bold tracking-tight text-gray-900">
+          <h3 className="text-2xl font-bold tracking-tight text-black">
             Documents
           </h3>
         </div>
 
-        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-          <DialogTrigger asChild>
+        <div className="flex items-center justify-between gap-2">
+          {/* Action Required sits on the toolbar rather than in a panel of its
+              own: it is a thing to act on, so it belongs with the actions. The
+              missing documents are listed in its dialog, not inline - the list
+              was as long as the table it sat above. Nothing is shown when the
+              employee is compliant; no news is good news. */}
+          {!isLoading &&
+            complianceStatus &&
+            complianceStatus.missingDocuments.length > 0 && (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setIsActionDialogOpen(true)}
+                className="border-red-200 bg-red-50 text-xs text-red-700 hover:bg-red-100 hover:text-red-800"
+                title="View missing mandatory documents"
+              >
+                <AlertCircle className="mr-1 h-4 w-4" />
+                Action Required ({complianceStatus.missingDocuments.length})
+              </Button>
+            )}
+
+          <div className="ml-auto flex items-center gap-2">
             <Button
-              onClick={handleOpenCreate}
-              className="bg-watney text-white shadow-sm hover:bg-watney/90"
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                setIsSettingsOpen(true);
+                fetchDocumentSettings();
+              }}
+              className="text-xs"
+              title="Document Settings"
             >
-              <Plus className="mr-2 h-4 w-4" /> Upload Document
+              <Settings className="mr-1 h-4 w-4" /> Settings
             </Button>
-          </DialogTrigger>
 
-          <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-xl">
-            <DialogHeader>
-              <DialogTitle>
-                {editingDoc ? 'Edit Document' : 'Upload New Document'}
-              </DialogTitle>
-              <DialogDescription>
-                Select the document type and attach the corresponding file(s).
-              </DialogDescription>
-            </DialogHeader>
+            <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+              <DialogTrigger asChild>
+                <Button
+                  onClick={handleOpenCreate}
+                  className="bg-watney text-white shadow-sm hover:bg-watney/90"
+                >
+                  <Plus className="mr-2 h-4 w-4" /> Upload Document
+                </Button>
+              </DialogTrigger>
 
-            <form onSubmit={handleSubmit} className="space-y-5 py-4">
-              <div className="space-y-2">
-                <Label>
-                  Document Title <span className="text-red-500">*</span>
-                </Label>
-                <ReactSelect
-                  options={selectOptions}
-                  value={selectedOption}
-                  onChange={setSelectedOption}
-                  placeholder="Search or Select Document..."
-                  styles={customSelectStyles}
-                />
-                {selectedOption?.value === 'Other' && (
-                  <div className="mt-2 duration-200 animate-in fade-in zoom-in-95">
-                    <Input
-                      placeholder="Type custom document name..."
-                      value={customDocTitle}
-                      onChange={(e) => setCustomDocTitle(e.target.value)}
-                      className="bg-gray-50"
-                      required
+              <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-xl">
+                <DialogHeader>
+                  <DialogTitle>
+                    {editingDoc ? 'Edit Document' : 'Upload New Document'}
+                  </DialogTitle>
+                  <DialogDescription>
+                    Select the document type and attach the corresponding
+                    file(s).
+                  </DialogDescription>
+                </DialogHeader>
+
+                <form onSubmit={handleSubmit} className="space-y-5 py-4">
+                  <div className="space-y-2">
+                    <Label>
+                      Document Title <span className="text-red-500">*</span>
+                    </Label>
+                    <ReactSelect
+                      options={selectOptions}
+                      value={selectedOption}
+                      onChange={setSelectedOption}
+                      placeholder="Search or Select Document..."
+                      styles={customSelectStyles}
+                    />
+                    {selectedOption?.value === 'Other' && (
+                      <div className="mt-2 duration-200 animate-in fade-in zoom-in-95">
+                        <Input
+                          placeholder="Type custom document name..."
+                          value={customDocTitle}
+                          onChange={(e) => setCustomDocTitle(e.target.value)}
+                          className="bg-gray-50"
+                          required
+                        />
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Note Field */}
+                  <div className="space-y-2">
+                    <Label htmlFor="doc-note">
+                      Note{' '}
+                      <span className="text-xs font-normal text-black">
+                        (Optional)
+                      </span>
+                    </Label>
+                    <Textarea
+                      id="doc-note"
+                      placeholder="Add any relevant notes about this document..."
+                      value={note}
+                      onChange={(e) => setNote(e.target.value)}
+                      className="resize-none bg-gray-50 text-sm"
+                      rows={3}
                     />
                   </div>
-                )}
-              </div>
 
-              {/* Note Field */}
-              <div className="space-y-2">
-                <Label htmlFor="doc-note">
-                  Note{' '}
-                  <span className="text-xs font-normal text-gray-400">
-                    (Optional)
-                  </span>
-                </Label>
-                <Textarea
-                  id="doc-note"
-                  placeholder="Add any relevant notes about this document..."
-                  value={note}
-                  onChange={(e) => setNote(e.target.value)}
-                  className="resize-none bg-gray-50 text-sm"
-                  rows={3}
-                />
-              </div>
-
-              <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <Label>
-                    File Attachment <span className="text-red-500">*</span>
-                  </Label>
-                  {!isCameraOpen && !capturedImagePreview && !isUploading && (
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={startCamera}
-                      className="text-xs font-medium"
-                    >
-                      <Camera className="mr-2 h-3.5 w-3.5" /> Take Photo
-                    </Button>
-                  )}
-                </div>
-
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  onChange={handleFileSelect}
-                  className="hidden"
-                  multiple
-                  accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
-                  disabled={
-                    isUploading || isCameraOpen || !!capturedImagePreview
-                  }
-                />
-
-                {/* --- CAMERA / PREVIEW / DRAG & DROP AREA --- */}
-                {isCameraOpen ? (
-                  <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-lg bg-black text-center shadow-inner">
-                    <video
-                      ref={videoRef}
-                      autoPlay
-                      playsInline
-                      className="h-auto max-h-[350px] w-full object-cover"
-                    />
-                    <canvas ref={canvasRef} className="hidden" />
-                    <div className="absolute bottom-4 flex gap-3">
-                      <Button
-                        type="button"
-                        variant="destructive"
-                        size="sm"
-                        onClick={stopCamera}
-                      >
-                        <X className="mr-1 h-4 w-4" /> Cancel
-                      </Button>
-                      <Button
-                        type="button"
-                        className="bg-white font-semibold text-black hover:bg-gray-200"
-                        size="sm"
-                        onClick={capturePhoto}
-                      >
-                        <Camera className="mr-2 h-4 w-4" /> Capture
-                      </Button>
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <Label>
+                        File Attachment <span className="text-red-500">*</span>
+                      </Label>
+                      {!isCameraOpen &&
+                        !capturedImagePreview &&
+                        !isUploading && (
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onClick={startCamera}
+                            className="text-xs font-medium"
+                          >
+                            <Camera className="mr-2 h-3.5 w-3.5" /> Take Photo
+                          </Button>
+                        )}
                     </div>
-                  </div>
-                ) : capturedImagePreview ? (
-                  <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-lg bg-gray-900 p-2 text-center shadow-inner">
-                    <img
-                      src={capturedImagePreview}
-                      alt="Captured Preview"
-                      className="h-auto max-h-[350px] w-full rounded-md object-contain"
-                    />
-                    <div className="absolute bottom-4 flex gap-3">
-                      <Button
-                        type="button"
-                        variant="secondary"
-                        size="sm"
-                        onClick={retakePhoto}
-                        className="bg-white/90 text-gray-900 backdrop-blur-sm hover:bg-white"
-                      >
-                        <RefreshCw className="mr-2 h-4 w-4" /> Retake
-                      </Button>
-                      <Button
-                        type="button"
-                        className="bg-watney text-white shadow-md hover:bg-watney/90"
-                        size="sm"
-                        onClick={acceptPhoto}
-                      >
-                        <Check className="mr-2 h-4 w-4" /> Accept & Upload
-                      </Button>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="space-y-3">
-                    <div
-                      onClick={() =>
-                        !isUploading && fileInputRef.current?.click()
+
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      onChange={handleFileSelect}
+                      className="hidden"
+                      multiple
+                      accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                      disabled={
+                        isUploading || isCameraOpen || !!capturedImagePreview
                       }
-                      className={`relative flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed p-6 text-center transition-colors
+                    />
+
+                    {/* --- CAMERA / PREVIEW / DRAG & DROP AREA --- */}
+                    {isCameraOpen ? (
+                      <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-lg bg-black text-center shadow-inner">
+                        <video
+                          ref={videoRef}
+                          autoPlay
+                          playsInline
+                          className="h-auto max-h-[350px] w-full object-cover"
+                        />
+                        <canvas ref={canvasRef} className="hidden" />
+                        <div className="absolute bottom-4 flex gap-3">
+                          <Button
+                            type="button"
+                            variant="destructive"
+                            size="sm"
+                            onClick={stopCamera}
+                          >
+                            <X className="mr-1 h-4 w-4" /> Cancel
+                          </Button>
+                          <Button
+                            type="button"
+                            className="bg-white font-semibold text-black hover:bg-gray-200"
+                            size="sm"
+                            onClick={capturePhoto}
+                          >
+                            <Camera className="mr-2 h-4 w-4" /> Capture
+                          </Button>
+                        </div>
+                      </div>
+                    ) : capturedImagePreview ? (
+                      <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-lg bg-gray-900 p-2 text-center shadow-inner">
+                        <img
+                          src={capturedImagePreview}
+                          alt="Captured Preview"
+                          className="h-auto max-h-[350px] w-full rounded-md object-contain"
+                        />
+                        <div className="absolute bottom-4 flex gap-3">
+                          <Button
+                            type="button"
+                            variant="secondary"
+                            size="sm"
+                            onClick={retakePhoto}
+                            className="bg-white/90 text-black backdrop-blur-sm hover:bg-white"
+                          >
+                            <RefreshCw className="mr-2 h-4 w-4" /> Retake
+                          </Button>
+                          <Button
+                            type="button"
+                            className="bg-watney text-white shadow-md hover:bg-watney/90"
+                            size="sm"
+                            onClick={acceptPhoto}
+                          >
+                            <Check className="mr-2 h-4 w-4" /> Accept & Upload
+                          </Button>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="space-y-3">
+                        <div
+                          onClick={() =>
+                            !isUploading && fileInputRef.current?.click()
+                          }
+                          className={`relative flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed p-6 text-center transition-colors
                         ${
                           isUploading
                             ? 'cursor-wait border-blue-300 bg-blue-50'
@@ -782,88 +999,75 @@ export default function EmployeeDocumentTab() {
                               ? 'border-emerald-300 bg-emerald-50'
                               : 'border-gray-200 bg-gray-50 hover:border-gray-400 hover:bg-gray-100'
                         }`}
-                    >
-                      {isUploading ? (
-                        <div className="flex flex-col items-center gap-2">
-                          <Loader2 className="h-8 w-8 animate-spin text-blue-500" />
-                          <p className="text-sm font-medium text-blue-700">
-                            Uploading... {Math.round(uploadProgress)}%
-                          </p>
-                        </div>
-                      ) : uploadedDocUrls.length > 0 ? (
-                        <div className="flex flex-col items-center gap-2">
-                          <CheckCircle className="h-8 w-8 text-emerald-500" />
-                          <p className="text-sm font-medium text-emerald-700">
-                            {uploadedDocUrls.length} file(s) ready
-                          </p>
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setUploadedDocUrls([]);
-                              setFilesToUpload([]);
-                            }}
-                            className="mt-1 text-xs font-semibold text-emerald-800 hover:underline"
-                          >
-                            Remove all files
-                          </button>
-                        </div>
-                      ) : (
-                        <div className="flex flex-col items-center gap-2">
-                          <div className="rounded-full bg-white p-2 shadow-sm">
-                            <Upload className="h-5 w-5 text-gray-400" />
-                          </div>
-                          <div className="text-sm text-gray-600">
-                            <span className="font-semibold text-theme">
-                              Click to upload
-                            </span>{' '}
-                            or drag and drop
-                          </div>
-                          <p className="text-xs text-gray-400">
-                            PDF, DOCX, JPG (Max 20MB each)
-                          </p>
-                        </div>
-                      )}
-                    </div>
-
-                    {uploadedDocUrls.length > 0 && (
-                      <div className="space-y-2">
-                        <Label className="text-sm font-medium text-gray-700">
-                          Uploaded Files ({uploadedDocUrls.length})
-                        </Label>
-                        <div className="max-h-40 space-y-1 overflow-y-auto">
-                          {filesToUpload.map((file, index) => (
-                            <div
-                              key={index}
-                              className="flex items-center justify-between rounded-lg bg-gray-50 p-2 text-xs"
-                            >
-                              <div className="flex items-center gap-2 truncate">
-                                <FileText className="h-3 w-3 flex-shrink-0 text-gray-400" />
-                                <span className="truncate">{file.name}</span>
-                              </div>
+                        >
+                          {isUploading ? (
+                            <div className="flex flex-col items-center gap-2">
+                              <Loader2 className="h-8 w-8 animate-spin text-blue-500" />
+                              <p className="text-sm font-medium text-blue-700">
+                                Uploading... {Math.round(uploadProgress)}%
+                              </p>
+                            </div>
+                          ) : uploadedDocUrls.length > 0 ? (
+                            <div className="flex flex-col items-center gap-2">
+                              <CheckCircle className="h-8 w-8 text-emerald-500" />
+                              <p className="text-sm font-medium text-emerald-700">
+                                {uploadedDocUrls.length} file(s) ready
+                              </p>
                               <button
                                 type="button"
-                                onClick={() => removeUploadedFile(index)}
-                                className="ml-2 flex-shrink-0 text-gray-400 hover:text-red-500"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setUploadedDocUrls([]);
+                                  setFilesToUpload([]);
+                                }}
+                                className="mt-1 text-xs font-semibold text-emerald-800 hover:underline"
                               >
-                                <X className="h-3 w-3" />
+                                Remove all files
                               </button>
                             </div>
-                          ))}
-                          {editingDoc &&
-                            uploadedDocUrls
-                              .slice(filesToUpload.length)
-                              .map((url, index) => {
+                          ) : (
+                            <div className="flex flex-col items-center gap-2">
+                              <div className="rounded-full bg-white p-2 shadow-sm">
+                                <Upload className="h-5 w-5 text-black" />
+                              </div>
+                              <div className="text-sm text-black">
+                                <span className="font-semibold text-watney">
+                                  Click to upload
+                                </span>{' '}
+                                or drag and drop
+                              </div>
+                              <p className="text-xs text-black">
+                                PDF, DOCX, JPG (Max 20MB each)
+                              </p>
+                            </div>
+                          )}
+                        </div>
+
+                        {uploadedDocUrls.length > 0 && (
+                          <div className="space-y-2">
+                            <Label className="text-sm font-medium text-black">
+                              Uploaded Files ({uploadedDocUrls.length})
+                            </Label>
+                            {/* One list over uploadedDocUrls, so every row's
+                            remove button carries the index the file actually
+                            has. Walking filesToUpload separately meant the
+                            saved files and the new ones were listed under
+                            each other's indexes while editing. */}
+                            <div className="max-h-40 space-y-1 overflow-y-auto">
+                              {uploadedDocUrls.map((url, index) => {
+                                const newFile =
+                                  filesToUpload[index - existingUrlCount];
                                 const fileName =
-                                  url.split('/').pop() ||
-                                  `Existing file ${index + 1}`;
+                                  newFile?.name ||
+                                  url.split('/').pop()?.split('?')[0] ||
+                                  `File ${index + 1}`;
                                 return (
                                   <div
-                                    key={`existing-${index}`}
+                                    key={`${url}-${index}`}
                                     className="flex items-center justify-between rounded-lg bg-gray-50 p-2 text-xs"
                                   >
                                     <div className="flex items-center gap-2 truncate">
-                                      <FileText className="h-3 w-3 flex-shrink-0 text-gray-400" />
+                                      <FileText className="h-3 w-3 flex-shrink-0 text-black" />
                                       <span
                                         className="truncate"
                                         title={fileName}
@@ -873,120 +1077,71 @@ export default function EmployeeDocumentTab() {
                                     </div>
                                     <button
                                       type="button"
-                                      onClick={() =>
-                                        removeUploadedFile(
-                                          filesToUpload.length + index
-                                        )
-                                      }
-                                      className="ml-2 flex-shrink-0 text-gray-400 hover:text-red-500"
+                                      onClick={() => removeUploadedFile(index)}
+                                      className="ml-2 flex-shrink-0 text-black hover:text-red-500"
                                     >
                                       <X className="h-3 w-3" />
                                     </button>
                                   </div>
                                 );
                               })}
-                        </div>
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="sm"
-                          onClick={() => fileInputRef.current?.click()}
-                          disabled={isUploading}
-                          className="w-full text-xs"
-                        >
-                          <Plus className="mr-1 h-3 w-3" /> Add More Files
-                        </Button>
+                            </div>
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="sm"
+                              onClick={() => fileInputRef.current?.click()}
+                              disabled={isUploading}
+                              className="w-full text-xs"
+                            >
+                              <Plus className="mr-1 h-3 w-3" /> Add More Files
+                            </Button>
+                          </div>
+                        )}
                       </div>
                     )}
+
+                    {uploadError && (
+                      <p className="flex items-center gap-2 text-sm text-red-600">
+                        <AlertCircle className="h-4 w-4" /> {uploadError}
+                      </p>
+                    )}
                   </div>
-                )}
 
-                {uploadError && (
-                  <p className="flex items-center gap-2 text-sm text-red-600">
-                    <AlertCircle className="h-4 w-4" /> {uploadError}
-                  </p>
-                )}
-              </div>
-
-              <DialogFooter className="flex gap-2">
-                <Button
-                  type="button"
-                  className="border border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
-                  onClick={() => setIsDialogOpen(false)}
-                  disabled={isSubmitting}
-                >
-                  Cancel
-                </Button>
-                <Button
-                  type="submit"
-                  className="bg-watney text-white hover:bg-watney/90"
-                  disabled={
-                    isSubmitting ||
-                    uploadedDocUrls.length === 0 ||
-                    !selectedOption
-                  }
-                >
-                  {isSubmitting ? (
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  ) : (
-                    'Save Document'
-                  )}
-                </Button>
-              </DialogFooter>
-            </form>
-          </DialogContent>
-        </Dialog>
-      </div>
-
-      {/* 2. Status Section */}
-      {!isLoading && complianceStatus && (
-        <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-          <div className="p-4">
-            {complianceStatus.missingDocuments.length > 0 ? (
-              <div className="flex flex-col gap-3">
-                <div className="flex items-start gap-3 rounded-md bg-red-50 p-3">
-                  <AlertCircle className="mt-0.5 h-5 w-5 text-red-600" />
-                  <div>
-                    <h5 className="text-sm font-medium text-red-900">
-                      Action Required
-                    </h5>
-                    <p className="text-sm text-red-700">
-                      This employee is missing{' '}
-                      <span className="font-bold">
-                        {complianceStatus.missingDocuments.length}
-                      </span>{' '}
-                      mandatory document(s).
-                    </p>
-                  </div>
-                </div>
-                <div className="flex flex-wrap gap-2 pt-1">
-                  {complianceStatus.missingDocuments.map((doc, idx) => (
-                    <Badge
-                      key={idx}
-                      variant="outline"
-                      className="border-red-200 bg-white font-normal text-red-700"
+                  <DialogFooter className="flex gap-2">
+                    <Button
+                      type="button"
+                      className="border border-gray-300 bg-white text-black hover:bg-gray-50"
+                      onClick={() => setIsDialogOpen(false)}
+                      disabled={isSubmitting}
                     >
-                      Missing: {doc}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-            ) : (
-              <div className="flex items-center gap-3 rounded-md bg-green-50 p-3">
-                <CheckCircle className="h-5 w-5 text-green-600" />
-                <div>
-                  <h5 className="text-sm font-medium text-green-900">
-                    Fully Compliant
-                  </h5>
-                  <p className="text-sm text-green-700">
-                    All mandatory documents have been uploaded successfully.
-                  </p>
-                </div>
-              </div>
-            )}
+                      Cancel
+                    </Button>
+                    <Button
+                      type="submit"
+                      className="bg-watney text-white hover:bg-watney/90"
+                      disabled={
+                        isSubmitting ||
+                        isUploading ||
+                        uploadedDocUrls.length === 0 ||
+                        !selectedOption ||
+                        (selectedOption.value === 'Other' &&
+                          !customDocTitle.trim())
+                      }
+                    >
+                      {isSubmitting ? (
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      ) : (
+                        'Save Document'
+                      )}
+                    </Button>
+                  </DialogFooter>
+                </form>
+              </DialogContent>
+            </Dialog>
           </div>
         </div>
-      )}
+      </div>
 
       {/* 3. Documents Table */}
       <div className="overflow-hidden">
@@ -997,12 +1152,12 @@ export default function EmployeeDocumentTab() {
         ) : documents.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-12 text-center">
             <div className="rounded-full bg-gray-50 p-4">
-              <FileText className="h-8 w-8 text-gray-400" />
+              <FileText className="h-8 w-8 text-black" />
             </div>
-            <h3 className="mt-2 text-sm font-semibold text-gray-900">
+            <h3 className="mt-2 text-sm font-semibold text-black">
               No documents
             </h3>
-            <p className="mt-1 text-sm text-gray-500">
+            <p className="mt-1 text-sm text-black">
               Upload documents to ensure compliance.
             </p>
           </div>
@@ -1010,16 +1165,16 @@ export default function EmployeeDocumentTab() {
           <Table>
             <TableHeader className="bg-gray-50">
               <TableRow>
-                <TableHead className="w-[35%] font-semibold text-gray-900">
+                <TableHead className="w-[35%] font-semibold text-black">
                   Document Title
                 </TableHead>
-                <TableHead className="w-[20%] font-semibold text-gray-900">
+                <TableHead className="w-[20%] font-semibold text-black">
                   Note
                 </TableHead>
-                <TableHead className="w-[15%] font-semibold text-gray-900">
+                <TableHead className="w-[15%] font-semibold text-black">
                   Uploaded At
                 </TableHead>
-                <TableHead className="text-right font-semibold text-gray-900">
+                <TableHead className="text-right font-semibold text-black">
                   Actions
                 </TableHead>
               </TableRow>
@@ -1034,22 +1189,22 @@ export default function EmployeeDocumentTab() {
                           <FileText className="h-4 w-4 text-blue-600" />
                         </div>
                         <div>
-                          <span className="font-medium text-gray-900">
+                          <span className="font-medium text-black">
                             {doc.documentTitle}
                           </span>
                         </div>
                       </div>
                     </TableCell>
-                    <TableCell className="text-sm text-gray-500">
+                    <TableCell className="text-sm text-black">
                       {doc.note ? (
                         <span className="line-clamp-2">{doc.note}</span>
                       ) : (
-                        <span className="text-gray-300">—</span>
+                        <span className="text-black">—</span>
                       )}
                     </TableCell>
-                    <TableCell className="text-sm text-gray-500">
+                    <TableCell className="text-sm text-black">
                       {doc.createdAt
-                        ? moment(doc.createdAt).format(DATE_FORMAT)
+                        ? moment(doc.createdAt).format('DD MMM, YYYY')
                         : '-'}
                     </TableCell>
                     <TableCell className="text-right">
@@ -1112,10 +1267,10 @@ export default function EmployeeDocumentTab() {
         <DialogContent className="flex h-[85vh] max-w-4xl flex-col gap-0 overflow-hidden p-0 sm:rounded-xl">
           <div className="z-10 flex items-center justify-between border-b bg-white px-6 py-4">
             <div>
-              <DialogTitle className="text-lg font-semibold text-gray-900">
+              <DialogTitle className="text-lg font-semibold text-black">
                 Document Preview
               </DialogTitle>
-              <DialogDescription className="mt-1 max-w-sm truncate text-xs text-gray-500">
+              <DialogDescription className="mt-1 max-w-sm truncate text-xs text-black">
                 {previewUrl?.split('/').pop()?.split('?')[0] ||
                   'Unknown Document'}
               </DialogDescription>
@@ -1141,6 +1296,168 @@ export default function EmployeeDocumentTab() {
           <div className="relative flex flex-1 flex-col items-center justify-center overflow-auto bg-gray-100 p-4">
             {renderPreviewContent()}
           </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* 5. Document Settings Dialog */}
+      <Dialog open={isSettingsOpen} onOpenChange={setIsSettingsOpen}>
+        <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-lg lg:max-w-6xl">
+          <DialogHeader>
+            <DialogTitle>Document Settings</DialogTitle>
+            <DialogDescription>
+              Configure which documents are required for this employee.
+              {userData?.noRtwCheck ? (
+                <span className="ml-2 rounded bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-700">
+                  No RTW Check Enabled
+                </span>
+              ) : null}
+            </DialogDescription>
+          </DialogHeader>
+          {!isLoadingSettings && (
+            <div className="flex items-center justify-between gap-2 border-b border-gray-100 pb-2">
+              <span className="text-xs text-black">
+                {documentSettings.filter((d) => d.isRequired).length} of{' '}
+                {documentSettings.length} required
+              </span>
+              {/* One button that flips. Two buttons meant one of them was
+                  always a no-op - "Select All" with everything already
+                  selected does nothing, and the label said otherwise. */}
+              <Button
+                size="sm"
+                disabled={isSavingSettings || selectableSettings.length === 0}
+                onClick={() => handleSetAllSettings(!allSelectableRequired)}
+              >
+                {allSelectableRequired
+                  ? 'Mark All as Optional'
+                  : 'Mark All as Required'}
+              </Button>
+            </div>
+          )}
+
+          {/* Two columns once there is room for them - twenty-two rows in a
+              single narrow list meant scrolling past most of them to reach the
+              one you wanted. Still one column on smaller screens, where a
+              split would squeeze the longer document names. */}
+          <div className="grid grid-cols-1 gap-3 py-2 lg:grid-cols-3">
+            {isLoadingSettings ? (
+              <div className="col-span-full flex items-center justify-center py-4 text-sm text-black">
+                Loading settings...
+              </div>
+            ) : (
+              documentSettings.map((doc: any) => {
+                const isAutoDisabled = isAutoDisabledDocument(doc.name);
+                return (
+                  <div
+                    key={doc.name}
+                    className="flex items-center justify-between gap-3 rounded-lg border border-gray-100 bg-white px-3 py-2 shadow-sm"
+                  >
+                    <span className="text-sm font-medium text-black">
+                      {doc.name}
+                    </span>
+                    <label className="inline-flex shrink-0 items-center gap-2 text-xs text-black">
+                      <Checkbox
+                        checked={!!doc.isRequired}
+                        disabled={isAutoDisabled || isSavingSettings}
+                        onCheckedChange={(checked) =>
+                          handleToggleSetting(doc.name, checked === true)
+                        }
+                      />
+                      <span>
+                        {isAutoDisabled
+                          ? 'Not Required (Auto)'
+                          : doc.isRequired
+                            ? 'Required'
+                            : 'Not Required'}
+                      </span>
+                    </label>
+                  </div>
+                );
+              })
+            )}
+          </div>
+          <DialogFooter className="mt-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setIsSettingsOpen(false)}
+            >
+              Close
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* First-time setup instruction.
+          Its own dialog rather than a notice inside Settings: the point is to
+          be read before anything is configured, and a banner on a dialog the
+          admin has already chosen to open is a step too late. Acknowledging it
+          just closes it - they then open Settings themselves. */}
+      <Dialog open={isInstructionOpen} onOpenChange={setIsInstructionOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Configure Document Requirements</DialogTitle>
+            <DialogDescription>
+              Document requirements have not yet been configured for this
+              employee, so all documents are currently optional.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-3 py-1 text-sm text-black">
+            <p>
+              Open <span className="font-medium">Settings</span> to select the
+              documents this employee is required to provide, or use{' '}
+              <span className="font-medium">Mark All as Required</span> if they
+              all apply.
+            </p>
+            <p>
+              Compliance reporting will then monitor only the documents you have
+              selected.
+            </p>
+          </div>
+          <DialogFooter>
+            <Button
+              size="sm"
+              className="bg-watney text-white hover:bg-watney/90"
+              onClick={() => setIsInstructionOpen(false)}
+            >
+              Continue
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Action Required Dialog */}
+      <Dialog open={isActionDialogOpen} onOpenChange={setIsActionDialogOpen}>
+        <DialogContent className="flex max-h-[85vh] flex-col sm:max-w-4xl">
+          <DialogHeader>
+            <DialogTitle className="text-red-700">Action Required</DialogTitle>
+            <DialogDescription>
+              The following mandatory documents are missing for this employee.
+            </DialogDescription>
+          </DialogHeader>
+          {/* Only the list scrolls, so the heading and Close stay put however
+              many documents are outstanding. Two columns once there is room -
+              at this width a single column of short names left the dialog
+              mostly empty. */}
+          <div className="grid min-h-0 flex-1 grid-cols-1 gap-2 overflow-y-auto py-2 lg:grid-cols-2">
+            {complianceStatus?.missingDocuments.map((doc, idx) => (
+              <div
+                key={idx}
+                className="flex items-center gap-2 rounded-md bg-red-50 px-3 py-2 text-sm text-red-800"
+              >
+                <AlertCircle className="h-4 w-4 shrink-0 text-red-600" />
+                <span className="font-medium">{doc}</span>
+              </div>
+            ))}
+          </div>
+          <DialogFooter>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setIsActionDialogOpen(false)}
+            >
+              Close
+            </Button>
+          </DialogFooter>
         </DialogContent>
       </Dialog>
     </div>

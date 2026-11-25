@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react';
 import {
   ArrowLeft,
-  Users, // Icon for Supervision context
-  AlertCircle
+  Eye,
+  AlertCircle,
+  Calendar,
+  CheckCircle2
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -16,231 +18,193 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { BlinkingDots } from '@/components/shared/blinking-dots';
 import axiosInstance from '@/lib/axios';
-import { useNavigate, useParams } from 'react-router-dom';
-
-import 'react-datepicker/dist/react-datepicker.css';
-import { useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 import moment from '@/lib/moment-setup';
-import { DATE_FORMAT } from '@/lib/date-utils';
+import { useEmployeeAccess } from '@/routes/hooks/use-employee-access';
 
 // --- Interfaces ---
 
-interface ComplianceRow {
+interface SupervisionComplianceRow {
   _id: string; // User ID
-  supervisionRecordId?: string; // Document ID (optional if missing)
-  email: string;
   firstName: string;
   lastName: string;
+  email: string;
   scheduledDate: string | null;
-  // Status calculated on-the-fly
-  status?: 'not-scheduled' | 'overdue' | 'due-soon' | 'scheduled';
+  status: 'not-scheduled' | 'overdue' | 'due-soon' | 'scheduled' | 'missing';
 }
 
 const SupervisionExpiryPage = () => {
   const navigate = useNavigate();
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const { user } = useSelector((state: any) => state.auth);
-  const {id} = useParams()
+  const { canEdit } = useEmployeeAccess();
   const [loading, setLoading] = useState(true);
-  const [employees, setEmployees] = useState<ComplianceRow[]>([]);
-
-  // Schedule Settings - Default to 30
-  const [checkInterval, setCheckInterval] = useState<number>(30);
-
-  // --- 1. Fetch Schedule Settings ---
-  const fetchScheduleSettings = async () => {
-    if (!id) return;
-    try {
-      const res = await axiosInstance.get(
-        `/schedule-check?companyId=${id}`
-      );
-      const result = res.data?.data?.result;
-      if (result && result.length > 0) {
-        // Use supervisionCheckDate from settings
-        setCheckInterval(result[0].supervisionCheckDate || 30);
-      }
-    } catch (err) {
-      console.error('Error fetching schedule settings:', err);
-    }
-  };
-
-  // --- 2. Helper: Calculate Status ---
-  const getComplianceStatus = (dateString: string | null) => {
-    if (!dateString) return 'not-scheduled';
-
-    const now = moment().startOf('day');
-    const target = moment(dateString).startOf('day');
-    const diffDays = target.diff(now, 'days');
-
-    if (now.isAfter(target, 'day')) {
-      return 'overdue';
-    } else if (checkInterval > 0 && diffDays <= checkInterval) {
-      return 'due-soon';
-    } else {
-      return 'scheduled';
-    }
-  };
-
-  // --- 3. Fetch Employees ---
-  const fetchEmployees = async () => {
-    const companyId = id || user?.company;
-    if (!companyId) return;
-
-    setLoading(true);
-    try {
-      // Endpoint adapted for Supervision
-      const response = await axiosInstance.get(
-        `/schedule-status/${companyId}/supervision`
-      );
-
-      const rawData = response.data.data;
-
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const mappedData: ComplianceRow[] = rawData.map((item: any) => {
-        const userObj = item.employeeId || item;
-
-        return {
-          _id: userObj._id,
-          supervisionRecordId: item._id !== userObj._id ? item._id : undefined,
-          firstName: userObj.firstName || 'Unknown',
-          lastName: userObj.lastName || '',
-          email: userObj.email || '',
-          scheduledDate: item.scheduledDate || null, 
-        };
-      });
-
-      setEmployees(mappedData);
-    } catch (error) {
-      console.error('Failed to fetch Supervision list:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
+  const [data, setData] = useState<SupervisionComplianceRow[]>([]);
 
   useEffect(() => {
-    fetchScheduleSettings();
-    fetchEmployees();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user]);
+    const fetchData = async () => {
+      try {
+        setLoading(true);
+        const response = await axiosInstance.get(`/schedule-status/supervision`);
 
-  // --- 4. Helpers ---
-  const getStatusBadge = (status: string) => {
-    switch (status) {
-      case 'not-scheduled':
-        return <Badge className="bg-gray-500 text-white">Not Scheduled</Badge>;
-      case 'overdue':
-        return <Badge className="bg-red-600 text-white hover:bg-red-700">Overdue</Badge>;
-      case 'due-soon':
-        return <Badge className="bg-amber-500 text-white hover:bg-amber-600">Due Soon</Badge>;
-      case 'scheduled':
-        return <Badge className="bg-blue-500 text-white">Scheduled</Badge>;
-      default:
-        return <Badge className="bg-gray-500 text-white">{status}</Badge>;
-    }
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const employees = response.data.data.map((item: any) => ({
+          _id: item.employeeId._id,
+          firstName: item.employeeId.firstName,
+          lastName: item.employeeId.lastName,
+          email: item.employeeId.email,
+          scheduledDate: item.scheduledDate || null,
+          status: item.status || 'not-scheduled'
+        }));
+
+        setData(employees);
+      } catch (error) {
+        console.error('Error fetching Supervision status:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  const handleBack = () => {
+    navigate(-1);
   };
-
-  const formatDate = (dateString: string | null) => {
-    if (!dateString) return 'N/A';
-    return moment(dateString).format(DATE_FORMAT);
-  };
-
-  // --- 5. Handlers ---
 
   const handleEmployeeClick = (employeeId: string) => {
-    // Navigate to employee profile with the 'supervision' tab active
-    navigate(`/company/${id}/employee/${employeeId}`, {
+    navigate(`/dashboard/hr/employee/${employeeId}`, {
       state: { activeTab: 'supervision' }
     });
   };
 
+  const getStatusBadge = (status: string) => {
+    switch (status) {
+      case 'overdue':
+        return (
+          <Badge className="border-red-200 bg-red-100 text-red-800 hover:bg-red-100">
+            <AlertCircle className="mr-1 h-3 w-3" />
+            Overdue
+          </Badge>
+        );
+      case 'due-soon':
+        return (
+          <Badge className="border-amber-200 bg-amber-100 text-amber-800 hover:bg-amber-100">
+            <Calendar className="mr-1 h-3 w-3" />
+            Due Soon
+          </Badge>
+        );
+      case 'missing':
+      case 'not-scheduled':
+        return (
+          <Badge variant="outline" className="border-gray-300 text-black">
+            Not Scheduled
+          </Badge>
+        );
+      case 'scheduled':
+        return (
+          <Badge className="border-blue-200 bg-blue-100 text-blue-800 hover:bg-blue-100">
+            Scheduled
+          </Badge>
+        );
+      default:
+        return <Badge variant="secondary">{status}</Badge>;
+    }
+  };
+
+  const formatDate = (dateString: string | null) => {
+    if (!dateString)
+      return <span className="italic text-black">Not Set</span>;
+    return moment(dateString).format('DD MMM YYYY');
+  };
+
   return (
     <div className="">
-      <div className="space-y-3">
-        {/* Header */}
-        <div className="space-y-3 rounded-xl bg-white p-4 shadow-lg">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-3">
-              <div className="rounded-lg bg-indigo-100 p-2">
-                <Users className="h-6 w-6 text-indigo-700" />
-              </div>
-              <div>
-                <h1 className="text-2xl font-bold text-gray-900">
-                  Supervision Status
-                </h1>
-              </div>
-            </div>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => navigate(-1)}
-              className="bg-watney hover:bg-watney/90 flex items-center space-x-2 border-none text-white"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              <span>Back</span>
-            </Button>
+      <div className="space-y-3 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-black">
+              <Eye className="h-6 w-6 text-watney" />
+              Supervision Status
+            </h1>
           </div>
-
-          {/* Data Table */}
+          <Button size="sm" onClick={handleBack}>
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            back
+          </Button>
+        </div>
+        <div className="">
           {loading ? (
-            <div className="flex justify-center py-12">
+            <div className="flex h-64 items-center justify-center">
               <BlinkingDots size="large" color="bg-watney" />
             </div>
           ) : (
-            <div className="overflow-x-auto">
+            <div className="">
               <Table>
                 <TableHeader>
-                  <TableRow className="">
-                    <TableHead>Employee</TableHead>
-                    <TableHead>Scheduled Date</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead className="text-right">Action</TableHead>
+                  <TableRow>
+                    <TableHead className="font-semibold text-black">
+                      Employee
+                    </TableHead>
+                    <TableHead className="font-semibold text-black">
+                      Scheduled Date
+                    </TableHead>
+                    <TableHead className="font-semibold text-black">
+                      Status
+                    </TableHead>
+                    <TableHead className="text-right font-semibold text-black">
+                      Action
+                    </TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {employees.length === 0 ? (
+                  {data.length === 0 ? (
                     <TableRow>
-                      <TableCell
-                        colSpan={4}
-                        className="py-8 text-center text-gray-500"
-                      >
-                        No pending supervisions found.
+                      <TableCell colSpan={4} className="h-32 text-center">
+                        <div className="flex flex-col items-center justify-center gap-2 text-black">
+                          <CheckCircle2 className="h-8 w-8 text-green-500/50" />
+                          <p>All employees are compliant with supervision.</p>
+                        </div>
                       </TableCell>
                     </TableRow>
                   ) : (
-                    employees.map((emp) => {
-                      const status = getComplianceStatus(emp.scheduledDate);
-
-                      return (
-                        <TableRow
-                          key={emp._id}
-                          className="cursor-pointer transition-colors hover:bg-gray-50"
-                          onClick={() => handleEmployeeClick(emp._id)}
-                        >
-                          <TableCell>
-                            <p className="font-medium text-gray-900">
+                    data.map((emp) => (
+                      <TableRow
+                        key={emp._id}
+                        className="cursor-pointer transition-colors hover:bg-gray-50"
+                        onClick={() => handleEmployeeClick(emp._id)}
+                      >
+                        <TableCell>
+                          <div className="flex flex-col">
+                            <span className="font-medium text-black">
                               {emp.firstName} {emp.lastName}
-                            </p>
-                            <p className="text-sm text-gray-500">{emp.email}</p>
-                          </TableCell>
-                          <TableCell className="font-medium text-gray-600">
-                             {formatDate(emp.scheduledDate)}
-                          </TableCell>
-                          <TableCell>{getStatusBadge(status)}</TableCell>
-                          <TableCell className="text-right">
+                            </span>
+                            <span className="text-sm text-black">
+                              {emp.email}
+                            </span>
+                          </div>
+                        </TableCell>
+                        <TableCell>
+                          <div className="flex items-center gap-2 text-black">
+                            <Calendar className="h-4 w-4 text-black" />
+                            {formatDate(emp.scheduledDate)}
+                          </div>
+                        </TableCell>
+                        <TableCell>{getStatusBadge(emp.status)}</TableCell>
+                        <TableCell className="text-right">
+                          {canEdit('hr', 'supervision') && (
                             <Button
                               size="sm"
                               onClick={(e) => {
                                 e.stopPropagation();
                                 handleEmployeeClick(emp._id);
                               }}
-                              className="bg-watney hover:bg-watney/90 text-white"
+                              className="bg-watney text-white hover:bg-watney/90"
                             >
-                              View
+                              Manage
                             </Button>
-                          </TableCell>
-                        </TableRow>
-                      );
-                    })
+                          )}
+                        </TableCell>
+                      </TableRow>
+                    ))
                   )}
                 </TableBody>
               </Table>

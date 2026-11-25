@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+﻿import { useState, useEffect, useRef } from 'react';
 import {
   ArrowLeft,
   ShieldCheck,
@@ -20,7 +20,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { BlinkingDots } from '@/components/shared/blinking-dots';
 import axiosInstance from '@/lib/axios';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import {
   Dialog,
   DialogContent,
@@ -36,7 +36,7 @@ import { useToast } from '@/components/ui/use-toast';
 import { cn } from '@/lib/utils';
 import moment from '@/lib/moment-setup';
 import { useScheduleStatus } from '@/context/scheduleStatusContext';
-import { DATE_FORMAT, DATE_FORMAT_FNS } from '@/lib/date-utils';
+import { useEmployeeAccess } from '@/routes/hooks/use-employee-access';
 
 // --- Interfaces ---
 
@@ -62,6 +62,8 @@ const DbsExpiryPage = () => {
 
   const { refetchStatus } = useScheduleStatus();
 
+  const { canEdit } = useEmployeeAccess();
+
   const [loading, setLoading] = useState(true);
   const [employees, setEmployees] = useState<ComplianceRow[]>([]);
 
@@ -82,12 +84,10 @@ const DbsExpiryPage = () => {
   const [isUploading, setIsUploading] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
-  const { id } = useParams();
-  // --- 1. Fetch Schedule Settings ---
+    // --- 1. Fetch Schedule Settings ---
   const fetchScheduleSettings = async () => {
-    if (!id) return;
-    try {
-      const res = await axiosInstance.get(`/schedule-check?companyId=${id}`);
+        try {
+      const res = await axiosInstance.get(`/schedule-check`);
       const result = res.data?.data?.result;
       if (result && result.length > 0) {
         setDbsCheckInterval(result[0].dbsCheckDate || 0);
@@ -116,14 +116,13 @@ const DbsExpiryPage = () => {
 
   // --- 3. Fetch Employees ---
   const fetchEmployees = async () => {
-    const companyId = user?.company || id;
-    if (!companyId) return;
-
+    
+    
     setLoading(true);
     try {
-      // Assuming endpoint follows pattern: /schedule-status/{companyId}/dbs
+      // Assuming endpoint follows pattern: /schedule-status/dbs
       const response = await axiosInstance.get(
-        `/schedule-status/${companyId}/dbs`
+        `/schedule-status/dbs`
       );
 
       const rawData = response.data.data;
@@ -188,42 +187,13 @@ const DbsExpiryPage = () => {
 
   const formatDate = (dateString: string | null) => {
     if (!dateString) return 'N/A';
-    return moment(dateString).format(DATE_FORMAT);
+    return moment(dateString).format('DD/MM/YYYY');
   };
 
   // --- 5. Handlers ---
 
-  const handleUpdateClick = (
-    e: React.MouseEvent,
-    employee: ComplianceRow,
-    currentStatus: string
-  ) => {
-    e.stopPropagation();
-
-    // If missing, redirect to profile
-    if (!employee.dbsRecordId || currentStatus === 'missing') {
-      navigate(`/company/${id}/employee/${employee._id}`, {
-        state: { activeTab: 'dbs' }
-      });
-      return;
-    }
-
-    // Otherwise open modal
-    setSelectedEmployee(employee);
-    setNewDisclosureNumber(employee.disclosureNumber || '');
-    setNewDateOfIssue(
-      employee.dateOfIssue ? new Date(employee.dateOfIssue) : null
-    );
-    setNewExpiryDate(employee.dbsExpiry ? new Date(employee.dbsExpiry) : null);
-
-    // Reset file state
-    setUploadedFileUrl(null);
-    setSelectedFileName(null);
-    setUploadError(null);
-  };
-
   const handleEmployeeClick = (employeeId: string) => {
-    navigate(`/company/${id}/employee/${employeeId}`, {
+    navigate(`/dashboard/hr/employee/${employeeId}`, {
       state: { activeTab: 'dbs' }
     });
   };
@@ -238,7 +208,7 @@ const DbsExpiryPage = () => {
     event: React.ChangeEvent<HTMLInputElement>
   ) => {
     const file = event.target.files?.[0];
-    if (!file || !id) return;
+    if (!file) return;
 
     const validTypes = ['application/pdf', 'image/jpeg', 'image/png'];
     if (!validTypes.includes(file.type)) {
@@ -331,14 +301,14 @@ const DbsExpiryPage = () => {
     <div className="">
       <div className="space-y-3">
         {/* Header */}
-        <div className="space-y-3 rounded-xl bg-white p-4 shadow-lg">
+        <div className="space-y-3 rounded-xl border border-gray-200 bg-white p-4 shadow-lg">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
               <div className="rounded-lg bg-blue-100 p-2">
                 <ShieldCheck className="h-6 w-6 text-blue-600" />
               </div>
               <div>
-                <h1 className="text-2xl font-bold text-gray-900">DBS Status</h1>
+                <h1 className="text-2xl font-bold text-black">DBS Status</h1>
               </div>
             </div>
             <Button
@@ -375,7 +345,7 @@ const DbsExpiryPage = () => {
                     <TableRow>
                       <TableCell
                         colSpan={6}
-                        className="py-8 text-center text-gray-500"
+                        className="py-8 text-center text-black"
                       >
                         No non-compliant employees found.
                       </TableCell>
@@ -391,15 +361,15 @@ const DbsExpiryPage = () => {
                           onClick={() => handleEmployeeClick(emp._id)}
                         >
                           <TableCell>
-                            <p className="font-medium text-gray-900">
+                            <p className="font-medium text-black">
                               {emp.firstName} {emp.lastName}
                             </p>
-                            <p className="text-sm text-gray-500">{emp.email}</p>
+                            <p className="text-sm text-black">{emp.email}</p>
                           </TableCell>
-                          <TableCell className="font-mono text-xs text-gray-600">
+                          <TableCell className="font-mono text-xs text-black">
                             {emp.disclosureNumber || '-'}
                           </TableCell>
-                          <TableCell className="font-medium text-gray-600">
+                          <TableCell className="font-medium text-black">
                             {formatDate(emp.dateOfIssue)}
                           </TableCell>
                           <TableCell className="font-medium">
@@ -407,13 +377,15 @@ const DbsExpiryPage = () => {
                           </TableCell>
                           <TableCell>{getStatusBadge(status)}</TableCell>
                           <TableCell className="text-right">
-                            <Button
-                              size="sm"
-                              // onClick={(e) => handleUpdateClick(e, emp, status)}
-                              className="bg-watney text-white hover:bg-watney/90"
-                            >
-                              Update
-                            </Button>
+                            {canEdit('hr', 'dbs') && (
+                              <Button
+                                size="sm"
+                                // onClick={(e) => handleUpdateClick(e, emp, status)}
+                                className="bg-watney text-white hover:bg-watney/90"
+                              >
+                                Update
+                              </Button>
+                            )}
                           </TableCell>
                         </TableRow>
                       );
@@ -435,7 +407,7 @@ const DbsExpiryPage = () => {
           <DialogHeader>
             <DialogTitle>
               Renew DBS for{' '}
-              <span className="text-theme">
+              <span className="text-watney">
                 {selectedEmployee?.firstName} {selectedEmployee?.lastName}
               </span>
             </DialogTitle>
@@ -449,7 +421,7 @@ const DbsExpiryPage = () => {
                 <p>
                   Current DBS expires on{' '}
                   <span className="font-semibold">
-                    {moment(selectedEmployee.dbsExpiry).format(DATE_FORMAT)}
+                    {moment(selectedEmployee.dbsExpiry).format('DD MMM YYYY')}
                   </span>
                   .
                 </p>
@@ -458,7 +430,7 @@ const DbsExpiryPage = () => {
 
             {/* Disclosure Number Input */}
             <div className="space-y-2">
-              <Label className="text-sm font-medium text-gray-700">
+              <Label className="text-sm font-medium text-black">
                 New Disclosure Number <span className="text-red-500">*</span>
               </Label>
               <Input
@@ -471,13 +443,13 @@ const DbsExpiryPage = () => {
             <div className="grid grid-cols-2 gap-4">
               {/* Issue Date Picker */}
               <div className="flex flex-col space-y-2">
-                <Label className="text-sm font-medium text-gray-700">
+                <Label className="text-sm font-medium text-black">
                   Date of Issue <span className="text-red-500">*</span>
                 </Label>
                 <DatePicker
                   selected={newDateOfIssue}
                   onChange={handleIssueDateChange}
-                  dateFormat={DATE_FORMAT_FNS}
+                  dateFormat="dd-MM-yyyy"
                   placeholderText="Select issue date"
                   wrapperClassName="w-full"
                   showYearDropdown
@@ -489,34 +461,34 @@ const DbsExpiryPage = () => {
                   //     ? new Date(selectedEmployee.dbsExpiry)
                   //     : undefined
                   // }
-                  className="w-full rounded-md border border-gray-300 p-2.5 outline-none focus:border-transparent focus:ring-2 focus:ring-theme"
+                  className="w-full rounded-md border border-gray-300 p-2.5 outline-none focus:border-transparent focus:ring-2 focus:ring-watney"
                   preventOpenOnFocus
                 />
                 {/* LOGIC APPLIED: Helper Text */}
                 {selectedEmployee?.dbsExpiry && (
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-black">
                     Must be on or after{' '}
-                    {moment(selectedEmployee.dbsExpiry).format(DATE_FORMAT)}
+                    {moment(selectedEmployee.dbsExpiry).format('DD MMM YYYY')}
                   </p>
                 )}
               </div>
 
               {/* Expiry Date Picker */}
               <div className="flex flex-col space-y-2">
-                <Label className="text-sm font-medium text-gray-700">
+                <Label className="text-sm font-medium text-black">
                   New Expiry Date <span className="text-red-500">*</span>
                 </Label>
                 <DatePicker
                   selected={newExpiryDate}
                   onChange={(date) => setNewExpiryDate(date)}
-                  dateFormat={DATE_FORMAT_FNS}
+                  dateFormat="dd-MM-yyyy"
                   placeholderText="Select new expiry date"
                   wrapperClassName="w-full"
                   showYearDropdown
                   showMonthDropdown
                   dropdownMode="select"
                   // minDate={newDateOfIssue || undefined}
-                  className="w-full rounded-md border border-gray-300 p-2.5 outline-none focus:border-transparent focus:ring-2 focus:ring-theme"
+                  className="w-full rounded-md border border-gray-300 p-2.5 outline-none focus:border-transparent focus:ring-2 focus:ring-watney"
                   preventOpenOnFocus
                 />
               </div>
@@ -524,7 +496,7 @@ const DbsExpiryPage = () => {
 
             {/* Document Upload Area */}
             <div className="space-y-2 pt-2">
-              <Label className="text-sm font-medium text-gray-700">
+              <Label className="text-sm font-medium text-black">
                 New Scan Copy <span className="text-red-500">*</span>
               </Label>
               <div
@@ -559,7 +531,7 @@ const DbsExpiryPage = () => {
                         <p className="text-sm font-medium text-green-700">
                           File attached
                         </p>
-                        <p className="max-w-[150px] truncate text-xs text-gray-500">
+                        <p className="max-w-[150px] truncate text-xs text-black">
                           {selectedFileName}
                         </p>
                       </div>
@@ -578,11 +550,11 @@ const DbsExpiryPage = () => {
                   </div>
                 ) : (
                   <div className="flex flex-col items-center gap-1 text-center">
-                    <Upload className="h-6 w-6 text-gray-400" />
-                    <span className="text-sm font-medium text-gray-600">
+                    <Upload className="h-6 w-6 text-black" />
+                    <span className="text-sm font-medium text-black">
                       Upload Copy
                     </span>
-                    <span className="text-xs text-gray-400">
+                    <span className="text-xs text-black">
                       PDF/Image (Max 20MB)
                     </span>
                   </div>
@@ -623,3 +595,4 @@ const DbsExpiryPage = () => {
 };
 
 export default DbsExpiryPage;
+

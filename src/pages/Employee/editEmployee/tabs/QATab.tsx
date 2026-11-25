@@ -10,7 +10,9 @@ import {
   Eye,
   CheckCircle2,
   Download,
-  Pen
+  Pen,
+  Lock,
+  LockOpen
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import DatePicker from 'react-datepicker';
@@ -41,7 +43,6 @@ import {
 } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
 import { BlinkingDots } from '@/components/shared/blinking-dots';
-import { DATE_FORMAT, DATE_FORMAT_FNS } from '@/lib/date-utils';
 
 // --- Interfaces ---
 
@@ -49,9 +50,12 @@ interface LogEntry {
   _id?: string;
   title: string;
   date: string;
-  document?: string[] | string; // Updated to support array or legacy string
+  document?: string[] | string;
   note?: string;
   updatedBy: string | { firstName: string; lastName: string; name?: string };
+  createdAt?: string;
+  scheduledDate?: string;
+  completionDate?: string;
 }
 
 interface QACheckData {
@@ -61,6 +65,7 @@ interface QACheckData {
   completionDate?: string;
   QACheckNote?: string;
   logs?: LogEntry[];
+  isClosed?: boolean;
 }
 
 interface UploadedFile {
@@ -71,7 +76,7 @@ interface UploadedFile {
 // --- Main Component ---
 
 function QACheckTab() {
-  const { id, eid } = useParams(); // employeeId
+  const { eid } = useParams(); // employeeId
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { user } = useSelector((state: any) => state.auth);
   const { toast } = useToast();
@@ -88,6 +93,7 @@ function QACheckTab() {
   const [scheduledDate, setScheduledDate] = useState<string | null>(null);
   const [completionDate, setCompletionDate] = useState<string | null>(null);
   const [savedNote, setSavedNote] = useState<string>('');
+  const [isClosed, setIsClosed] = useState(false);
   const [history, setHistory] = useState<LogEntry[]>([]);
 
   // Settings & Status (Using qaCheckDate from ScheduleCheck model)
@@ -117,12 +123,17 @@ function QACheckTab() {
   const [editLogFiles, setEditLogFiles] = useState<UploadedFile[]>([]);
   const [editLogRemovedUrls, setEditLogRemovedUrls] = useState<string[]>([]);
   const [isEditLogSubmitting, setIsEditLogSubmitting] = useState(false);
+  const [editScheduledDate, setEditScheduledDate] = useState<Date | null>(null);
+  const [editCompletionDate, setEditCompletionDate] = useState<Date | null>(null);
+  const [editNote, setEditNote] = useState('');
   const [showRemoveWarning, setShowRemoveWarning] = useState(false);
   const [pendingRemoveIndex, setPendingRemoveIndex] = useState<{
     type: 'existing' | 'new';
     index: number;
   } | null>(null);
   const editFileInputRef = useRef<HTMLInputElement>(null);
+  const [showToggleConfirm, setShowToggleConfirm] = useState(false);
+  const [isToggling, setIsToggling] = useState(false);
 
   const handleViewDocument = (url: string) => {
     setPreviewUrl(url);
@@ -208,11 +219,11 @@ function QACheckTab() {
 
     return (
       <div className="flex flex-col items-center justify-center rounded-lg border border-gray-200 bg-white p-8 text-center shadow-sm">
-        <FileText className="mb-4 h-16 w-16 text-gray-400" />
-        <h3 className="text-lg font-medium text-gray-900">
+        <FileText className="mb-4 h-16 w-16 text-black" />
+        <h3 className="text-lg font-medium text-black">
           Preview not available
         </h3>
-        <p className="mb-6 mt-2 text-sm text-gray-500">
+        <p className="mb-6 mt-2 text-sm text-black">
           This file format cannot be safely previewed in the browser.
         </p>
         <Button
@@ -228,9 +239,9 @@ function QACheckTab() {
   // --- Fetch Data ---
 
   const fetchSettings = async () => {
-    if (!id) return;
+    if (!eid) return;
     try {
-      const res = await axiosInstance.get(`/schedule-check?companyId=${id}`);
+      const res = await axiosInstance.get(`/schedule-check`);
       const result = res.data?.data?.result;
       if (result && result.length > 0) {
         // Using qaCheckDate or qaCheckDuration based on your ScheduleCheck model
@@ -245,7 +256,7 @@ function QACheckTab() {
     const fetchLeaverData = async () => {
     if (!eid) return;
     try {
-      const leaverData = await axiosInstance.get(`/leaver?companyId=${id}&userId=${eid}`)
+      const leaverData = await axiosInstance.get(`/leaver?userId=${eid}`)
         setLeaverData(leaverData.data.data.result);
     } catch (err) {
       console.error('Error fetching Appraisal data:', err);
@@ -268,6 +279,7 @@ function QACheckTab() {
         setScheduledDate(data.scheduledDate);
         setCompletionDate(data.completionDate || null);
         setSavedNote(data.QACheckNote || '');
+        setIsClosed(data.isClosed || false);
         setHistory(data.logs || []);
       } else {
         setQaCheckId(null);
@@ -288,7 +300,7 @@ function QACheckTab() {
       setIsLoading(false);
     };
     loadData();
-  }, [eid, id]);
+  }, [eid]);
 
   // --- Status Logic ---
 
@@ -298,13 +310,13 @@ function QACheckTab() {
       return;
     }
 
-    const isCycleOpen =
-      !completionDate || moment(scheduledDate).isAfter(moment(completionDate));
+    // const isCycleOpen =
+    //   !completionDate || moment(scheduledDate).isAfter(moment(completionDate));
 
-    if (!isCycleOpen) {
-      setComplianceStatus('completed');
-      return;
-    }
+    // if (!isCycleOpen) {
+    //   setComplianceStatus('completed');
+    //   return;
+    // }
 
     const now = moment().startOf('day');
     const target = moment(scheduledDate).startOf('day');
@@ -312,7 +324,7 @@ function QACheckTab() {
 
     if (now.isAfter(target, 'day')) {
       setComplianceStatus('overdue');
-    } else if (scheduleInterval > 0 && diffDays <= 7 && diffDays >= 0) {
+    } else if (diffDays <= 7 && diffDays >= 0) {
       setComplianceStatus('due-soon');
     } else {
       setComplianceStatus('scheduled');
@@ -356,7 +368,7 @@ function QACheckTab() {
     event: React.ChangeEvent<HTMLInputElement>
   ) => {
     const files = Array.from(event.target.files || []);
-    if (!files.length || !id) return;
+    if (!files.length || !eid) return;
 
     const validTypes = ['application/pdf', 'image/jpeg', 'image/png'];
 
@@ -403,7 +415,7 @@ function QACheckTab() {
   };
 
   const handleOpenSchedule = () => {
-    setInputDate(null);
+    setInputDate(scheduledDate ? new Date(moment.utc(scheduledDate).year(), moment.utc(scheduledDate).month(), moment.utc(scheduledDate).date()) : null);
     setInputNote('');
     setUploadedFiles([]);
     setUploadError(null);
@@ -419,7 +431,7 @@ function QACheckTab() {
   };
 
   const submitSchedule = async () => {
-    if (!inputDate || !id) return;
+    if (!inputDate || !eid) return;
     setIsSubmitting(true);
 
     try {
@@ -445,7 +457,7 @@ function QACheckTab() {
         await axiosInstance.patch(`/qa/${qaCheckId}`, {
           ...payload,
           completionDate: null,
-          title: `QA Check Scheduled for ${moment(inputDate).format(DATE_FORMAT)}`
+          title: `QA Check Scheduled for ${moment(inputDate).format('DD/MM/YYYY')}`
         });
       }
 
@@ -466,7 +478,7 @@ function QACheckTab() {
   };
 
   const submitCompletion = async () => {
-    if (!inputDate || uploadedFiles.length === 0 || !qaCheckId || !id) return;
+    if (!inputDate || uploadedFiles.length === 0 || !qaCheckId || !eid) return;
     setIsSubmitting(true);
 
     try {
@@ -499,13 +511,55 @@ function QACheckTab() {
     }
   };
 
+  const handleToggleClose = async () => {
+    setIsToggling(true);
+    try {
+      let currentQaCheckId = qaCheckId;
+
+      if (!currentQaCheckId) {
+        const createRes = await axiosInstance.post('/qa', {
+          employeeId: eid,
+          updatedBy: user._id,
+          scheduledDate: null,
+          note: '',
+          isClosed: !isClosed
+        });
+        currentQaCheckId = createRes.data?.data?._id;
+      } else {
+        await axiosInstance.patch(`/qa/${currentQaCheckId}`, {
+          isClosed: !isClosed,
+          updatedBy: user._id,
+        });
+      }
+
+      await fetchQACheckData();
+      toast({
+        title: isClosed ? 'QA Check reopened successfully!' : 'QA Check closed successfully!',
+        className: 'bg-watney text-white'
+      });
+      setShowToggleConfirm(false);
+    } catch (err: any) {
+      toast({
+        title: err.response?.data?.message || 'Toggle failed.',
+        className: 'bg-destructive text-white'
+      });
+    } finally {
+      setIsToggling(false);
+    }
+  };
+
   // Log Edit Functions
   const openEditLogModal = (entry: LogEntry) => {
     setEditingLog(entry);
     setEditLogFiles([]);
     setEditLogRemovedUrls([]);
+    setEditScheduledDate(entry.scheduledDate ? new Date(moment.utc(entry.scheduledDate).year(), moment.utc(entry.scheduledDate).month(), moment.utc(entry.scheduledDate).date()) : null);
+    setEditCompletionDate(entry.completionDate ? new Date(moment.utc(entry.completionDate).year(), moment.utc(entry.completionDate).month(), moment.utc(entry.completionDate).date()) : null);
+    setEditNote(entry.note || '');
     setShowEditLogModal(true);
   };
+
+
 
   const handleEditLogFileSelect = async (
     event: React.ChangeEvent<HTMLInputElement>
@@ -591,7 +645,10 @@ function QACheckTab() {
 
     try {
       await axiosInstance.patch(`/qa/${qaCheckId}/logs/${editingLog._id}`, {
-        document: finalDocuments
+        document: finalDocuments,
+        scheduledDate: editScheduledDate ? new Date(Date.UTC(editScheduledDate.getFullYear(), editScheduledDate.getMonth(), editScheduledDate.getDate())).toISOString() : null,
+        completionDate: editCompletionDate ? new Date(Date.UTC(editCompletionDate.getFullYear(), editCompletionDate.getMonth(), editCompletionDate.getDate())).toISOString() : null,
+        note: editNote
       });
 
       await fetchQACheckData();
@@ -611,8 +668,10 @@ function QACheckTab() {
   };
 
   const showCompleteButton =
-    scheduledDate &&
-    (!completionDate || moment(scheduledDate).isAfter(moment(completionDate)));
+    scheduledDate 
+  // const showCompleteButton =
+  //   scheduledDate &&
+  //   (!completionDate || moment(scheduledDate).isAfter(moment(completionDate)));
 
   if (isLoading) {
     return (
@@ -624,10 +683,10 @@ function QACheckTab() {
 
   const renderFileInput = (isOptional: boolean = false) => (
     <div className="space-y-3 pt-2">
-      <Label className="text-sm font-medium text-gray-700">
+      <Label className="text-sm font-medium text-black">
         Proof Document(s){' '}
         <span
-          className={isOptional ? 'font-normal text-gray-400' : 'text-red-500'}
+          className={isOptional ? 'font-normal text-black' : 'text-red-500'}
         >
           {isOptional ? '(Optional)' : '*'}
         </span>
@@ -690,11 +749,11 @@ function QACheckTab() {
           </div>
         ) : (
           <div className="flex flex-col items-center gap-1 text-center">
-            <Upload className="h-6 w-6 text-gray-400" />
-            <span className="text-sm font-medium text-gray-600">
+            <Upload className="h-6 w-6 text-black" />
+            <span className="text-sm font-medium text-black">
               Upload Document
             </span>
-            <span className="text-xs text-gray-400">
+            <span className="text-xs text-black">
               PDF/Images (Max 20MB each)
             </span>
           </div>
@@ -710,29 +769,29 @@ function QACheckTab() {
       <div className="grid grid-cols-1 gap-2 lg:grid-cols-3">
         <div className="lg:col-span-1">
           <div className="h-auto rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-            <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-gray-900">
-              <ClipboardCheck className="h-5 w-5 text-theme" />
+            <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-black">
+              <ClipboardCheck className="h-5 w-5 text-watney" />
               QA Check Status
             </h2>
 
             <div className="space-y-6">
               <div className="space-y-1">
-                <Label className="text-xs font-medium uppercase tracking-wide text-gray-500">
+                <Label className="text-xs font-medium uppercase tracking-wide text-black">
                   Scheduled Date
                 </Label>
-                <div className="text-lg font-semibold text-gray-900">
+                <div className="text-lg font-semibold text-black">
                   {scheduledDate
-                    ? moment(scheduledDate).format(DATE_FORMAT)
+                    ? moment(scheduledDate).format('DD MMMM YYYY')
                     : 'Not Set'}
                 </div>
               </div>
 
               {savedNote && (
                 <div className="space-y-1">
-                  <Label className="text-xs font-medium uppercase tracking-wide text-gray-500">
+                  <Label className="text-xs font-medium uppercase tracking-wide text-black">
                     QA Note
                   </Label>
-                  <div className="whitespace-pre-wrap rounded-md border border-gray-100 bg-gray-50 p-3 text-sm text-gray-700">
+                  <div className="whitespace-pre-wrap rounded-md border border-gray-100 bg-gray-50 p-3 text-sm text-black">
                     {savedNote}
                   </div>
                 </div>
@@ -740,19 +799,19 @@ function QACheckTab() {
 
               <div className="pt-1">{renderStatusBadge()}</div>
 
-              {!showCompleteButton && completionDate && (
+              { completionDate && (
                 <div className="flex items-start gap-2 rounded-md bg-green-50 p-3 text-sm text-green-700">
                   <CheckCircle2 className="mt-0.5 h-4 w-4" />
                   <p>
                     Last QA completed on{' '}
                     <strong>
-                      {moment(completionDate).format(DATE_FORMAT)}
+                      {moment(completionDate).format('DD MMM YYYY')}
                     </strong>
                   </p>
                 </div>
               )}
 
-              {(complianceStatus === 'overdue' ||
+              {/* {(complianceStatus === 'overdue' ||
                 complianceStatus === 'due-soon') && (
                 <div
                   className={cn(
@@ -769,40 +828,61 @@ function QACheckTab() {
                       : 'QA check is due soon.'}
                   </p>
                 </div>
-              )}
+              )} */}
 
               <div className="space-y-3 border-t border-gray-100 pt-6">
-                {showCompleteButton ? (
-                  <div className="space-y-3">
-                    <Button
-                      onClick={handleOpenComplete}
-                      disabled={leaverData.length > 0}
-                      className="w-full bg-green-600 text-white hover:bg-green-700"
-                    >
-                      <CheckCircle2 className="mr-2 h-4 w-4" />
-                      Complete QA Check
-                    </Button>
-                  </div>
-                ) : (
-                  <Button
-                    onClick={handleOpenSchedule}
-                                          disabled={leaverData.length > 0}
+                <Button
+                  onClick={handleOpenSchedule}
+                  disabled={leaverData.length > 0}
+                  className="w-full bg-watney text-white hover:bg-watney/90"
+                >
+                  <CalendarClock className="mr-2 h-4 w-4" />
+                  {scheduledDate ? 'Update QA Date' : 'Create First QA Date'}
+                </Button>
 
-                    className="w-full bg-watney text-white hover:bg-watney/90"
+                {showCompleteButton && (
+                  <Button
+                    onClick={handleOpenComplete}
+                    disabled={leaverData.length > 0 || isClosed}
+                    className="w-full bg-green-600 text-white hover:bg-green-700"
                   >
-                    <CalendarClock className="mr-2 h-4 w-4" />
-                    {scheduledDate ? 'Update QA Date' : 'Create First QA Date'}
+                    <CheckCircle2 className="mr-2 h-4 w-4" />
+                    Complete QA Check
                   </Button>
                 )}
+
+                <Button
+                  onClick={() => setShowToggleConfirm(true)}
+                  disabled={leaverData.length > 0}
+                  variant="outline"
+                  className={cn(
+                    'w-full border',
+                    qaCheckId && isClosed
+                      ? 'bg-green-600 text-white border-none hover:bg-green-700'
+                      : qaCheckId && !isClosed
+                        ? 'bg-destructive text-white border-none hover:bg-destructive/90'
+                        : 'bg-destructive text-white border-none hover:bg-destructive/90'
+                  )}
+                >
+                  {qaCheckId && isClosed ? (
+                    <><LockOpen className="mr-2 h-4 w-4" /> Open QA</>
+                  ) : qaCheckId && !isClosed ? (
+                    <><Lock className="mr-2 h-4 w-4" /> Close QA</>
+                  ) : (
+                    <><Lock className="mr-2 h-4 w-4" /> Close QA</>
+                  )}
+                </Button>
               </div>
+
+              {/* here add close qa or open qa Button */}
             </div>
           </div>
         </div>
 
         <div className="lg:col-span-2">
           <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-            <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-gray-900">
-              <History className="h-5 w-5 text-theme" />
+            <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-black">
+              <History className="h-5 w-5 text-watney" />
               History Log
             </h2>
 
@@ -822,7 +902,7 @@ function QACheckTab() {
                     <TableRow>
                       <TableCell
                         colSpan={5}
-                        className="py-8 text-center italic text-gray-500"
+                        className="py-8 text-center italic text-black"
                       >
                         No QA history records found.
                       </TableCell>
@@ -840,7 +920,7 @@ function QACheckTab() {
                           key={entry._id || Math.random()}
                           className="hover:bg-gray-50"
                         >
-                          <TableCell className="font-medium text-gray-900">
+                          <TableCell className="font-medium text-black">
                             {entry.title || 'Update'}
                           </TableCell>
                           <TableCell>
@@ -852,14 +932,14 @@ function QACheckTab() {
                                     `${entry.updatedBy.firstName ?? ''} ${entry.updatedBy.lastName ?? ''}`.trim()
                                   : 'System'}
                               </span>
-                              <span className="text-xs text-gray-500">
-                                {moment(entry.date).format(DATE_FORMAT)}
+                              <span className="text-xs text-black">
+                                {moment(entry.date).format('DD MMM YYYY')}
                               </span>
                             </div>
                           </TableCell>
                           <TableCell className="max-w-[200px]">
                             <p
-                              className="truncate text-sm text-gray-600"
+                              className="truncate text-sm text-black"
                               title={entry.note}
                             >
                               {entry.note || '-'}
@@ -878,7 +958,7 @@ function QACheckTab() {
                                     onClick={() => handleViewDocument(docUrl)}
                                   >
                                     <Eye className="mr-2 h-4 w-4" />
-                                    Document{' '}
+                                    Doc{' '}
                                     {entry.document!.length > 1 ? idx + 1 : ''}
                                   </Button>
                                 ))
@@ -893,10 +973,10 @@ function QACheckTab() {
                                   }
                                 >
                                   <Eye className="mr-2 h-4 w-4" />
-                                  Document
+                                  Doc
                                 </Button>
                               ) : (
-                                <span className="text-gray-300">-</span>
+                                <span className="text-black">-</span>
                               )}
                             </div>
                           </TableCell>
@@ -929,15 +1009,15 @@ function QACheckTab() {
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div className="flex flex-col space-y-2">
-              <Label className="text-sm font-medium text-gray-700">
+              <Label className="text-sm font-medium text-black">
                 Scheduled Date (DD-MM-YYYY)
                 <span className="text-red-500">*</span>
               </Label>
               <DatePicker
                 selected={inputDate}
                 onChange={(date) => setInputDate(date)}
-                dateFormat={DATE_FORMAT_FNS}
-                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-theme focus:outline-none focus:ring-2 focus:ring-theme"
+                dateFormat="dd-MM-yyyy"
+                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-watney focus:outline-none focus:ring-2 focus:ring-watney"
                 placeholderText="Select date..."
                 // minDate={new Date()}
                 showYearDropdown
@@ -963,9 +1043,9 @@ function QACheckTab() {
             </div>
 
             <div className="space-y-2">
-              <Label className="text-sm font-medium text-gray-700">
+              <Label className="text-sm font-medium text-black">
                 Note{' '}
-                <span className="font-normal text-gray-400">(Optional)</span>
+                <span className="font-normal text-black">(Optional)</span>
               </Label>
               <Textarea
                 placeholder="Add a note about this QA schedule..."
@@ -1004,15 +1084,15 @@ function QACheckTab() {
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div className="flex flex-col space-y-2">
-              <Label className="text-sm font-medium text-gray-700">
+              <Label className="text-sm font-medium text-black">
                 Completion Date (DD-MM-YYYY)
                 <span className="text-red-500">*</span>
               </Label>
               <DatePicker
                 selected={inputDate}
                 onChange={(date) => setInputDate(date)}
-                dateFormat={DATE_FORMAT_FNS}
-                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-theme focus:outline-none focus:ring-2 focus:ring-blue-500"
+                dateFormat="dd-MM-yyyy"
+                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-watney focus:outline-none focus:ring-2 focus:ring-blue-500"
                 placeholderText="Select date..."
                 showMonthDropdown
                 showYearDropdown
@@ -1038,9 +1118,9 @@ function QACheckTab() {
             </div>
 
             <div className="space-y-2">
-              <Label className="text-sm font-medium text-gray-700">
+              <Label className="text-sm font-medium text-black">
                 Note / Observation{' '}
-                <span className="font-normal text-gray-400">(Optional)</span>
+                <span className="font-normal text-black">(Optional)</span>
               </Label>
               <Textarea
                 placeholder="Enter details about the QA check..."
@@ -1075,6 +1155,43 @@ function QACheckTab() {
         </DialogContent>
       </Dialog>
 
+      {/* Close/Open QA Confirmation Dialog */}
+      <Dialog open={showToggleConfirm} onOpenChange={setShowToggleConfirm}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              {isClosed ? (
+                <LockOpen className="h-5 w-5 text-green-600" />
+              ) : (
+                <Lock className="h-5 w-5 text-red-600" />
+              )}
+              {isClosed ? 'Reopen QA Check?' : 'Close QA Check?'}
+            </DialogTitle>
+            <DialogDescription className="pt-1 text-sm text-black">
+              {isClosed
+                ? 'This will reopen the QA check and add a log entry for the reopening.'
+                : 'This will close the QA check and add a log entry for the closure.'}
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter className="gap-2 pt-2 sm:justify-end">
+            <Button
+              variant="outline"
+              onClick={() => setShowToggleConfirm(false)}
+              disabled={isToggling}
+            >
+              Cancel
+            </Button>
+            <Button
+              className={isClosed ? 'bg-green-600 text-white hover:bg-green-700' : 'bg-red-600 text-white hover:bg-red-700'}
+              onClick={handleToggleClose}
+              disabled={isToggling}
+            >
+              {isToggling ? 'Saving...' : isClosed ? 'Yes, Reopen' : 'Yes, Close'}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
       {/* Edit Log Dialog */}
       <Dialog open={showEditLogModal} onOpenChange={setShowEditLogModal}>
         <DialogContent className="sm:max-w-2xl">
@@ -1084,9 +1201,61 @@ function QACheckTab() {
           </DialogHeader>
 
           <div className="space-y-6 py-4">
+            {/* Editable Log Dates */}
+            {editingLog && (
+              <div className="grid grid-cols-2 gap-4 rounded-md border border-gray-200 bg-gray-50 p-4">
+                <div className="flex flex-col space-y-1">
+                  <Label className="text-xs font-medium uppercase tracking-wide text-black">
+                    Scheduled Date
+                  </Label>
+                  <DatePicker
+                    selected={editScheduledDate}
+                    onChange={(date) => setEditScheduledDate(date)}
+                    dateFormat="dd-MM-yyyy"
+                    className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-watney focus:outline-none focus:ring-2 focus:ring-watney"
+                    placeholderText="Select date..."
+                    showYearDropdown
+                    dropdownMode="select"
+                    preventOpenOnFocus
+                  />
+                </div>
+                <div className="flex flex-col space-y-1">
+                  <Label className="text-xs font-medium uppercase tracking-wide text-black">
+                    Completion Date
+                  </Label>
+                  <DatePicker
+                    selected={editCompletionDate}
+                    onChange={(date) => setEditCompletionDate(date)}
+                    dateFormat="dd-MM-yyyy"
+                    className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-watney focus:outline-none focus:ring-2 focus:ring-watney"
+                    placeholderText="Select date..."
+                    showYearDropdown
+                    dropdownMode="select"
+                    preventOpenOnFocus
+                  />
+                </div>
+              </div>
+            )}
+
+            {/* Editable Note */}
+            {editingLog && (
+              <div className="flex flex-col space-y-1">
+                <Label className="text-sm font-medium text-black">
+                  Note <span className="font-normal text-black">(Optional)</span>
+                </Label>
+                <textarea
+                  value={editNote}
+                  onChange={(e) => setEditNote(e.target.value)}
+                  rows={3}
+                  className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-watney focus:outline-none focus:ring-2 focus:ring-watney"
+                  placeholder="Add a note..."
+                />
+              </div>
+            )}
+
             {/* Existing Documents */}
             <div className="space-y-3">
-              <Label className="text-sm font-medium text-gray-700">
+              <Label className="text-sm font-medium text-black">
                 Current Documents
               </Label>
               {(() => {
@@ -1106,14 +1275,14 @@ function QACheckTab() {
                         className="flex items-center justify-between rounded-md border border-gray-200 bg-gray-50 p-2"
                       >
                         <div className="flex items-center gap-2 overflow-hidden">
-                          <FileText className="h-4 w-4 flex-shrink-0 text-gray-500" />
+                          <FileText className="h-4 w-4 flex-shrink-0 text-black" />
                           <span
-                            className="truncate text-xs text-gray-700"
+                            className="truncate text-xs text-black"
                             title={docUrl}
                           >
                             {decodeURIComponent(
                               docUrl.split('/').pop()?.split('?')[0] ||
-                                `Document ${idx + 1}`
+                                `Doc ${idx + 1}`
                             )}
                           </span>
                         </div>
@@ -1141,7 +1310,7 @@ function QACheckTab() {
                     ))}
                   </div>
                 ) : (
-                  <p className="text-xs italic text-gray-400">
+                  <p className="text-xs italic text-black">
                     No documents attached.
                   </p>
                 );
@@ -1151,10 +1320,8 @@ function QACheckTab() {
             {/* Newly Uploaded Documents */}
             {editLogFiles.length > 0 && (
               <div className="space-y-2">
-                <Label className="text-sm font-medium text-gray-700">
-                  New Documents to Add
-                </Label>
-                <div className="max-h-32 space-y-2 overflow-y-auto pr-1">
+               
+                <div className="max-h-32 space-y-2 overflow-y-auto ">
                   {editLogFiles.map((file, index) => (
                     <div
                       key={`new-${index}`}
@@ -1208,11 +1375,11 @@ function QACheckTab() {
                   </div>
                 ) : (
                   <div className="flex flex-col items-center gap-1 text-center">
-                    <Upload className="h-5 w-5 text-gray-400" />
-                    <span className="text-sm font-medium text-gray-600">
+                    <Upload className="h-5 w-5 text-black" />
+                    <span className="text-sm font-medium text-black">
                       Add Documents
                     </span>
-                    <span className="text-xs text-gray-400">
+                    <span className="text-xs text-black">
                       PDF/Images (Max 20MB)
                     </span>
                   </div>
@@ -1250,9 +1417,9 @@ function QACheckTab() {
             <DialogTitle className="flex items-center gap-2 text-red-600">
               <AlertCircle className="h-5 w-5" /> Remove Document?
             </DialogTitle>
-            <DialogDescription className="pt-1 text-sm text-gray-600">
+            <DialogDescription className="pt-1 text-sm text-black">
               This document will be permanently removed and{' '}
-              <span className="font-semibold text-gray-800">
+              <span className="font-semibold text-black">
                 cannot be retrieved
               </span>{' '}
               once saved. Are you sure you want to continue?
@@ -1280,10 +1447,10 @@ function QACheckTab() {
         <DialogContent className="flex h-[85vh] max-w-4xl flex-col gap-0 overflow-hidden p-0 sm:rounded-xl">
           <div className="z-10 flex items-center justify-between border-b bg-white px-6 py-4">
             <div>
-              <DialogTitle className="text-lg font-semibold text-gray-900">
+              <DialogTitle className="text-lg font-semibold text-black">
                 Document Preview
               </DialogTitle>
-              <DialogDescription className="mt-1 max-w-sm truncate text-xs text-gray-500">
+              <DialogDescription className="mt-1 max-w-sm truncate text-xs text-black">
                 {previewUrl?.split('/').pop()?.split('?')[0] ||
                   'Unknown Document'}
               </DialogDescription>

@@ -47,7 +47,6 @@ import {
   Download
 } from 'lucide-react';
 import { BlinkingDots } from '@/components/shared/blinking-dots';
-import { DATE_FORMAT, DATE_FORMAT_FNS } from '@/lib/date-utils';
 
 // --- Types ---
 type TCompletionRecord = {
@@ -105,7 +104,7 @@ const getFileNameFromUrl = (url: string) => {
 };
 
 const TrainingDetailsPage: React.FC = () => {
-  const { id, eid, tid } = useParams<{
+  const {  eid, tid } = useParams<{
     tid: string;
     id: string;
     eid: string;
@@ -316,9 +315,9 @@ const TrainingDetailsPage: React.FC = () => {
 
     return (
       <div className="flex flex-col items-center justify-center text-center p-8 bg-white rounded-lg shadow-sm border border-gray-200">
-        <FileText className="h-16 w-16 text-gray-400 mb-4" />
-        <h3 className="text-lg font-medium text-gray-900">Preview not available</h3>
-        <p className="text-sm text-gray-500 mt-2 mb-6">
+        <FileText className="h-16 w-16 text-black mb-4" />
+        <h3 className="text-lg font-medium text-black">Preview not available</h3>
+        <p className="text-sm text-black mt-2 mb-6">
           This file format cannot be safely previewed in the browser.
         </p>
         <Button onClick={() => handleForceDownload(previewUrl)} className="bg-watney hover:bg-watney/90 text-white">
@@ -473,7 +472,7 @@ const TrainingDetailsPage: React.FC = () => {
   };
 
   const handleEmployeeClick = (employeeId: string) => {
-    navigate(`/company/${id}/employee/${employeeId}`, {
+    navigate(`/dashboard/hr/employee/${eid}`, {
       state: { activeTab: 'training' }
     });
   };
@@ -557,7 +556,7 @@ const TrainingDetailsPage: React.FC = () => {
   const renderUploadUI = () => (
     <>
       <div className="space-y-2 pt-2">
-        <Label className="text-sm font-medium text-gray-700">
+        <Label className="text-sm font-medium text-black">
           Certificate(s)
         </Label>
         <div
@@ -579,14 +578,14 @@ const TrainingDetailsPage: React.FC = () => {
 
           {isUploading ? (
             <div className="flex flex-col items-center gap-2">
-              <div className="h-5 w-5 animate-spin rounded-full border-2 border-theme border-t-transparent"></div>
-              <p className="text-xs text-theme">Uploading...</p>
+              <div className="h-5 w-5 animate-spin rounded-full border-2 border-watney border-t-transparent"></div>
+              <p className="text-xs text-watney">Uploading...</p>
             </div>
           ) : (
             <div className="flex flex-col items-center gap-1 text-center">
-              <Upload className="h-6 w-6 text-gray-400" />
-              <span className="text-sm font-medium text-gray-600">Upload Copy</span>
-              <span className="text-xs text-gray-400">PDF/Image (Max 20MB)</span>
+              <Upload className="h-6 w-6 text-black" />
+              <span className="text-sm font-medium text-black">Upload Copy</span>
+              <span className="text-xs text-black">PDF/Image (Max 20MB)</span>
             </div>
           )}
         </div>
@@ -607,22 +606,22 @@ const TrainingDetailsPage: React.FC = () => {
       <div className="grid w-full grid-cols-1 gap-x-2 gap-y-2 sm:grid-cols-2 lg:grid-cols-6">
         <div>
           <span className="text-xs font-semibold uppercase text-black">Assigned Date</span>
-          <p className="font-medium text-gray-800">
-            {data.assignedDate ? moment.utc(data.assignedDate).format(DATE_FORMAT) : '-'}
+          <p className="font-medium text-black">
+            {data.assignedDate ? moment.utc(data.assignedDate).format('DD MMM, YYYY') : '-'}
           </p>
         </div>
         <div>
           <span className="text-xs font-semibold uppercase text-black">Expiry Date</span>
-          <p className="font-medium text-gray-800">
+          <p className="font-medium text-black">
             { data.expireDate 
-                ? moment.utc(data.expireDate).format(DATE_FORMAT) 
+                ? moment.utc(data.expireDate).format('DD MMM, YYYY') 
                 : '-'}
           </p>
         </div>
         <div>
           <span className="text-xs font-semibold uppercase text-black">Completed On</span>
-          <p className={isLog ? 'font-medium text-green-600' : 'font-medium text-gray-800'}>
-            {data.completedAt ? moment.utc(data.completedAt).format(DATE_FORMAT) : '-'}
+          <p className={isLog ? 'font-medium text-green-600' : 'font-medium text-black'}>
+            {data.completedAt ? moment.utc(data.completedAt).format('DD MMM, YYYY') : '-'}
           </p>
         </div>
 
@@ -673,7 +672,7 @@ const TrainingDetailsPage: React.FC = () => {
       ? moment
           .utc([reassignDate.getFullYear(), reassignDate.getMonth(), reassignDate.getDate()])
           .add(trainingRecord.trainingId.validityDays, 'days')
-          .format(DATE_FORMAT)
+          .format('DD-MM-YYYY')
       : '';
 
   const dialogTitleMap = {
@@ -783,7 +782,7 @@ const TrainingDetailsPage: React.FC = () => {
                     selected={formData.assignedDate}
                     onChange={(date) => setFormData({ ...formData, assignedDate: date })}
                     className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm"
-                    dateFormat={DATE_FORMAT_FNS}
+                    dateFormat="dd-MM-yyyy"
                     showMonthDropdown
                     showYearDropdown
                     preventOpenOnFocus
@@ -797,7 +796,7 @@ const TrainingDetailsPage: React.FC = () => {
                     className={cn(
                       'flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm'
                     )}
-                    dateFormat={DATE_FORMAT_FNS}
+                    dateFormat="dd-MM-yyyy"
                     showMonthDropdown
                     showYearDropdown
                     preventOpenOnFocus
@@ -831,7 +830,7 @@ const TrainingDetailsPage: React.FC = () => {
                       <TooltipProvider>
                         <Tooltip>
                           <TooltipTrigger asChild>
-                            <Info className="h-4 w-4 cursor-help text-gray-400" />
+                            <Info className="h-4 w-4 cursor-help text-black" />
                           </TooltipTrigger>
                           <TooltipContent>
                             <p className="text-xs">
@@ -842,7 +841,7 @@ const TrainingDetailsPage: React.FC = () => {
                         </Tooltip>
                       </TooltipProvider>
                     </div>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-black">
                       When enabled, this training will not have an expiration date and can be
                       completed at any time.
                     </p>
@@ -857,7 +856,7 @@ const TrainingDetailsPage: React.FC = () => {
                     selected={formData.completedAt}
                     onChange={(date) => setFormData({ ...formData, completedAt: date })}
                     className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm"
-                    dateFormat={DATE_FORMAT_FNS}
+                    dateFormat="dd-MM-yyyy"
                     placeholderText="Select completion date"
                     showMonthDropdown
                     showYearDropdown
@@ -887,14 +886,14 @@ const TrainingDetailsPage: React.FC = () => {
                     />
                     {isUploading ? (
                       <div className="flex flex-col items-center gap-2">
-                        <div className="h-5 w-5 animate-spin rounded-full border-2 border-theme border-t-transparent"></div>
-                        <p className="text-xs text-theme">Uploading...</p>
+                        <div className="h-5 w-5 animate-spin rounded-full border-2 border-watney border-t-transparent"></div>
+                        <p className="text-xs text-watney">Uploading...</p>
                       </div>
                     ) : (
                       <div className="flex flex-col items-center gap-1 text-center">
-                        <Upload className="h-6 w-6 text-gray-400" />
-                        <span className="text-sm font-medium text-gray-600">Upload Copy</span>
-                        <span className="text-xs text-gray-400">PDF/Image (Max 20MB)</span>
+                        <Upload className="h-6 w-6 text-black" />
+                        <span className="text-sm font-medium text-black">Upload Copy</span>
+                        <span className="text-xs text-black">PDF/Image (Max 20MB)</span>
                       </div>
                     )}
                   </div>
@@ -908,7 +907,7 @@ const TrainingDetailsPage: React.FC = () => {
             {/* Right Column - Attached Documents */}
             <div className="w-full lg:w-80 lg:flex-shrink-0">
               <div className="lg:sticky lg:top-0">
-                <p className="mb-3 text-sm font-medium text-gray-700">Attached Documents:</p>
+                <p className="mb-3 text-sm font-medium text-black">Attached Documents:</p>
                 {formData.certificates.length > 0 ? (
                   <div className="max-h-60 space-y-2 overflow-y-auto pr-1 lg:max-h-[400px]">
                     {formData.certificates.map((url, index) => (
@@ -921,7 +920,7 @@ const TrainingDetailsPage: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => handleViewDocument(url)}
-                            className="max-w-[150px] truncate text-xs text-gray-600 font-medium hover:text-blue-600 hover:underline text-left bg-transparent border-0 p-0 cursor-pointer"
+                            className="max-w-[150px] truncate text-xs text-black font-medium hover:text-blue-600 hover:underline text-left bg-transparent border-0 p-0 cursor-pointer"
                             title={getFileNameFromUrl(url)}
                           >
                             {getFileNameFromUrl(url)}
@@ -941,7 +940,7 @@ const TrainingDetailsPage: React.FC = () => {
                   </div>
                 ) : (
                   <div className="py-8 text-center">
-                    <p className="text-sm text-gray-500">No documents attached</p>
+                    <p className="text-sm text-black">No documents attached</p>
                   </div>
                 )}
               </div>
@@ -978,7 +977,7 @@ const TrainingDetailsPage: React.FC = () => {
             <DialogTitle>Re-assign Course</DialogTitle>
           </DialogHeader>
           <div className="space-y-4 py-4">
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-black">
               Start a new training cycle for{' '}
               <span className="font-semibold">{trainingRecord.employeeId.firstName}</span>.
             </p>
@@ -992,7 +991,7 @@ const TrainingDetailsPage: React.FC = () => {
                 onChange={(date) => setReassignDate(date)}
                 // minDate={minReassignDate}
                 className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm"
-                dateFormat={DATE_FORMAT_FNS}
+                dateFormat="dd-MM-yyyy"
                 placeholderText="Select start date"
                 showMonthDropdown
                 showYearDropdown
@@ -1021,7 +1020,7 @@ const TrainingDetailsPage: React.FC = () => {
                   <TooltipProvider>
                     <Tooltip>
                       <TooltipTrigger asChild>
-                        <Info className="h-4 w-4 cursor-help text-gray-400" />
+                        <Info className="h-4 w-4 cursor-help text-black" />
                       </TooltipTrigger>
                       <TooltipContent>
                         <p className="text-xs">
@@ -1032,7 +1031,7 @@ const TrainingDetailsPage: React.FC = () => {
                     </Tooltip>
                   </TooltipProvider>
                 </div>
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-black">
                   When enabled, no expiry date will be set for this training cycle.
                 </p>
               </div>
@@ -1045,7 +1044,7 @@ const TrainingDetailsPage: React.FC = () => {
                 disabled
                 className={cn(
                   'cursor-not-allowed',
-                  isReassignOptional ? 'bg-gray-50 text-gray-400' : 'bg-gray-100 text-gray-600'
+                  isReassignOptional ? 'bg-gray-50 text-black' : 'bg-gray-100 text-black'
                 )}
                 placeholder={
                   isReassignOptional ? 'Not applicable' : 'Select assigned date to see expiry'
@@ -1069,8 +1068,8 @@ const TrainingDetailsPage: React.FC = () => {
         <DialogContent className="max-w-4xl h-[85vh] flex flex-col p-0 gap-0 overflow-hidden sm:rounded-xl">
           <div className="flex items-center justify-between border-b px-6 py-4 bg-white z-10">
             <div>
-              <DialogTitle className="text-lg font-semibold text-gray-900">Document Preview</DialogTitle>
-              <DialogDescription className="mt-1 text-xs text-gray-500 truncate max-w-sm">
+              <DialogTitle className="text-lg font-semibold text-black">Document Preview</DialogTitle>
+              <DialogDescription className="mt-1 text-xs text-black truncate max-w-sm">
                 {previewUrl?.split('/').pop()?.split('?')[0] || 'Unknown Document'}
               </DialogDescription>
             </div>

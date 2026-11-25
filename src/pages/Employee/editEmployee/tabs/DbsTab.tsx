@@ -30,7 +30,6 @@ import {
 } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
 import { BlinkingDots } from '@/components/shared/blinking-dots';
-import { DATE_FORMAT, DATE_FORMAT_FNS } from '@/lib/date-utils';
 
 interface UploadedFile {
   name: string;
@@ -190,9 +189,9 @@ function DbsTab() {
 
     return (
       <div className="flex flex-col items-center justify-center text-center p-8 bg-white rounded-lg shadow-sm border border-gray-200">
-        <FileText className="h-16 w-16 text-gray-400 mb-4" />
-        <h3 className="text-lg font-medium text-gray-900">Preview not available</h3>
-        <p className="text-sm text-gray-500 mt-2 mb-6">
+        <FileText className="h-16 w-16 text-black mb-4" />
+        <h3 className="text-lg font-medium text-black">Preview not available</h3>
+        <p className="text-sm text-black mt-2 mb-6">
           This file format cannot be safely previewed in the browser.
         </p>
         <Button onClick={() => handleForceDownload(previewUrl)} className="bg-watney hover:bg-watney/90 text-white">
@@ -204,6 +203,7 @@ function DbsTab() {
 
   // 1. Fetch Schedule Settings (To get auto-calculation interval)
   const fetchScheduleSettings = async () => {
+    if (!eid) return;
     try {
       const res = await axiosInstance.get(`/schedule-check`);
       const result = res.data?.data?.result;
@@ -313,7 +313,7 @@ function DbsTab() {
   // File Upload Logic
   const handleFileSelect = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(event.target.files || []);
-    if (!files.length ) return;
+    if (!files.length || !eid) return;
 
     // Validate all files first
     for (const file of files) {
@@ -378,7 +378,7 @@ function DbsTab() {
   // Submit Logic
   const handleSubmitUpdate = async () => {
     if (
-     
+      !eid ||
       uploadedFiles.length === 0 ||
       !newExpiryDate ||
       !newDateOfIssue ||
@@ -559,32 +559,32 @@ expiryDate: new Date(
         {/* Left Column: Status & Current Details */}
         <div className="lg:col-span-1">
           <div className="h-full rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-            <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-gray-900">
-              <ShieldCheck className="h-5 w-5 text-theme" />
+            <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-black">
+              <ShieldCheck className="h-5 w-5 text-watney" />
               DBS Status
             </h2>
 
             <div className="space-y-6">
               {/* Disclosure Number */}
               <div className="space-y-1">
-                <Label className="text-xs font-medium uppercase tracking-wide text-gray-500">
+                <Label className="text-xs font-medium uppercase tracking-wide text-black">
                   Disclosure Number
                 </Label>
-                <div className="text-lg font-semibold text-gray-900">
+                <div className="text-lg font-semibold text-black">
                   {currentDisclosureNum || 'Not Set'}
                 </div>
               </div>
 
               {/* Expiry Date */}
              <div className="space-y-1">
-  <Label className="text-xs font-medium uppercase tracking-wide text-gray-500">
+  <Label className="text-xs font-medium uppercase tracking-wide text-black">
     Expiry Date
   </Label>
-  <div className="text-lg font-bold text-gray-900">
+  <div className="text-lg font-bold text-black">
     {leaverData.length > 0
       ? 'N/A'
       : currentExpiryDate
-        ? moment(currentExpiryDate).format(DATE_FORMAT)
+        ? moment(currentExpiryDate).format('DD MMMM YYYY')
         : 'Not Set'}
   </div>
 </div>
@@ -658,8 +658,8 @@ expiryDate: new Date(
         {/* Right Column: History Log */}
         <div className="lg:col-span-2">
           <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-            <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-gray-900">
-              <History className="h-5 w-5 text-theme" />
+            <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-black">
+              <History className="h-5 w-5 text-watney" />
               History Log
             </h2>
 
@@ -675,7 +675,7 @@ expiryDate: new Date(
                 <TableBody>
                   {history.length === 0 ? (
                     <TableRow>
-                      <TableCell colSpan={3} className="py-8 text-center italic text-gray-500">
+                      <TableCell colSpan={3} className="py-8 text-center italic text-black">
                         No history records found.
                       </TableCell>
                     </TableRow>
@@ -685,7 +685,7 @@ expiryDate: new Date(
                       .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
                       .map((entry) => (
                         <TableRow key={entry._id} className="hover:bg-gray-50">
-                          <TableCell className="font-medium text-gray-900">
+                          <TableCell className="font-medium text-black">
                             {entry.title || 'Update'}
                           </TableCell>
 
@@ -699,7 +699,7 @@ expiryDate: new Date(
                                     : 'System'}
                                 </span>
                                 <span className="text-xs">
-                                  {moment(entry.date).format(DATE_FORMAT)}
+                                  {moment(entry.date).format('DD MMM YYYY')}
                                 </span>
                               </div>
                             </div>
@@ -734,7 +734,7 @@ expiryDate: new Date(
                                     Document
                                   </Button>
                                 ) : (
-                                  <span className="text-gray-300">-</span>
+                                  <span className="text-black">-</span>
                                 )}
                               </div>{/* Edit Action Button */}
                               <Button
@@ -767,7 +767,7 @@ expiryDate: new Date(
           <div className="space-y-4 py-4">
             {/* Disclosure Number */}
             <div className="space-y-2">
-              <Label className="text-sm font-medium text-gray-700">
+              <Label className="text-sm font-medium text-black">
                 Disclosure Number <span className="text-red-500">*</span>
               </Label>
               <Input
@@ -780,13 +780,13 @@ expiryDate: new Date(
             <div className="grid grid-cols-2 gap-4">
               {/* Date of Issue */}
               <div className="flex flex-col space-y-2">
-                <Label className="text-sm font-medium text-gray-700">
+                <Label className="text-sm font-medium text-black">
                   Date of Issue (DD-MM-YYYY)<span className="text-red-500">*</span>
                 </Label>
                 <DatePicker
                   selected={newDateOfIssue}
                   onChange={handleIssueDateChange}
-                  dateFormat={DATE_FORMAT_FNS}
+                  dateFormat="dd-MM-yyyy"
                   className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                   placeholderText="Select date..."
                   showMonthDropdown
@@ -804,22 +804,22 @@ expiryDate: new Date(
   }}
                 />
                 {currentExpiryDate && (
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-black">
                     Must be on or after{' '}
-                    {moment(currentExpiryDate).format(DATE_FORMAT)}
+                    {moment(currentExpiryDate).format('DD MMM YYYY')}
                   </p>
                 )}
               </div>
 
               {/* Expiry Date */}
               <div className="flex flex-col space-y-2">
-                <Label className="text-sm font-medium text-gray-700">
+                <Label className="text-sm font-medium text-black">
                   Expiry Date (DD-MM-YYYY)<span className="text-red-500">*</span>
                 </Label>
                 <DatePicker
                   selected={newExpiryDate}
                   onChange={(date) => setNewExpiryDate(date)}
-                  dateFormat={DATE_FORMAT_FNS}
+                  dateFormat="dd-MM-yyyy"
                   className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                   placeholderText="Select date..."
                   showMonthDropdown
@@ -839,7 +839,7 @@ expiryDate: new Date(
 
             {/* Document Upload */}
             <div className="space-y-3 pt-2">
-              <Label className="text-sm font-medium text-gray-700">
+              <Label className="text-sm font-medium text-black">
                 DBS Certificate Scan <span className="text-red-500">*</span>
               </Label>
 
@@ -892,11 +892,11 @@ expiryDate: new Date(
                   </div>
                 ) : (
                   <div className="flex flex-col items-center gap-1 text-center">
-                    <Upload className="h-6 w-6 text-gray-400" />
-                    <span className="text-sm font-medium text-gray-600">
+                    <Upload className="h-6 w-6 text-black" />
+                    <span className="text-sm font-medium text-black">
                       Upload Certificate
                     </span>
-                    <span className="text-xs text-gray-400">PDF/Images (Max 20MB each)</span>
+                    <span className="text-xs text-black">PDF/Images (Max 20MB each)</span>
                   </div>
                 )}
               </div>
@@ -947,7 +947,7 @@ expiryDate: new Date(
           <div className="space-y-5 py-4">
             {/* Existing Documents */}
             <div className="space-y-2">
-              <Label className="text-sm font-medium text-gray-700">Current Documents</Label>
+              <Label className="text-sm font-medium text-black">Current Documents</Label>
               {(() => {
                 const existingDocs = Array.isArray(editingLog?.document)
                   ? editingLog!.document
@@ -960,8 +960,8 @@ expiryDate: new Date(
                     {existingDocs.map((docUrl, idx) => (
                       <div key={idx} className="flex items-center justify-between rounded-md border border-gray-200 bg-gray-50 p-2">
                         <div className="flex items-center gap-2 overflow-hidden">
-                          <FileText className="h-4 w-4 flex-shrink-0 text-gray-500" />
-                          <span className="truncate text-xs text-gray-700" title={docUrl}>
+                          <FileText className="h-4 w-4 flex-shrink-0 text-black" />
+                          <span className="truncate text-xs text-black" title={docUrl}>
                             {decodeURIComponent(docUrl.split('/').pop()?.split('?')[0] || `Document ${idx + 1}`)}
                           </span>
                         </div>
@@ -977,7 +977,7 @@ expiryDate: new Date(
                     ))}
                   </div>
                 ) : (
-                  <p className="text-xs italic text-gray-400">No documents attached.</p>
+                  <p className="text-xs italic text-black">No documents attached.</p>
                 );
               })()}
             </div>
@@ -985,7 +985,7 @@ expiryDate: new Date(
             {/* Newly Uploaded Documents */}
             {editLogFiles.length > 0 && (
               <div className="space-y-2">
-                <Label className="text-sm font-medium text-gray-700">New Documents</Label>
+                <Label className="text-sm font-medium text-black">New Documents</Label>
                 <div className="space-y-2">
                   {editLogFiles.map((file, idx) => (
                     <div key={idx} className="flex items-center justify-between rounded-md border border-green-200 bg-green-50 p-2">
@@ -1024,9 +1024,9 @@ expiryDate: new Date(
                 </div>
               ) : (
                 <div className="flex flex-col items-center gap-1 text-center">
-                  <Upload className="h-6 w-6 text-gray-400" />
-                  <span className="text-sm font-medium text-gray-600">Add Documents</span>
-                  <span className="text-xs text-gray-400">PDF/Images (Max 20MB each)</span>
+                  <Upload className="h-6 w-6 text-black" />
+                  <span className="text-sm font-medium text-black">Add Documents</span>
+                  <span className="text-xs text-black">PDF/Images (Max 20MB each)</span>
                 </div>
               )}
             </div>
@@ -1052,8 +1052,8 @@ expiryDate: new Date(
             <DialogTitle className="flex items-center gap-2 text-red-600">
               <AlertCircle className="h-5 w-5" /> Remove Document?
             </DialogTitle>
-            <DialogDescription className="text-sm text-gray-600 pt-1">
-              This document will be permanently removed and <span className="font-semibold text-gray-800">cannot be retrieved</span> once saved. Are you sure you want to continue?
+            <DialogDescription className="text-sm text-black pt-1">
+              This document will be permanently removed and <span className="font-semibold text-black">cannot be retrieved</span> once saved. Are you sure you want to continue?
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="gap-2 sm:justify-end pt-2">
@@ -1072,8 +1072,8 @@ expiryDate: new Date(
         <DialogContent className="max-w-4xl h-[85vh] flex flex-col p-0 gap-0 overflow-hidden sm:rounded-xl">
           <div className="flex items-center justify-between border-b px-6 py-4 bg-white z-10">
             <div>
-              <DialogTitle className="text-lg font-semibold text-gray-900">Document Preview</DialogTitle>
-              <DialogDescription className="mt-1 text-xs text-gray-500 truncate max-w-sm">
+              <DialogTitle className="text-lg font-semibold text-black">Document Preview</DialogTitle>
+              <DialogDescription className="mt-1 text-xs text-black truncate max-w-sm">
                 {previewUrl?.split('/').pop()?.split('?')[0] || 'Unknown Document'}
               </DialogDescription>
             </div>

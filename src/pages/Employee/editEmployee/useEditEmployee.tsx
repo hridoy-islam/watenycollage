@@ -1,17 +1,45 @@
 import { useState, useEffect, useCallback } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import axiosInstance from '@/lib/axios';
 import moment from '@/lib/moment-setup';
 import { useToast } from '@/components/ui/use-toast';
+import type { ScheduleCheckKey } from './NotRequiredCheck';
+
+/**
+ * Countries and nationalities are held as slugs - "united-kingdom", "british".
+ * Records saved from the older editEmployee selects hold the display name
+ * instead, so both shapes are folded to the slug on load and every save from
+ * here writes the slug.
+ */
+const toCountrySlug = (value?: string) =>
+  typeof value === 'string' && value.trim()
+    ? value.trim().toLowerCase().replace(/\s+/g, '-')
+    : '';
+
+/**
+ * The line managers, as a list of ids. The record holds a list of users, but
+ * a manager can come back populated (an object) or as a bare id, and a record
+ * saved before the field was a list holds a single one.
+ */
+const toIdList = (value: any): string[] => {
+  if (!value) return [];
+  const list = Array.isArray(value) ? value : [value];
+  return list
+    .map((item: any) =>
+      typeof item === 'object' && item !== null ? item._id : item
+    )
+    .filter(Boolean);
+};
 
 export const useEditEmployee = () => {
-  const { eid } = useParams();
+  const { id, eid } = useParams();
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('personal');
   const [isFieldSaving, setIsFieldSaving] = useState<Record<string, boolean>>(
     {}
   );
   const { toast } = useToast();
+  const navigate = useNavigate();
 
   // Form state
   const [formData, setFormData] = useState({
@@ -24,10 +52,15 @@ export const useEditEmployee = () => {
     gender: '',
     maritalStatus: '',
     ethnicOrigin: '',
+    drivingLicenceNo: '',
+    drivingLicenceExpiry: null as moment.Moment | null,
+    image: '',
 
     // Contact Information
     email: '',
     homePhone: '',
+    // `phone` is the canonical number - the one the career application writes.
+    phone: '',
     mobilePhone: '',
     otherPhone: '',
     address: '',
@@ -38,6 +71,8 @@ export const useEditEmployee = () => {
 
     // Employment Details
     employmentType: '',
+    // Full Time / Part Time - shown as Employee Status.
+    employeeType: '',
     position: '',
     source: '',
     branch: '',
@@ -79,10 +114,7 @@ export const useEditEmployee = () => {
     },
 
     // Disability Information
-    hasDisability: undefined,
-    disabilityDetails: '',
-    needsReasonableAdjustment: undefined,
-    reasonableAdjustmentDetails: '',
+    // Merged into form with exact JobApplicantDetail fields below
 
     // Beneficiary
     beneficiary: {
@@ -108,55 +140,121 @@ export const useEditEmployee = () => {
     // Department, Designation, Training
     designationId: '',
     departmentId: '',
-    trainingId: [] as string[],
+    // The people this employee reports to - a list, like the departments.
+    lineManagerId: [] as string[],
+    workingPatternId: '' as string,
+    notRequiredChecks: [] as ScheduleCheckKey[],
+    training: [] as string[],
+    passportNo: '',
+    passportExpiry: '' as string | null,
 
     // Notes
     notes: '',
 
-    // Application
+    // Job Applicant / Application Details
+    shareCode: '',
+    countryOfResidence: '',
+    nationality: '',
+    postalAddressLine1: '',
+    postalAddressLine2: '',
+    postalCity: '',
+    postalPostCode: '',
+    postalCountry: '',
+    prevPostalAddressLine1: '',
+    prevPostalAddressLine2: '',
+    prevPostalCity: '',
+    prevPostalPostCode: '',
+    prevPostalCountry: '',
     referralEmployee: '',
     isStudent: false,
+    isUnderStatePensionAge: false,
     isOver18: false,
-    canWorkInUK: false,
     isSubjectToImmigrationControl: false,
-    competentInOtherLanguage: false,
-    drivingLicense: false,
-    carOwner: false,
-    travelAreas: '',
-    solelyForEverycare: false,
-    otherEmployers: '',
+    canWorkInUK: false,
+    availability: {
+      monday: false,
+      tuesday: false,
+      wednesday: false,
+      thursday: false,
+      friday: false,
+      saturday: false,
+      sunday: false
+    },
 
-    // Education & Training
-    educationData: [] as any[],
-    trainingData: [] as any[],
+    // Emergency Contact
+    emergencyFullName: '',
+    emergencyRelationship: '',
+    emergencyContactNumber: '',
+    emergencyEmail: '',
+    emergencyAddress: '',
 
-    // Experience
+    // Education
+    educationData: [] as Array<{
+      institution: string;
+      qualification: string;
+      awardDate: string | null;
+      grade: string;
+      certificate: string;
+    }>,
+
+    // Employment
+    isEmployed: '',
     currentEmployment: {
       employer: '',
       jobTitle: '',
       startDate: '',
       employmentType: '',
-      responsibilities: '',
-      supervisor: '',
-      contactPermission: ''
+      responsibilities: ''
     },
-    previousEmployments: [] as any[],
+    hasPreviousEmployment: '',
+    previousEmployments: [] as Array<{
+      employer: string;
+      jobTitle: string;
+      startDate: string;
+      endDate: string;
+      reasonForLeaving: string;
+      responsibilities: string;
+      contactPermission: string;
+    }>,
+    hasEmploymentGaps: '',
+    employmentGapsExplanation: '',
+
+    // Disability
+    hasDisability: false,
+    disabilityDetails: '',
+    needsReasonableAdjustment: false,
+    reasonableAdjustmentDetails: '',
+
+    // Consent & Permissions - the declarations given on the career
+    // application. Undefined rather than false: an unanswered question must
+    // not read back as a refusal.
+    declarationCorrectUpload: undefined,
+    declarationContactReferee: undefined,
+    criminalConviction: undefined,
+    criminalConvictionDetails: '',
+    appliedBefore: undefined,
+    termsAccepted: undefined,
+    dataProcessingAccepted: undefined,
 
     // References
-    professionalReferee1: {},
-    professionalReferee2: {},
-    personalReferee: {},
-
-    // Terms
-    termsAccepted: false,
-    dataProcessingAccepted: false,
-    consentMedicalDeclaration: false,
-    consentVaccination: false,
-    consentTerminationClause: false,
-    roaDeclaration: false,
-    declarationContactReferee: false,
-    declarationCorrectUpload: false,
-    authorizeReferees: false
+    referee1: {
+      name: '',
+      organisation: '',
+      address: '',
+      relationship: '',
+      otherRelationship: '',
+      email: '',
+      phone: ''
+    },
+    referee2: {
+      name: '',
+      organisation: '',
+      address: '',
+      relationship: '',
+      otherRelationship: '',
+      email: '',
+      phone: ''
+    }
   });
 
   useEffect(() => {
@@ -181,6 +279,12 @@ export const useEditEmployee = () => {
           // Contact Information
           email: data.email || '',
           homePhone: data.homePhone || '',
+          // Employees reached this record two ways: a career application, which
+          // writes `phone`, and Create Employee, which used to write
+          // `mobilePhone`. Reading through to the old field keeps the numbers
+          // already on file visible, and every save from here writes `phone`,
+          // so records converge on it as they are edited.
+          phone: data.phone || data.mobilePhone || '',
           mobilePhone: data.mobilePhone || '',
           otherPhone: data.otherPhone || '',
           address: data.address || '',
@@ -195,6 +299,7 @@ export const useEditEmployee = () => {
             : null,
           // Employment Details
           employmentType: data.employmentType || '',
+          employeeType: data.employeeType || '',
           position: data.position || '',
           source: data.source || '',
           branch: data.branch || '',
@@ -247,6 +352,17 @@ export const useEditEmployee = () => {
           needsReasonableAdjustment: data.needsReasonableAdjustment || false,
           reasonableAdjustmentDetails: data.reasonableAdjustmentDetails || '',
 
+          // Consent & Permissions. Passed through as they are - `|| false`
+          // would turn "not answered" into "No" on every record that predates
+          // the career application.
+          declarationCorrectUpload: data.declarationCorrectUpload,
+          declarationContactReferee: data.declarationContactReferee,
+          criminalConviction: data.criminalConviction,
+          criminalConvictionDetails: data.criminalConvictionDetails || '',
+          appliedBefore: data.appliedBefore,
+          termsAccepted: data.termsAccepted,
+          dataProcessingAccepted: data.dataProcessingAccepted,
+
           // Beneficiary
           beneficiary: {
             fullName: data.beneficiary?.fullName || '',
@@ -275,6 +391,14 @@ export const useEditEmployee = () => {
           departmentId: Array.isArray(data.departmentId)
             ? data.departmentId
             : [],
+          lineManagerId: toIdList(data.lineManagerId),
+          workingPatternId:
+            (typeof data.workingPatternId === 'object'
+              ? data.workingPatternId?._id
+              : data.workingPatternId) || '',
+          notRequiredChecks: Array.isArray(data.notRequiredChecks)
+            ? data.notRequiredChecks
+            : [],
           training: Array.isArray(data.training) ? data.training : [],
           passportNo: data.passportNo || '',
           passportExpiry: data.passportExpiry
@@ -283,55 +407,74 @@ export const useEditEmployee = () => {
           // Notes
           notes: data.notes || '',
 
-          // Application
+          // Job Applicant / Application Details
+          shareCode: data.shareCode || '',
+          countryOfResidence: toCountrySlug(data.countryOfResidence),
+          nationality: toCountrySlug(data.nationality),
+          postalAddressLine1: data.postalAddressLine1 || '',
+          postalAddressLine2: data.postalAddressLine2 || '',
+          postalCity: data.postalCity || '',
+          postalPostCode: data.postalPostCode || '',
+          postalCountry: toCountrySlug(data.postalCountry),
+          prevPostalAddressLine1: data.prevPostalAddressLine1 || '',
+          prevPostalAddressLine2: data.prevPostalAddressLine2 || '',
+          prevPostalCity: data.prevPostalCity || '',
+          prevPostalPostCode: data.prevPostalPostCode || '',
+          prevPostalCountry: toCountrySlug(data.prevPostalCountry),
           referralEmployee: data.referralEmployee || '',
-         
           isStudent: data.isStudent || false,
+          isUnderStatePensionAge: data.isUnderStatePensionAge || false,
           isOver18: data.isOver18 || false,
+          isSubjectToImmigrationControl: data.isSubjectToImmigrationControl || false,
           canWorkInUK: data.canWorkInUK || false,
-          isSubjectToImmigrationControl:
-            data.isSubjectToImmigrationControl || false,
-          competentInOtherLanguage:
-            data.competentInOtherLanguage || false,
-          drivingLicense: data.drivingLicense || false,
-          carOwner: data.carOwner || false,
-          travelAreas: data.travelAreas || '',
-          solelyForEverycare: data.solelyForEverycare || false,
-          otherEmployers: data.otherEmployers || '',
+          availability: data.availability || {
+            monday: false, tuesday: false, wednesday: false, thursday: false,
+            friday: false, saturday: false, sunday: false
+          },
 
-          // Education & Training
+          // Emergency Contact
+          emergencyFullName: data.emergencyFullName || '',
+          emergencyRelationship: data.emergencyRelationship || '',
+          emergencyContactNumber: data.emergencyContactNumber || '',
+          emergencyEmail: data.emergencyEmail || '',
+          emergencyAddress: data.emergencyAddress || '',
+
+          // Education
           educationData: Array.isArray(data.educationData)
-            ? data.educationData
-            : [],
-          trainingData: Array.isArray(data.trainingData)
-            ? data.trainingData
+            ? data.educationData.map((ed: any) => ({
+                institution: ed.institution || '',
+                qualification: ed.qualification || '',
+                awardDate: ed.awardDate || null,
+                grade: ed.grade || '',
+                certificate: ed.certificate || ''
+              }))
             : [],
 
-          // Experience
-          currentEmployment: data.currentEmployment || {},
+          // Employment
+          isEmployed: data.isEmployed || '',
+          currentEmployment: data.currentEmployment || {
+            employer: '', jobTitle: '', startDate: '', employmentType: '', responsibilities: ''
+          },
+          hasPreviousEmployment: data.hasPreviousEmployment || '',
           previousEmployments: Array.isArray(data.previousEmployments)
             ? data.previousEmployments
             : [],
+          hasEmploymentGaps: data.hasEmploymentGaps || '',
+          employmentGapsExplanation: data.employmentGapsExplanation || '',
+
+          // Disability
+          // hasDisability: data.hasDisability || false,
+          // disabilityDetails: data.disabilityDetails || '',
+          // needsReasonableAdjustment: data.needsReasonableAdjustment || false,
+          // reasonableAdjustmentDetails: data.reasonableAdjustmentDetails || '',
 
           // References
-          professionalReferee1: data.professionalReferee1 || {},
-          professionalReferee2: data.professionalReferee2 || {},
-          personalReferee: data.personalReferee || {},
-
-          // Terms
-          termsAccepted: data.termsAccepted || false,
-          dataProcessingAccepted: data.dataProcessingAccepted || false,
-          consentMedicalDeclaration:
-            data.consentMedicalDeclaration || false,
-          consentVaccination: data.consentVaccination || false,
-          consentTerminationClause:
-            data.consentTerminationClause || false,
-          roaDeclaration: data.roaDeclaration || false,
-          declarationContactReferee:
-            data.declarationContactReferee || false,
-          declarationCorrectUpload:
-            data.declarationCorrectUpload || false,
-          authorizeReferees: data.authorizeReferees || false
+          referee1: data.referee1 || {
+            name: '', organisation: '', address: '', relationship: '', otherRelationship: '', email: '', phone: ''
+          },
+          referee2: data.referee2 || {
+            name: '', organisation: '', address: '', relationship: '', otherRelationship: '', email: '', phone: ''
+          }
         });
       } catch (error) {
         toast({
@@ -427,10 +570,9 @@ export const useEditEmployee = () => {
     [eid, toast, formData]
   );
 
+  // Returns the save, so a caller can act once it has landed.
   const handleFieldUpdate = useCallback(
-    (fieldName: string, value: any) => {
-      updateField(fieldName, value);
-    },
+    (fieldName: string, value: any) => updateField(fieldName, value),
     [updateField]
   );
 

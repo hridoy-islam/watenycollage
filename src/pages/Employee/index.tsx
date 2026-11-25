@@ -1,7 +1,7 @@
+import { useEmployeeAccess } from '@/routes/hooks/use-employee-access';
 import { useEffect, useState } from 'react';
-import { DollarSign, Eye, Users2 } from 'lucide-react';
+import { DollarSign, Eye, Plus, Users2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Switch } from '@/components/ui/switch';
 import {
   Table,
   TableBody,
@@ -14,13 +14,15 @@ import axiosInstance from '@/lib/axios';
 import { useToast } from '@/components/ui/use-toast';
 import { BlinkingDots } from '@/components/shared/blinking-dots';
 import { Input } from '@/components/ui/input';
+import { DynamicPagination } from '@/components/shared/DynamicPagination';
 import { useNavigate } from 'react-router-dom';
 import Select from 'react-select';
-import { Badge } from '@/components/ui/badge';
-import { useSelector } from 'react-redux';
 import moment from '@/lib/moment-setup';
-import DynamicPagination from '@/components/shared/DynamicPagination';
-import { DATE_FORMAT } from '@/lib/date-utils';
+import {
+  WEEK_DAYS,
+  formatHours,
+  type WorkingPattern
+} from '@/lib/working-pattern';
 
 interface OptionType {
   value: string;
@@ -28,6 +30,7 @@ interface OptionType {
 }
 
 export default function Employee() {
+  const { canCreate } = useEmployeeAccess();
   const [employees, setEmployees] = useState<any[]>([]);
   const [initialLoading, setInitialLoading] = useState(true);
   const [isDownloading, setIsDownloading] = useState(false);
@@ -38,13 +41,20 @@ export default function Employee() {
   const [searchInput, setSearchInput] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
 
+  const [departments, setDepartments] = useState<OptionType[]>([]);
   const [designations, setDesignations] = useState<OptionType[]>([]);
 
+  const [selectedDepartment, setSelectedDepartment] =
+    useState<OptionType | null>(null);
   const [selectedDesignation, setSelectedDesignation] =
     useState<OptionType | null>(null);
-  const user = useSelector((state: any) => state.auth?.user) || null;
 
   const navigate = useNavigate();
+
+  const getCurrentHolidayYear = () => {
+    const year = moment().year();
+    return `${year}-${year + 1}`;
+  };
 
   const fetchData = async () => {
     try {
@@ -56,6 +66,7 @@ export default function Employee() {
       };
 
       if (searchTerm) params.searchTerm = searchTerm;
+      if (selectedDepartment) params.departmentId = selectedDepartment.value;
       if (selectedDesignation) params.designationId = selectedDesignation.value;
 
       const response = await axiosInstance.get('/users', { params });
@@ -78,8 +89,17 @@ export default function Employee() {
   useEffect(() => {
     const fetchOptions = async () => {
       try {
-        const desigRes = await axiosInstance.get(`/designation?limit=all`);
+        const [deptRes, desigRes] = await Promise.all([
+          axiosInstance.get(`/department?limit=all`),
+          axiosInstance.get(`/designation?limit=all`)
+        ]);
 
+        setDepartments(
+          deptRes.data.data.result.map((d: any) => ({
+            value: d._id,
+            label: d.departmentName
+          }))
+        );
         setDesignations(
           desigRes.data.data.result.map((d: any) => ({
             value: d._id,
@@ -96,7 +116,7 @@ export default function Employee() {
       }
     };
     fetchOptions();
-  }, [user?._id, toast]);
+  }, [toast]);
 
   useEffect(() => {
     fetchData();
@@ -104,6 +124,7 @@ export default function Employee() {
     currentPage,
     entriesPerPage,
     searchTerm,
+    selectedDepartment,
     selectedDesignation
   ]);
 
@@ -115,28 +136,9 @@ export default function Employee() {
   const handleResetFilters = () => {
     setSearchInput('');
     setSearchTerm('');
+    setSelectedDepartment(null);
     setSelectedDesignation(null);
     setCurrentPage(1);
-  };
-
-  const handleStatusChange = async (employeeId: string, status: boolean) => {
-    try {
-      const updatedStatus = status ? 'active' : 'block';
-      await axiosInstance.patch(`/users/${employeeId}`, { status: updatedStatus });
-      toast({
-        title: 'Success',
-        description: 'Status updated successfully.',
-        className: 'bg-watney text-white'
-      });
-      fetchData();
-    } catch (error: any) {
-      console.error('Error updating status:', error);
-      toast({
-        title: 'Error',
-        description: 'Failed to update status.',
-        variant: 'destructive'
-      });
-    }
   };
 
   const calculateAge = (dobString: string) => {
@@ -152,15 +154,65 @@ export default function Employee() {
       const empParams: any = {
         limit: 'all',
         role: 'employee',
-        status: 'active'
+        
+        status: 'active' // Only include active employees in the report
       };
       if (searchTerm) empParams.searchTerm = searchTerm;
+      if (selectedDepartment) empParams.departmentId = selectedDepartment.value;
       if (selectedDesignation) empParams.designationId = selectedDesignation.value;
 
-      const empRes = await axiosInstance.get('/users', { params: empParams });
+      const year = getCurrentHolidayYear();
+      
+      // 2. Fetch Employees, Holidays and Working Patterns concurrently.
+      // Holidays and patterns are optional - if either fails, the report
+      // still downloads with those columns blank or at 0.
+      const [empRes, holRes, patternRes] = await Promise.all([
+        axiosInstance.get('/users', { params: empParams }),
+        axiosInstance
+          .get(`/holidays?year=${year}&limit=all`)
+          .catch((err) => {
+            console.error('Error fetching holidays for report:', err);
+            return null;
+          }),
+        axiosInstance.get('/working-pattern?limit=all').catch((err) => {
+          console.error('Error fetching working patterns for report:', err);
+          return null;
+        })
+      ]);
 
-      const allEmployees = empRes.data.data.result || [];
+      const allEmployees = empRes.data?.data?.result || [];
+      const allHolidays = holRes?.data?.data?.result || [];
+      const allPatterns: WorkingPattern[] =
+        patternRes?.data?.data?.result || [];
 
+      const patternMap = new Map<string, WorkingPattern>(
+        allPatterns.map((p) => [p._id, p])
+      );
+
+      // "WP-001: Mon 7:30, Tue 7:30, ... (37:30 hrs/week)"
+      const formatPattern = (patternId: any) => {
+        const pattern = patternMap.get(patternId?._id || patternId);
+        if (!pattern) return 'No working pattern';
+        const days = WEEK_DAYS.map((day) => {
+          const d = pattern.days?.find((x) => x.day === day);
+          if (!d?.isWorkingDay) return null;
+          const name = day.charAt(0).toUpperCase() + day.slice(1, 3);
+          return `${name} ${formatHours(d.hours)}`;
+        })
+          .filter(Boolean)
+          .join(', ');
+        return `${pattern.patternId}: ${days || 'No working days'} (${formatHours(pattern.totalWeeklyHours)} hrs/week)`;
+      };
+
+      // 3. Map Holidays by UserId for quick lookup O(1)
+      const holidayMap = new Map();
+      allHolidays.forEach((hol: any) => {
+        if (hol.userId?._id) {
+          holidayMap.set(hol.userId._id, hol);
+        }
+      });
+
+      // 4. Construct CSV Headers
       const headers = [
         "Full Name",
         "First Name",
@@ -171,18 +223,24 @@ export default function Employee() {
         "Email",
         "Phone",
         "Address",
+        "Department",
         "Designation",
         "Site",
-        "Continuous Service"
+        "Continuous Service",
+        "Working Pattern",
+        "Annual Entitlement (hours)",
+        "Carry Forward (hours)"
       ];
 
       const csvRows = [headers.join(',')];
 
+      // Helper to escape values for CSV
       const escapeCSV = (value: any) => {
         if (value === null || value === undefined) return '""';
         return `"${value.toString().replace(/"/g, '""')}"`;
       };
 
+      // Helper to strictly parse and format dates, adding \t to prevent Excel auto-formatting
       const formatCSVDate = (dateString: string | null) => {
         if (!dateString) return '';
         const parsed = moment(dateString, [
@@ -192,16 +250,25 @@ export default function Employee() {
           'M/D/YYYY', 
           moment.ISO_8601
         ]);
-        return parsed.isValid() ? `\t${parsed.format(DATE_FORMAT)}` : '';
+        return parsed.isValid() ? `\t${parsed.format('DD-MM-YYYY')}` : '';
       };
 
+      // 5. Populate Data Rows
       allEmployees.forEach((emp: any) => {
+        const userHoliday = holidayMap.get(emp._id) || {};
+        
+        // Formulate details
         const fullName = `${emp.title || ''} ${emp.firstName || ''} ${emp.initial || ''} ${emp.lastName || ''}`.replace(/\s+/g, ' ').trim();
         
+        // Format dates robustly
         const dob = formatCSVDate(emp.dateOfBirth);
         const continousService = formatCSVDate(emp.createdAt);
         const age = calculateAge(emp.dateOfBirth);
         const site = emp.company?.name || '';
+        
+        const deptNames = Array.isArray(emp.departmentId) 
+          ? emp.departmentId.map((d: any) => d.departmentName).join(', ') 
+          : '';
           
         const desigNames = Array.isArray(emp.designationId) 
           ? emp.designationId.map((d: any) => d.title).join(', ') 
@@ -215,21 +282,27 @@ export default function Employee() {
           escapeCSV(dob),
           escapeCSV(age),
           escapeCSV(emp.email || ''),
-          escapeCSV(emp.mobilePhone || ''),
+          escapeCSV(emp.phone || emp.mobilePhone || ''),
           escapeCSV(emp.address || ''),
+          escapeCSV(deptNames),
           escapeCSV(desigNames),
           escapeCSV(site),
-          escapeCSV(continousService)
+          escapeCSV(continousService),
+          escapeCSV(formatPattern(emp.workingPatternId)),
+          escapeCSV(userHoliday.holidayEntitlement ?? 0),
+          escapeCSV(userHoliday.carryForward ?? 0)
         ];
 
         csvRows.push(rowData.join(','));
       });
 
+      // 6. Trigger Download
       const csvString = csvRows.join('\n');
       const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
-      link.setAttribute('download', `Employees_Report.csv`);
+      link.href = url;
+      link.setAttribute('download', `Employees_Report_${year}.csv`);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -249,13 +322,24 @@ export default function Employee() {
   return (
     <div className="space-y-3">
       {/* Search & Filter Section */}
-      <div className="space-y-5 rounded-lg bg-white p-5 shadow-sm w-full">
-        <div className="flex items-center">
-          <h2 className="flex items-center gap-2 text-2xl font-bold text-gray-900">
+      <div className="space-y-5 rounded-lg bg-white p-5 shadow-md w-full border border-gray-300">
+        <div className="flex items-center justify-between">
+          <h2 className="flex items-center gap-2 text-2xl font-bold text-black">
             <Users2 className="h-6 w-6" />
             All Employees
           </h2>
+          {canCreate('hr', 'employee') && (
+          <Button
+            onClick={() => navigate('create')}
+            className="flex h-9 items-center gap-1 bg-watney text-white hover:bg-watney/90"
+            size="sm"
+          >
+            <Plus className="h-4 w-4" />
+            Add Employee
+          </Button>
+          )}
         </div>
+   
         
         {/* Responsive Grid for Filters */}
         <div className="flex flex-col gap-4 xl:flex-row xl:items-center">
@@ -269,62 +353,37 @@ export default function Employee() {
                 className="h-10 w-full text-sm"
               />
             </div>
-          
-           <div className="w-full">
-  <Select
-    options={designations}
-    value={selectedDesignation}
-    onChange={setSelectedDesignation}
-    placeholder="Designation"
-    isClearable
-    className="text-sm w-full"
-    menuPortalTarget={document.body}
-    styles={{
-      menuPortal: (base) => ({ ...base, zIndex: 9999 }),
-      control: (base, state) => ({
-        ...base,
-        borderRadius: '16px', // Makes it fully rounded
-        borderColor: state.isFocused ? '#3b82f6' : '#d1d5db',
-        boxShadow: state.isFocused ? '0 0 0 1px #3b82f6' : 'none',
-        '&:hover': {
-          borderColor: state.isFocused ? '#3b82f6' : '#9ca3af'
-        },
-        minHeight: '40px',
-        paddingLeft: '4px'
-      }),
-      valueContainer: (base) => ({
-        ...base,
-        padding: '2px 8px'
-      }),
-      indicatorsContainer: (base) => ({
-        ...base,
-        paddingRight: '8px'
-      }),
-      menu: (base) => ({
-        ...base,
-        borderRadius: '12px',
-        overflow: 'hidden'
-      }),
-      option: (base, state) => ({
-        ...base,
-        backgroundColor: state.isSelected 
-          ? '#3b82f6' 
-          : state.isFocused 
-          ? '#eff6ff' 
-          : 'transparent',
-        color: state.isSelected ? 'white' : '#374151',
-        cursor: 'pointer'
-      })
-    }}
-  />
-</div>
+            <div className="w-full">
+              <Select
+                options={departments}
+                value={selectedDepartment}
+                onChange={setSelectedDepartment}
+                placeholder="Department"
+                isClearable
+                className="text-sm w-full"
+                menuPortalTarget={document.body}
+                styles={{ menuPortal: (base) => ({ ...base, zIndex: 9999 }) }}
+              />
+            </div>
+            <div className="w-full">
+              <Select
+                options={designations}
+                value={selectedDesignation}
+                onChange={setSelectedDesignation}
+                placeholder="Designation"
+                isClearable
+                className="text-sm w-full"
+                menuPortalTarget={document.body}
+                styles={{ menuPortal: (base) => ({ ...base, zIndex: 9999 }) }}
+              />
+            </div>
           </div>
           
           {/* Responsive Buttons Container */}
           <div className="flex flex-wrap items-center gap-3 w-full xl:w-auto">
             <Button
               onClick={handleSearch}
-              className="flex h-9 items-center gap-1  text-white flex-1 sm:flex-none justify-center"
+              className="flex h-9 items-center gap-1 bg-watney text-white hover:bg-watney/90 flex-1 sm:flex-none justify-center"
               size="sm"
             >
               Search
@@ -340,7 +399,7 @@ export default function Employee() {
             <Button
               onClick={handleDownloadReport}
               disabled={isDownloading}
-              className="flex h-9 items-center gap-1  text-white  w-full sm:w-auto justify-center"
+              className="flex h-9 items-center gap-1 bg-watney text-white hover:bg-watney/90 w-full sm:w-auto justify-center"
               size="sm"
             >
               {isDownloading ? 'Generating...' : 'Download Employees Report'}
@@ -351,10 +410,10 @@ export default function Employee() {
         {/* Employee Table */}
         {initialLoading ? (
           <div className="flex justify-center py-8">
-            <BlinkingDots size="large"  />
+            <BlinkingDots size="large" color="bg-watney" />
           </div>
         ) : employees.length === 0 ? (
-          <div className="flex justify-center py-8 text-gray-500">
+          <div className="flex justify-center py-8 text-black">
             No employees found matching your criteria.
           </div>
         ) : (
@@ -364,8 +423,9 @@ export default function Employee() {
                 <TableRow>
                   <TableHead className="whitespace-nowrap">Name</TableHead>
                   <TableHead className="w-40 whitespace-nowrap">Phone</TableHead>
+                  <TableHead className="whitespace-nowrap">Department</TableHead>
                   <TableHead className="whitespace-nowrap">Designation</TableHead>
-                  <TableHead className="text-center whitespace-nowrap">Status</TableHead>
+                  <TableHead className="whitespace-nowrap">Employee Status</TableHead>
                   <TableHead className="text-right whitespace-nowrap">Actions</TableHead>
                 </TableRow>
               </TableHeader>
@@ -378,14 +438,22 @@ export default function Employee() {
                           {employee.title} {employee.firstName} {employee.initial}{' '}
                           {employee.lastName}
                         </span>
-                        <span className="text-xs text-gray-600">
+                        {/* <span className="text-xs text-black">
                           {employee.email}
-                        </span>
+                        </span> */}
                       </div>
                     </TableCell>
                     
                     <TableCell onClick={() => navigate(`${employee._id}`)}>
-                      {employee.phone || '–'}
+                      {employee.phone || employee.mobilePhone || '–'}
+                    </TableCell>
+                    <TableCell onClick={() => navigate(`${employee._id}`)}>
+                      {Array.isArray(employee.departmentId) &&
+                      employee.departmentId.length > 0
+                        ? employee.departmentId
+                            .map((dep: any) => dep.departmentName)
+                            .join(', ')
+                        : '–'}
                     </TableCell>
 
                     <TableCell onClick={() => navigate(`${employee._id}`)}>
@@ -397,33 +465,20 @@ export default function Employee() {
                         : '–'}
                     </TableCell>
 
-                    <TableCell className="text-center">
-                      <div className="flex items-center justify-center gap-2">
-                        <Switch
-                          checked={employee.status === 'active'}
-                          onCheckedChange={(checked) =>
-                            handleStatusChange(employee._id, checked)
-                          }
-                        />
-                        <Badge
-                          variant={
-                            employee.status === 'active'
-                              ? 'default'
-                              : 'secondary'
-                          }
-                          className={`min-w-[70px] justify-center shadow-none ${
-                            employee.status === 'active'
-                              ? 'bg-watney text-white hover:bg-watney/90'
-                              : 'bg-gray-200 text-gray-600 hover:bg-gray-300'
-                          }`}
-                        >
-                          {employee.status === 'active' ? 'Active' : 'Inactive'}
-                        </Badge>
-                      </div>
+                    {/* Full Time / Part Time - from the employee's current
+                        employment; "–" when they are not currently employed. */}
+                    <TableCell
+                      className="whitespace-nowrap"
+                      onClick={() => navigate(`${employee._id}`)}
+                    >
+                      {employee.isEmployed === 'yes'
+                        ? employee.currentEmployment?.employmentType || '–'
+                        : '–'}
                     </TableCell>
                     <TableCell>
                       <div className="flex justify-end gap-2">
                         {/* <Button
+                          variant="ghost"
                           size="sm"
                           className="bg-watney text-white hover:bg-watney/90 whitespace-nowrap"
                           onClick={() =>
@@ -432,7 +487,7 @@ export default function Employee() {
                             })
                           }
                         >
-                          Pay Rate
+                          <DollarSign className="mr-1 h-4 w-4" /> Pay Rate
                         </Button> */}
                         <Button
                           variant="ghost"

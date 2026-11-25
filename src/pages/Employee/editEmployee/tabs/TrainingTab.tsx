@@ -44,7 +44,6 @@ import {
   TooltipProvider,
   TooltipTrigger
 } from '@/components/ui/tooltip';
-import { DATE_FORMAT, DATE_FORMAT_FNS } from '@/lib/date-utils';
 
 // --- Types ---
 
@@ -383,7 +382,7 @@ const TrainingTab: React.FC = () => {
       <CardContent className="pt-6">
         {/* Header Actions */}
         <div className="mb-6 flex items-center justify-between">
-          <h3 className="text-lg font-semibold text-gray-700">
+          <h3 className="text-lg font-semibold text-black">
             Training Records
           </h3>
           <Button
@@ -430,12 +429,16 @@ const TrainingTab: React.FC = () => {
                       </TableCell>
                       <TableCell>
                         {displayDates.assignedDate
-                          ? moment(displayDates.assignedDate).format(DATE_FORMAT)
+                          ? moment(displayDates.assignedDate).format(
+                              'DD MMM YYYY'
+                            )
                           : '-'}
                       </TableCell>
                       <TableCell>
                         {displayDates.expireDate
-                          ? moment(displayDates.expireDate).format(DATE_FORMAT)
+                          ? moment(displayDates.expireDate).format(
+                              'DD MMM YYYY'
+                            )
                           : '-'}
                       </TableCell>
                       <TableCell>
@@ -461,7 +464,7 @@ const TrainingTab: React.FC = () => {
                 <TableRow>
                   <TableCell
                     colSpan={5}
-                    className="h-32 text-center italic text-gray-500"
+                    className="h-32 text-center italic text-black"
                   >
                     No training records found for this employee.
                   </TableCell>
@@ -521,9 +524,9 @@ const TrainingTab: React.FC = () => {
                       }));
                       setDateOpenState((p) => ({ ...p, assigned: false }));
                     }}
-                    dateFormat={DATE_FORMAT_FNS}
+                    dateFormat="dd/MM/yyyy"
                     className="h-10 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-offset-2"
-                    placeholderText="DD-MM-YYYY"
+                    placeholderText="DD/MM/YYYY"
                     open={dateOpenState.assigned}
                     onInputClick={() =>
                       setDateOpenState((p) => ({ ...p, assigned: true }))
@@ -543,7 +546,7 @@ const TrainingTab: React.FC = () => {
                       formData.isOptional
                         ? 'Not Applicable'
                         : formData.expireDate
-                          ? moment(formData.expireDate).format(DATE_FORMAT)
+                          ? moment(formData.expireDate).format('DD/MM/YYYY')
                           : ''
                     }
                     placeholder={
@@ -551,7 +554,7 @@ const TrainingTab: React.FC = () => {
                         ? 'No expiry required'
                         : 'Auto-calculated'
                     }
-                    className={`h-10 ${formData.isOptional ? 'bg-gray-50 text-gray-400' : 'bg-gray-100 text-gray-800'}`}
+                    className={`h-10 ${formData.isOptional ? 'bg-gray-50 text-black' : 'bg-gray-100 text-black'}`}
                   />
                 </div>
               </div>
@@ -581,7 +584,7 @@ const TrainingTab: React.FC = () => {
                     <TooltipProvider>
                       <Tooltip>
                         <TooltipTrigger asChild>
-                          <Info className="h-4 w-4 cursor-help text-gray-400" />
+                          <Info className="h-4 w-4 cursor-help text-black" />
                         </TooltipTrigger>
                         <TooltipContent>
                           <p className="text-xs">
@@ -593,7 +596,7 @@ const TrainingTab: React.FC = () => {
                       </Tooltip>
                     </TooltipProvider>
                   </div>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-black">
                     When enabled, this training will not have an expiration
                     date.
                   </p>

@@ -90,14 +90,14 @@ export default function EmployeeRate() {
 
         // Fetch shifts
         const shiftsResponse = await axiosInstance.get(
-          `/shift?companyId=${id}`
+          `/shift?limit=all`
         );
         setShifts(shiftsResponse.data.data?.result || []);
 
         // Fetch employee rates if employeeId exists
         if (employeeId) {
           const ratesResponse = await axiosInstance.get(
-            `/employeeRate?employeeId=${employeeId}`
+            `/employee-rate?employeeId=${employeeId}&limit=all`
           );
           const ratesData = ratesResponse.data.data?.result || [];
 
@@ -160,7 +160,7 @@ export default function EmployeeRate() {
       );
 
       // Create new employee rate
-      const response = await axiosInstance.post('/employeeRate', {
+      const response = await axiosInstance.post('/employee-rate', {
         shiftId: [shift._id],
         employeeId,
         rates: defaultRates
@@ -207,7 +207,7 @@ export default function EmployeeRate() {
       setSaving((prev) => ({ ...prev, [shiftToRemove]: true }));
 
       // Delete employee rate
-      await axiosInstance.delete(`/employeeRate/${rateId}`);
+      await axiosInstance.delete(`/employee-rate/${rateId}`);
 
       // Update state
       setSelectedShifts((prev) => prev.filter((s) => s._id !== shiftToRemove));
@@ -256,7 +256,7 @@ export default function EmployeeRate() {
       setSaving((prev) => ({ ...prev, [shiftId]: true }));
 
       // Update employee rate
-      await axiosInstance.patch(`/employeeRate/${rateData.id}`, {
+      await axiosInstance.patch(`/employee-rate/${rateData.id}`, {
         shiftId: [shiftId],
         employeeId,
         rates: rateData.rates
@@ -326,10 +326,10 @@ export default function EmployeeRate() {
       <div className="flex w-full flex-row items-center justify-between">
         {/* <h1 className="text-2xl font-bold">Employee Rate Management</h1> */}
       </div>
-      <Card className="-mt-3 w-full rounded-lg bg-white p-4 shadow-md">
-        <div className="flex flex-col items-start justify-between text-sm text-gray-700">
+      <Card className="-mt-3 w-full rounded-lg border border-gray-200 bg-white p-4 shadow-md">
+        <div className="flex flex-col items-start justify-between text-sm text-black">
           <div className="flex w-full flex-row items-center justify-between gap-2">
-            <h2 className="truncate text-lg font-semibold text-gray-800">
+            <h2 className="truncate text-lg font-semibold text-black">
               Employee Name:{' '}
               <span className="font-normal">{`${employee.title} ${employee.firstName} ${employee.initial} ${employee.lastName}`}</span>
             </h2>
@@ -355,7 +355,7 @@ export default function EmployeeRate() {
 
             <div className="flex min-w-[250px] flex-col items-start gap-2">
               <span className="font-medium">Mobile Phone:</span>
-              <span>{employee.mobilePhone}</span>
+              <span>{employee.phone || employee.mobilePhone}</span>
             </div>
 
             <div className="flex min-w-[250px] flex-col items-start gap-2">
@@ -421,7 +421,7 @@ export default function EmployeeRate() {
       {selectedShifts.length > 0 ? (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {selectedShifts.map((shift) => (
-            <Card key={shift._id}>
+            <Card key={shift._id} className="border border-gray-200">
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <div>
@@ -507,7 +507,7 @@ export default function EmployeeRate() {
       ) : (
         <Card>
           <CardContent className="p-6 text-center">
-            <p className="text-muted-foreground">
+            <p className="text-black">
               Please select at least one shift to manage rates
             </p>
           </CardContent>

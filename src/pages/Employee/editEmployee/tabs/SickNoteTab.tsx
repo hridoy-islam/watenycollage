@@ -40,8 +40,7 @@ import {
 } from '@/components/ui/table';
 import moment from '@/lib/moment-setup';
 import { BlinkingDots } from '@/components/shared/blinking-dots';
-import DynamicPagination from '@/components/shared/DynamicPagination';
-import { DATE_FORMAT, DATE_FORMAT_FNS } from '@/lib/date-utils';
+import { DynamicPagination } from '@/components/shared/DynamicPagination';
 
 // --- Interfaces ---
 interface TSickNote {
@@ -50,6 +49,7 @@ interface TSickNote {
   startDate: string;
   endDate: string;
   employeeId: string;
+  companyId: string;
   documents: string[];
   status: 'active' | 'inactive';
   createdAt?: string;
@@ -72,7 +72,7 @@ const getFileNameFromUrl = (url: string) => {
 };
 
 export default function SickNoteTab() {
-  const { eid } = useParams();
+  const {  eid } = useParams();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // --- State ---
@@ -108,7 +108,8 @@ export default function SickNoteTab() {
       const res = await axiosInstance.get(`/sick-note?employeeId=${eid}`, {
         params: {
           page,
-          limit: entriesPerPage
+          limit: entriesPerPage,
+         
         }
       });
       setTotalPages(res.data.data.meta.totalPage);
@@ -249,6 +250,7 @@ export default function SickNoteTab() {
     try {
       const payload = {
         employeeId: eid,
+  
         note: note.trim(),
         startDate: startDate.toISOString(),
         endDate: endDate.toISOString(),
@@ -314,9 +316,9 @@ export default function SickNoteTab() {
 
     return (
       <div className="flex flex-col items-center justify-center text-center p-8 bg-white rounded-lg shadow-sm border border-gray-200">
-        <FileText className="h-16 w-16 text-gray-400 mb-4" />
-        <h3 className="text-lg font-medium text-gray-900">Preview not available</h3>
-        <p className="text-sm text-gray-500 mt-2 mb-6">
+        <FileText className="h-16 w-16 text-black mb-4" />
+        <h3 className="text-lg font-medium text-black">Preview not available</h3>
+        <p className="text-sm text-black mt-2 mb-6">
           This file format cannot be safely previewed in the browser.
         </p>
         <Button onClick={() => handleForceDownload(previewUrl)} className="bg-watney hover:bg-watney/90 text-white">
@@ -331,7 +333,7 @@ export default function SickNoteTab() {
       {/* Header & Actions */}
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
-          <h3 className="text-2xl font-bold tracking-tight text-gray-900">
+          <h3 className="text-2xl font-bold tracking-tight text-black">
             Sick Notes
           </h3>
         </div>
@@ -386,7 +388,7 @@ export default function SickNoteTab() {
                       selectsStart
                       startDate={startDate}
                       endDate={endDate}
-                      dateFormat={DATE_FORMAT_FNS}
+                      dateFormat="dd MMM yyyy"
                       placeholderText="Select start date"
                       className="flex h-10 w-full rounded-md border border-gray-400 bg-gray-50 px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                       required
@@ -407,7 +409,7 @@ export default function SickNoteTab() {
                       startDate={startDate}
                       endDate={endDate}
                       // minDate={startDate || undefined}
-                      dateFormat={DATE_FORMAT_FNS}
+                      dateFormat="dd MMM yyyy"
                       placeholderText="Select end date"
                       className="flex h-10 w-full rounded-md border border-gray-400 bg-gray-50 px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                       required
@@ -422,7 +424,7 @@ export default function SickNoteTab() {
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <Label>Supporting Documents</Label>
-                  <span className="text-xs text-gray-400">
+                  <span className="text-xs text-black">
                     Optional (Max 20MB each)
                   </span>
                 </div>
@@ -451,10 +453,10 @@ export default function SickNoteTab() {
                   ) : (
                     <div className="flex flex-col items-center gap-2">
                       <div className="rounded-full bg-white p-2 shadow-sm">
-                        <Upload className="h-5 w-5 text-gray-400" />
+                        <Upload className="h-5 w-5 text-black" />
                       </div>
-                      <div className="text-sm text-gray-600">
-                        <span className="font-semibold text-theme">
+                      <div className="text-sm text-black">
+                        <span className="font-semibold text-watney">
                           Click to select multiple files
                         </span>
                       </div>
@@ -465,7 +467,7 @@ export default function SickNoteTab() {
                 {/* Uploaded Documents List */}
                 {uploadedDocs.length > 0 && (
                   <div className="mt-3 space-y-2">
-                    <Label className="text-xs uppercase tracking-wider text-gray-500">
+                    <Label className="text-xs uppercase tracking-wider text-black">
                       Attached Files ({uploadedDocs.length})
                     </Label>
                     <div className="flex flex-wrap gap-2">
@@ -478,7 +480,7 @@ export default function SickNoteTab() {
                           <button
                             type="button"
                             onClick={() => handleViewDocument(docUrl)}
-                            className="max-w-[150px] truncate text-xs font-medium text-gray-700 hover:underline text-left"
+                            className="max-w-[150px] truncate text-xs font-medium text-black hover:underline text-left"
                             title={getFileNameFromUrl(docUrl)}
                           >
                             {getFileNameFromUrl(docUrl)}
@@ -489,7 +491,7 @@ export default function SickNoteTab() {
                               e.stopPropagation();
                               removeDocument(index);
                             }}
-                            className="ml-1 rounded-full p-0.5 text-gray-400 hover:bg-red-50 hover:text-red-500"
+                            className="ml-1 rounded-full p-0.5 text-black hover:bg-red-50 hover:text-red-500"
                           >
                             <X className="h-3 w-3" />
                           </button>
@@ -509,7 +511,7 @@ export default function SickNoteTab() {
               <DialogFooter className="flex gap-2 pt-2">
                 <Button
                   type="button"
-                  className="border border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
+                  className="border border-gray-300 bg-white text-black hover:bg-gray-50"
                   onClick={() => setIsDialogOpen(false)}
                   disabled={isSubmitting}
                 >
@@ -541,12 +543,12 @@ export default function SickNoteTab() {
         ) : sickNotes.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-12 text-center">
             <div className="rounded-full bg-gray-50 p-4">
-              <Calendar className="h-8 w-8 text-gray-400" />
+              <Calendar className="h-8 w-8 text-black" />
             </div>
-            <h3 className="mt-2 text-sm font-semibold text-gray-900">
+            <h3 className="mt-2 text-sm font-semibold text-black">
               No sick notes recorded
             </h3>
-            <p className="mt-1 text-sm text-gray-500">
+            <p className="mt-1 text-sm text-black">
               Add a sick note when an employee is absent due to illness.
             </p>
           </div>
@@ -554,20 +556,20 @@ export default function SickNoteTab() {
           <Table>
             <TableHeader className="bg-gray-50">
               <TableRow>
-                <TableHead className="w-[30%] font-semibold text-gray-900">
+                <TableHead className="w-[30%] font-semibold text-black">
                   Sickness Note
                 </TableHead>
-                <TableHead className="w-[20%] font-semibold text-gray-900">
+                <TableHead className="w-[20%] font-semibold text-black">
                   Start Date
                 </TableHead>
-                <TableHead className="w-[20%] font-semibold text-gray-900">
+                <TableHead className="w-[20%] font-semibold text-black">
                   End Date
                 </TableHead>
-                <TableHead className="w-[20%] font-semibold text-gray-900">
+                <TableHead className="w-[20%] font-semibold text-black">
                   Attachments
                 </TableHead>
 
-                <TableHead className="text-right font-semibold text-gray-900">
+                <TableHead className="text-right font-semibold text-black">
                   Actions
                 </TableHead>
               </TableRow>
@@ -577,20 +579,20 @@ export default function SickNoteTab() {
                 <TableRow key={noteRecord._id} className="hover:bg-gray-50">
                   <TableCell>
                     <span
-                      className="line-clamp-2 font-medium text-gray-900"
+                      className="line-clamp-2 font-medium text-black"
                       title={noteRecord.note}
                     >
                       {noteRecord.note}
                     </span>
                   </TableCell>
                   <TableCell>
-                    <div className="flex flex-col text-sm text-gray-800">
-                      {moment(noteRecord.startDate).format(DATE_FORMAT)}
+                    <div className="flex flex-col text-sm text-black">
+                      {moment(noteRecord.startDate).format('DD MMM, YYYY')}
                     </div>
                   </TableCell>
                   <TableCell>
-                    <div className="flex flex-col text-sm text-gray-800">
-                      {moment(noteRecord.endDate).format(DATE_FORMAT)}
+                    <div className="flex flex-col text-sm text-black">
+                      {moment(noteRecord.endDate).format('DD MMM, YYYY')}
                     </div>
                   </TableCell>
                   <TableCell>
@@ -612,7 +614,7 @@ export default function SickNoteTab() {
                         ))}
                       </div>
                     ) : (
-                      <span className="text-sm text-gray-400">—</span>
+                      <span className="text-sm text-black">—</span>
                     )}
                   </TableCell>
 
@@ -651,8 +653,8 @@ export default function SickNoteTab() {
         <DialogContent className="max-w-4xl h-[85vh] flex flex-col p-0 gap-0 overflow-hidden sm:rounded-xl">
           <div className="flex items-center justify-between border-b px-6 py-4 bg-white z-10">
             <div>
-              <DialogTitle className="text-lg font-semibold text-gray-900">Document Preview</DialogTitle>
-              <DialogDescription className="mt-1 text-xs text-gray-500 truncate max-w-sm">
+              <DialogTitle className="text-lg font-semibold text-black">Document Preview</DialogTitle>
+              <DialogDescription className="mt-1 text-xs text-black truncate max-w-sm">
                 {previewUrl?.split('/').pop()?.split('?')[0] || 'Unknown Document'}
               </DialogDescription>
             </div>

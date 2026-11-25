@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import {
   ArrowLeft,
   AlertTriangle,
@@ -19,10 +19,9 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { BlinkingDots } from '@/components/shared/blinking-dots';
 import axiosInstance from '@/lib/axios';
-import { useNavigate, useParams } from 'react-router-dom';
-import { useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 import moment from '@/lib/moment-setup';
-import { DATE_FORMAT } from '@/lib/date-utils';
+import { useEmployeeAccess } from '@/routes/hooks/use-employee-access';
 
 // --- Interfaces ---
 
@@ -38,21 +37,18 @@ interface DisciplinaryRow {
 
 const DisciplinaryExpiryPage = () => {
   const navigate = useNavigate();
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const { user } = useSelector((state: any) => state.auth);
-  const {id} = useParams()
-  const [loading, setLoading] = useState(true);
+  const { canEdit } = useEmployeeAccess();
+    const [loading, setLoading] = useState(true);
   const [data, setData] = useState<DisciplinaryRow[]>([]);
 
   useEffect(() => {
     const fetchData = async () => {
-      if (!id) return;
-
+      
       try {
         setLoading(true);
         // Fetch from the new disciplinary status endpoint
         const response = await axiosInstance.get(
-          `/schedule-status/${id}/disciplinary`
+          `/schedule-status/disciplinary`
         );
 
         // Map backend response
@@ -76,14 +72,14 @@ const DisciplinaryExpiryPage = () => {
     };
 
     fetchData();
-  }, [id]);
+ },[]);
 
   const handleBack = () => {
     navigate(-1);
   };
 
   const handleEmployeeClick = (employeeId: string) => {
-    navigate(`/company/${id}/employee/${employeeId}`, {
+    navigate(`/dashboard/hr/employee/${employeeId}`, {
       state: { activeTab: 'disciplinary' }
     });
   };
@@ -111,7 +107,7 @@ const DisciplinaryExpiryPage = () => {
 
   const formatDate = (dateString: string | null) => {
     if (!dateString) return 'N/A';
-    return moment(dateString).format(DATE_FORMAT);
+    return moment(dateString).format('DD MMM YYYY');
   };
 
   return (
@@ -119,10 +115,10 @@ const DisciplinaryExpiryPage = () => {
       {/* Header */}
 
       {/* Content */}
-      <div className="space-y-6  rounded-xl bg-white p-6 shadow-sm">
+      <div className="space-y-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
         <div className="flex items-center justify-between gap-4">
           <div>
-            <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-gray-900">
+            <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-black">
               <Gavel className="h-6 w-6 text-red-600" />
               Disciplinary Issues
             </h1>
@@ -141,16 +137,16 @@ const DisciplinaryExpiryPage = () => {
               <Table>
                 <TableHeader>
                   <TableRow className="">
-                    <TableHead className="font-semibold text-gray-900">
+                    <TableHead className="font-semibold text-black">
                       Employee
                     </TableHead>
-                    <TableHead className="font-semibold text-gray-900">
+                    <TableHead className="font-semibold text-black">
                       Resolution Deadline
                     </TableHead>
-                    <TableHead className="font-semibold text-gray-900">
+                    <TableHead className="font-semibold text-black">
                       Status
                     </TableHead>
-                    <TableHead className="text-right font-semibold text-gray-900">
+                    <TableHead className="text-right font-semibold text-black">
                       Action
                     </TableHead>
                   </TableRow>
@@ -159,7 +155,7 @@ const DisciplinaryExpiryPage = () => {
                   {data.length === 0 ? (
                     <TableRow>
                       <TableCell colSpan={4} className="h-32 text-center">
-                        <div className="flex flex-col items-center justify-center gap-2 text-gray-500">
+                        <div className="flex flex-col items-center justify-center gap-2 text-black">
                           <CheckCircle2 className="h-8 w-8 text-green-500/50" />
                           <p>No active disciplinary issues found.</p>
                         </div>
@@ -174,32 +170,34 @@ const DisciplinaryExpiryPage = () => {
                       >
                         <TableCell>
                           <div className="flex flex-col">
-                            <span className="font-medium text-gray-900">
+                            <span className="font-medium text-black">
                               {row.firstName} {row.lastName}
                             </span>
-                            <span className="text-sm text-gray-500">
+                            <span className="text-sm text-black">
                               {row.email}
                             </span>
                           </div>
                         </TableCell>
                         <TableCell>
-                          <div className="flex items-center gap-2 text-gray-700">
-                            <Calendar className="h-4 w-4 text-gray-400" />
+                          <div className="flex items-center gap-2 text-black">
+                            <Calendar className="h-4 w-4 text-black" />
                             <span>{formatDate(row.issueDeadline)}</span>
                           </div>
                         </TableCell>
                         <TableCell>{getStatusBadge(row.status)}</TableCell>
                         <TableCell className="text-right">
-                          <Button
-                            size="sm"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              handleEmployeeClick(row.employeeId);
-                            }}
-                            className="bg-watney text-white hover:bg-watney/90"
-                          >
-                            Manage Issue
-                          </Button>
+                          {canEdit('hr', 'disciplinary') && (
+                            <Button
+                              size="sm"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleEmployeeClick(row.employeeId);
+                              }}
+                              className="bg-watney text-white hover:bg-watney/90"
+                            >
+                              Manage Issue
+                            </Button>
+                          )}
                         </TableCell>
                       </TableRow>
                     ))
@@ -215,3 +213,4 @@ const DisciplinaryExpiryPage = () => {
 };
 
 export default DisciplinaryExpiryPage;
+

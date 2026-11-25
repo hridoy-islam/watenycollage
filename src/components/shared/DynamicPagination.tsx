@@ -15,15 +15,21 @@ interface DynamicPaginationProps {
   currentPage: number
   totalPages: number
   onPageChange: (page: number) => void
+  // When given, the range shown ("1-100 of 340") sits beside the page size.
+  totalItems?: number
 }
 
-export default function DynamicPagination({
+export function DynamicPagination({
   pageSize,
   setPageSize,
   currentPage,
   totalPages,
   onPageChange,
+  totalItems,
 }: DynamicPaginationProps) {
+  const startItem = (currentPage - 1) * pageSize + 1
+  const endItem = Math.min(currentPage * pageSize, totalItems || 0)
+
   return (
     <div className="flex items-center justify-between px-2">
       <div className="flex items-center space-x-2">
@@ -47,6 +53,11 @@ export default function DynamicPagination({
             ))}
           </SelectContent>
         </Select>
+        {!!totalItems && totalItems > 0 && (
+          <span className="ml-4 text-xs text-black">
+            {startItem}-{endItem} of {totalItems}
+          </span>
+        )}
       </div>
       <div className="flex items-center space-x-2">
         <Button
@@ -92,3 +103,5 @@ export default function DynamicPagination({
     </div>
   )
 }
+
+export default DynamicPagination

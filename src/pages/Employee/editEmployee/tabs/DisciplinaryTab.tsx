@@ -11,7 +11,9 @@ import {
   Clock,
   ShieldAlert,
   Download,
-  Pen
+  Pen,
+  Lock,
+  LockOpen
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import DatePicker from 'react-datepicker';
@@ -42,7 +44,6 @@ import {
 } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
 import { BlinkingDots } from '@/components/shared/blinking-dots';
-import { DATE_FORMAT, DATE_FORMAT_FNS } from '@/lib/date-utils';
 
 // --- Interfaces ---
 
@@ -57,13 +58,16 @@ interface LogEntry {
   date: string;
   document?: string[] | string; // Supports array of strings and legacy string fallback
   note?: string;
+  issueDeadline?: string;
+  extendDeadline?: string;
   updatedBy: string | { firstName: string; lastName: string; name?: string };
 }
 
 interface DisciplinaryData {
   _id: string;
   employeeId: string;
-  issueDeadline?: string; // If present, an issue is active
+  issueDeadline?: string;
+  isClosed?: boolean;
   logs?: LogEntry[];
 }
 
@@ -112,6 +116,16 @@ function DisciplinaryTab() {
   } | null>(null);
   const editFileInputRef = useRef<HTMLInputElement>(null);
 
+  // Toggle States
+  const [isClosed, setIsClosed] = useState(false);
+  const [showToggleConfirm, setShowToggleConfirm] = useState(false);
+  const [isToggling, setIsToggling] = useState(false);
+
+  // Edit Log Date/Note States
+  const [editIssueDeadline, setEditIssueDeadline] = useState<Date | null>(null);
+  const [editExtendDeadline, setEditExtendDeadline] = useState<Date | null>(null);
+  const [editNote, setEditNote] = useState('');
+
   // Form Inputs
   const [inputDate, setInputDate] = useState<Date | null>(null);
   const [inputNote, setInputNote] = useState('');
@@ -142,6 +156,7 @@ function DisciplinaryTab() {
       if (result.length > 0) {
         const data = result[0];
         setDisciplinaryId(data._id);
+        setIsClosed(data.isClosed || false);
 
         if (data.issueDeadline) {
           setActiveIssue(data);
@@ -243,7 +258,7 @@ function DisciplinaryTab() {
     event: React.ChangeEvent<HTMLInputElement>
   ) => {
     const files = Array.from(event.target.files || []);
-    if (!files.length ) return;
+    if (!files.length) return;
 
     const validTypes = ['application/pdf', 'image/jpeg', 'image/png'];
 
@@ -370,11 +385,11 @@ function DisciplinaryTab() {
 
     return (
       <div className="flex flex-col items-center justify-center rounded-lg border border-gray-200 bg-white p-8 text-center shadow-sm">
-        <FileText className="mb-4 h-16 w-16 text-gray-400" />
-        <h3 className="text-lg font-medium text-gray-900">
+        <FileText className="mb-4 h-16 w-16 text-black" />
+        <h3 className="text-lg font-medium text-black">
           Preview not available
         </h3>
-        <p className="mb-6 mt-2 text-sm text-gray-500">
+        <p className="mb-6 mt-2 text-sm text-black">
           This file format cannot be safely previewed in the browser.
         </p>
         <Button
@@ -535,11 +550,55 @@ function DisciplinaryTab() {
     }
   };
 
+  const handleToggleClose = async () => {
+    setIsToggling(true);
+    try {
+      let currentDisciplinaryId = disciplinaryId;
+
+      if (!currentDisciplinaryId) {
+        const createRes = await axiosInstance.post('/disciplinary', {
+          employeeId: eid,
+          updatedBy: user._id,
+          isClosed: !isClosed
+        });
+        currentDisciplinaryId = createRes.data?.data?._id;
+      } else {
+        await axiosInstance.patch(`/disciplinary/${currentDisciplinaryId}`, {
+          isClosed: !isClosed,
+          updatedBy: user._id
+        });
+      }
+
+      await fetchDisciplinaryData();
+      toast({
+        title: isClosed
+          ? 'Disciplinary reopened successfully!'
+          : 'Disciplinary closed successfully!',
+        className: 'bg-watney text-white'
+      });
+      setShowToggleConfirm(false);
+    } catch (err: any) {
+      toast({
+        title: err.response?.data?.message || 'Toggle failed.',
+        className: 'bg-destructive text-white'
+      });
+    } finally {
+      setIsToggling(false);
+    }
+  };
+
+  const handleToggleClick = () => {
+    setShowToggleConfirm(true);
+  };
+
   // Log Edit Functions
   const openEditLogModal = (entry: LogEntry) => {
     setEditingLog(entry);
     setEditLogFiles([]);
     setEditLogRemovedUrls([]);
+    setEditIssueDeadline(entry.issueDeadline ? new Date(moment.utc(entry.issueDeadline).year(), moment.utc(entry.issueDeadline).month(), moment.utc(entry.issueDeadline).date()) : null);
+    setEditExtendDeadline(entry.extendDeadline ? new Date(moment.utc(entry.extendDeadline).year(), moment.utc(entry.extendDeadline).month(), moment.utc(entry.extendDeadline).date()) : null);
+    setEditNote(entry.note || '');
     setShowEditLogModal(true);
   };
 
@@ -625,17 +684,34 @@ function DisciplinaryTab() {
 
     const finalDocuments = [...existingDocs, ...editLogFiles.map((f) => f.url)];
 
+    const payload: Record<string, any> = {};
+
+    if (finalDocuments.length > 0 || editLogRemovedUrls.length > 0) {
+      payload.document = finalDocuments;
+    }
+    if (editIssueDeadline) {
+      payload.issueDeadline = new Date(Date.UTC(editIssueDeadline.getFullYear(), editIssueDeadline.getMonth(), editIssueDeadline.getDate())).toISOString();
+    } else {
+      payload.issueDeadline = null;
+    }
+    if (editExtendDeadline) {
+      payload.extendDeadline = new Date(Date.UTC(editExtendDeadline.getFullYear(), editExtendDeadline.getMonth(), editExtendDeadline.getDate())).toISOString();
+    } else {
+      payload.extendDeadline = null;
+    }
+    if (editNote) {
+      payload.note = editNote;
+    }
+
     try {
       await axiosInstance.patch(
         `/disciplinary/${disciplinaryId}/logs/${editingLog._id}`,
-        {
-          document: finalDocuments
-        }
+        payload
       );
 
       await fetchDisciplinaryData();
       toast({
-        title: 'Log document updated successfully!',
+        title: 'Log updated successfully!',
         className: 'bg-watney text-white'
       });
       setShowEditLogModal(false);
@@ -663,15 +739,15 @@ function DisciplinaryTab() {
         {/* Left Column: Status & Actions */}
         <div className="lg:col-span-1">
           <div className="h-auto rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-            <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-gray-900">
-              <AlertTriangle className="h-5 w-5 text-theme" />
+            <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-black">
+              <AlertTriangle className="h-5 w-5 text-watney" />
               Issue Status
             </h2>
 
             <div className="space-y-6">
               {/* Status Badge */}
               <div className="flex items-center justify-between">
-                <Label className="text-xs font-medium uppercase tracking-wide text-gray-500">
+                <Label className="text-xs font-medium uppercase tracking-wide text-black">
                   Current Status
                 </Label>
                 {leaverData.length === 0 && renderStatusBadge()}
@@ -681,16 +757,16 @@ function DisciplinaryTab() {
                 <>
                   {/* Deadline */}
                   <div className="space-y-1">
-                    <Label className="text-xs font-medium uppercase tracking-wide text-gray-500">
+                    <Label className="text-xs font-medium uppercase tracking-wide text-black">
                       Resolution Deadline
                     </Label>
                     <div
                       className={cn(
                         'text-lg font-semibold',
-                        status === 'overdue' ? 'text-red-600' : 'text-gray-900'
+                        status === 'overdue' ? 'text-red-600' : 'text-black'
                       )}
                     >
-                      {moment(activeIssue.issueDeadline).format(DATE_FORMAT)}
+                      {moment(activeIssue.issueDeadline).format('DD MMMM YYYY')}
                     </div>
                   </div>
 
@@ -698,7 +774,7 @@ function DisciplinaryTab() {
                   <div className="space-y-3 border-t border-gray-100 pt-6">
                     <Button
                       onClick={openExtend}
-                      disabled={leaverData.length > 0}
+                      disabled={leaverData.length > 0 || isClosed}
                       className="w-full"
                     >
                       <Clock className="mr-2 h-4 w-4" />
@@ -706,7 +782,7 @@ function DisciplinaryTab() {
                     </Button>
                     <Button
                       onClick={openResolve}
-                      disabled={leaverData.length > 0}
+                      disabled={leaverData.length > 0 || isClosed}
                       className="w-full bg-green-600 text-white hover:bg-green-700"
                     >
                       <CheckCircle2 className="mr-2 h-4 w-4" />
@@ -716,8 +792,8 @@ function DisciplinaryTab() {
                 </>
               ) : (
                 <>
-                  <div className="rounded-md bg-gray-50 p-4 text-center text-sm text-gray-500">
-                    <ShieldAlert className="mx-auto mb-2 h-8 w-8 text-gray-300" />
+                  <div className="rounded-md bg-gray-50 p-4 text-center text-sm text-black">
+                    <ShieldAlert className="mx-auto mb-2 h-8 w-8 text-black" />
                     <p>
                       There are no active disciplinary issues recorded for this
                       employee.
@@ -726,7 +802,7 @@ function DisciplinaryTab() {
                   <div className="border-t border-gray-100 pt-6">
                     <Button
                       onClick={openCreate}
-                      disabled={leaverData.length > 0}
+                      disabled={leaverData.length > 0 || isClosed}
                       className="w-full bg-watney text-white hover:bg-watney/90"
                     >
                       <Gavel className="mr-2 h-4 w-4" />
@@ -735,6 +811,30 @@ function DisciplinaryTab() {
                   </div>
                 </>
               )}
+
+              <div className="space-y-3 border-t border-gray-100 pt-6">
+                <Button
+                  onClick={handleToggleClick}
+                  disabled={leaverData.length > 0}
+                  variant="outline"
+                  className={cn(
+                    'w-full border',
+                    disciplinaryId && isClosed
+                      ? 'border-none bg-green-700 text-white hover:bg-green-600'
+                      : disciplinaryId && !isClosed
+                        ? 'border-none bg-destructive text-white hover:bg-destructive'
+                        : 'border-none bg-destructive text-white hover:bg-destructive'
+                  )}
+                >
+                  {disciplinaryId && isClosed ? (
+                    <><LockOpen className="mr-2 h-4 w-4" /> Open Disciplinary</>
+                  ) : disciplinaryId && !isClosed ? (
+                    <><Lock className="mr-2 h-4 w-4" /> Close Disciplinary</>
+                  ) : (
+                    <><Lock className="mr-2 h-4 w-4" /> Close Disciplinary</>
+                  )}
+                </Button>
+              </div>
             </div>
           </div>
         </div>
@@ -742,8 +842,8 @@ function DisciplinaryTab() {
         {/* Right Column: History Log */}
         <div className="lg:col-span-2">
           <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-            <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-gray-900">
-              <History className="h-5 w-5 text-theme" />
+            <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-black">
+              <History className="h-5 w-5 text-watney" />
               History Log
             </h2>
 
@@ -763,7 +863,7 @@ function DisciplinaryTab() {
                     <TableRow>
                       <TableCell
                         colSpan={5}
-                        className="py-8 text-center italic text-gray-500"
+                        className="py-8 text-center italic text-black"
                       >
                         No history records found.
                       </TableCell>
@@ -781,7 +881,7 @@ function DisciplinaryTab() {
                           key={entry._id || Math.random()}
                           className="hover:bg-gray-50"
                         >
-                          <TableCell className="font-medium text-gray-900">
+                          <TableCell className="font-medium text-black">
                             {entry.title || 'Update'}
                           </TableCell>
 
@@ -794,12 +894,12 @@ function DisciplinaryTab() {
                                     `${entry.updatedBy.firstName ?? ''} ${entry.updatedBy.lastName ?? ''}`.trim()
                                   : 'System'}
                               </span>
-                              {moment(entry.date).format(DATE_FORMAT)}
+                              {moment(entry.date).format('DD MMM YYYY')}
                             </div>
                           </TableCell>
                           <TableCell>
                             <p
-                              className="max-w-[150px] truncate text-sm text-gray-600"
+                              className="max-w-[150px] truncate text-sm text-black"
                               title={entry.note}
                             >
                               {entry.note || '-'}
@@ -827,7 +927,7 @@ function DisciplinaryTab() {
                                       </Button>
                                     ))
                                 ) : (
-                                  <span className="text-gray-300">-</span>
+                                  <span className="text-black">-</span>
                                 )
                               ) : typeof entry.document === 'string' &&
                                 entry.document.trim() ? (
@@ -842,7 +942,7 @@ function DisciplinaryTab() {
                                   View
                                 </Button>
                               ) : (
-                                <span className="text-gray-300">-</span>
+                                <span className="text-black">-</span>
                               )}
                             </div>
                           </TableCell>
@@ -878,15 +978,15 @@ function DisciplinaryTab() {
           <div className="space-y-4 py-4">
             <div className="grid grid-cols-1 gap-4">
               <div className="flex flex-col space-y-2">
-                <Label className="text-sm font-medium text-gray-700">
+                <Label className="text-sm font-medium text-black">
                   Resolution Deadline (DD-MM-YYYY)
                   <span className="text-red-500">*</span>
                 </Label>
                 <DatePicker
                   selected={inputDate}
                   onChange={(date) => setInputDate(date)}
-                  dateFormat={DATE_FORMAT_FNS}
-                  className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-theme focus:outline-none focus:ring-2 focus:ring-theme"
+                  dateFormat="dd-MM-yyyy"
+                  className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-watney focus:outline-none focus:ring-2 focus:ring-watney"
                   placeholderText="Select deadline..."
                   // minDate={new Date()}
                   showMonthDropdown
@@ -913,9 +1013,9 @@ function DisciplinaryTab() {
               </div>
 
               <div className="space-y-2">
-                <Label className="text-sm font-medium text-gray-700">
+                <Label className="text-sm font-medium text-black">
                   Issue Description / Note{' '}
-                  <span className="font-normal text-gray-400">(Optional)</span>
+                  <span className="font-normal text-black">(Optional)</span>
                 </Label>
                 <Textarea
                   placeholder="Describe the issue..."
@@ -926,9 +1026,9 @@ function DisciplinaryTab() {
               </div>
 
               <div className="space-y-3">
-                <Label className="text-sm font-medium text-gray-700">
+                <Label className="text-sm font-medium text-black">
                   Supporting Document(s){' '}
-                  <span className="font-normal text-gray-400">(Optional)</span>
+                  <span className="font-normal text-black">(Optional)</span>
                 </Label>
 
                 {/* Uploaded Files List */}
@@ -987,11 +1087,11 @@ function DisciplinaryTab() {
                     </div>
                   ) : (
                     <div className="flex flex-col items-center gap-1 text-center">
-                      <Upload className="h-6 w-6 text-gray-400" />
-                      <span className="text-sm font-medium text-gray-600">
+                      <Upload className="h-6 w-6 text-black" />
+                      <span className="text-sm font-medium text-black">
                         Upload Letter/Evidence
                       </span>
-                      <span className="text-xs text-gray-400">
+                      <span className="text-xs text-black">
                         PDF/Images (Max 20MB each)
                       </span>
                     </div>
@@ -1030,14 +1130,14 @@ function DisciplinaryTab() {
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div className="flex flex-col space-y-2">
-              <Label className="text-sm font-medium text-gray-700">
+              <Label className="text-sm font-medium text-black">
                 New Deadline (DD-MM-YYYY)<span className="text-red-500">*</span>
               </Label>
               <DatePicker
                 selected={inputDate}
                 onChange={(date) => setInputDate(date)}
-                dateFormat={DATE_FORMAT_FNS}
-                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-theme focus:outline-none focus:ring-2 focus:ring-theme"
+                dateFormat="dd-MM-yyyy"
+                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-watney focus:outline-none focus:ring-2 focus:ring-watney"
                 placeholderText="Select new date..."
                 // minDate={activeIssue?.issueDeadline ? new Date(activeIssue.issueDeadline) : new Date()}
                 showYearDropdown
@@ -1064,9 +1164,9 @@ function DisciplinaryTab() {
             </div>
 
             <div className="space-y-2">
-              <Label className="text-sm font-medium text-gray-700">
+              <Label className="text-sm font-medium text-black">
                 Reason for Extension{' '}
-                <span className="font-normal text-gray-400">(Optional)</span>
+                <span className="font-normal text-black">(Optional)</span>
               </Label>
               <Textarea
                 placeholder="Why is the deadline being extended?"
@@ -1078,9 +1178,9 @@ function DisciplinaryTab() {
 
             {/* Added File Upload for Extension */}
             <div className="space-y-3">
-              <Label className="text-sm font-medium text-gray-700">
+              <Label className="text-sm font-medium text-black">
                 Supporting Document(s){' '}
-                <span className="font-normal text-gray-400">(Optional)</span>
+                <span className="font-normal text-black">(Optional)</span>
               </Label>
 
               {/* Uploaded Files List */}
@@ -1139,11 +1239,11 @@ function DisciplinaryTab() {
                   </div>
                 ) : (
                   <div className="flex flex-col items-center gap-1 text-center">
-                    <Upload className="h-6 w-6 text-gray-400" />
-                    <span className="text-sm font-medium text-gray-600">
+                    <Upload className="h-6 w-6 text-black" />
+                    <span className="text-sm font-medium text-black">
                       Upload Letter/Evidence
                     </span>
-                    <span className="text-xs text-gray-400">
+                    <span className="text-xs text-black">
                       PDF/Images (Max 20MB each)
                     </span>
                   </div>
@@ -1179,9 +1279,9 @@ function DisciplinaryTab() {
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div className="space-y-2">
-              <Label className="text-sm font-medium text-gray-700">
+              <Label className="text-sm font-medium text-black">
                 Resolution Note / Final Decision{' '}
-                <span className="font-normal text-gray-400">(Optional)</span>
+                <span className="font-normal text-black">(Optional)</span>
               </Label>
               <Textarea
                 placeholder="Enter details about how the issue was resolved..."
@@ -1193,9 +1293,9 @@ function DisciplinaryTab() {
 
             {/* Resolution Document Upload */}
             <div className="space-y-3">
-              <Label className="text-sm font-medium text-gray-700">
+              <Label className="text-sm font-medium text-black">
                 Resolution Document(s){' '}
-                <span className="font-normal text-gray-400">(Optional)</span>
+                <span className="font-normal text-black">(Optional)</span>
               </Label>
 
               {/* Uploaded Files List */}
@@ -1253,11 +1353,11 @@ function DisciplinaryTab() {
                   </div>
                 ) : (
                   <div className="flex flex-col items-center gap-1 text-center">
-                    <Upload className="h-6 w-6 text-gray-400" />
-                    <span className="text-sm font-medium text-gray-600">
+                    <Upload className="h-6 w-6 text-black" />
+                    <span className="text-sm font-medium text-black">
                       Upload Resolution Proof
                     </span>
-                    <span className="text-xs text-gray-400">
+                    <span className="text-xs text-black">
                       PDF/Images (Max 20MB each)
                     </span>
                   </div>
@@ -1296,9 +1396,55 @@ function DisciplinaryTab() {
           </DialogHeader>
 
           <div className="space-y-6 py-4">
+            {editingLog && (
+              <div className="grid grid-cols-2 gap-4 rounded-md border border-gray-200 bg-gray-50 p-4">
+                <div className="flex flex-col space-y-1">
+                  <Label className="text-xs font-medium uppercase tracking-wide text-black">Resolution Deadline</Label>
+                  <DatePicker
+                    selected={editIssueDeadline}
+                    onChange={(date) => setEditIssueDeadline(date)}
+                    dateFormat="dd-MM-yyyy"
+                    className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-watney focus:outline-none focus:ring-2 focus:ring-watney"
+                    placeholderText="Select date..."
+                    showYearDropdown
+                    dropdownMode="select"
+                    preventOpenOnFocus
+                  />
+                </div>
+                <div className="flex flex-col space-y-1">
+                  <Label className="text-xs font-medium uppercase tracking-wide text-black">Extended Date</Label>
+                  <DatePicker
+                    selected={editExtendDeadline}
+                    onChange={(date) => setEditExtendDeadline(date)}
+                    dateFormat="dd-MM-yyyy"
+                    className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-watney focus:outline-none focus:ring-2 focus:ring-watney"
+                    placeholderText="Select date..."
+                    showYearDropdown
+                    dropdownMode="select"
+                    preventOpenOnFocus
+                  />
+                </div>
+              </div>
+            )}
+
+            {editingLog && (
+              <div className="flex flex-col space-y-1">
+                <Label className="text-sm font-medium text-black">
+                  Note <span className="font-normal text-black">(Optional)</span>
+                </Label>
+                <textarea
+                  value={editNote}
+                  onChange={(e) => setEditNote(e.target.value)}
+                  rows={3}
+                  className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-watney focus:outline-none focus:ring-2 focus:ring-watney"
+                  placeholder="Add a note..."
+                />
+              </div>
+            )}
+
             {/* Existing Documents */}
             <div className="space-y-3">
-              <Label className="text-sm font-medium text-gray-700">
+              <Label className="text-sm font-medium text-black">
                 Current Documents
               </Label>
               {(() => {
@@ -1323,9 +1469,9 @@ function DisciplinaryTab() {
                         className="flex items-center justify-between rounded-md border border-gray-200 bg-gray-50 p-2"
                       >
                         <div className="flex items-center gap-2 overflow-hidden">
-                          <FileText className="h-4 w-4 flex-shrink-0 text-gray-500" />
+                          <FileText className="h-4 w-4 flex-shrink-0 text-black" />
                           <span
-                            className="truncate text-xs text-gray-700"
+                            className="truncate text-xs text-black"
                             title={docUrl}
                           >
                             {decodeURIComponent(
@@ -1358,7 +1504,7 @@ function DisciplinaryTab() {
                     ))}
                   </div>
                 ) : (
-                  <p className="text-xs italic text-gray-400">
+                  <p className="text-xs italic text-black">
                     No documents attached.
                   </p>
                 );
@@ -1368,7 +1514,7 @@ function DisciplinaryTab() {
             {/* Newly Uploaded Documents */}
             {editLogFiles.length > 0 && (
               <div className="space-y-2">
-                <Label className="text-sm font-medium text-gray-700">
+                <Label className="text-sm font-medium text-black">
                   New Documents to Add
                 </Label>
                 <div className="max-h-32 space-y-2 overflow-y-auto pr-1">
@@ -1425,11 +1571,11 @@ function DisciplinaryTab() {
                   </div>
                 ) : (
                   <div className="flex flex-col items-center gap-1 text-center">
-                    <Upload className="h-5 w-5 text-gray-400" />
-                    <span className="text-sm font-medium text-gray-600">
+                    <Upload className="h-5 w-5 text-black" />
+                    <span className="text-sm font-medium text-black">
                       Add Documents
                     </span>
-                    <span className="text-xs text-gray-400">
+                    <span className="text-xs text-black">
                       PDF/Images (Max 20MB)
                     </span>
                   </div>
@@ -1460,6 +1606,51 @@ function DisciplinaryTab() {
         </DialogContent>
       </Dialog>
 
+      {/* Close/Open Disciplinary Confirmation Dialog */}
+      <Dialog open={showToggleConfirm} onOpenChange={setShowToggleConfirm}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              {isClosed ? (
+                <LockOpen className="h-5 w-5 text-green-600" />
+              ) : (
+                <Lock className="h-5 w-5 text-red-600" />
+              )}
+              {isClosed ? 'Reopen Disciplinary?' : 'Close Disciplinary?'}
+            </DialogTitle>
+            <DialogDescription className="pt-1 text-sm text-black">
+              {isClosed
+                ? 'This will reopen the disciplinary and add a log entry for the reopening.'
+                : 'This will close the disciplinary and add a log entry for the closure.'}
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter className="gap-2 pt-2 sm:justify-end">
+            <Button
+              variant="outline"
+              onClick={() => setShowToggleConfirm(false)}
+              disabled={isToggling}
+            >
+              Cancel
+            </Button>
+            <Button
+              className={
+                isClosed
+                  ? 'bg-green-600 text-white hover:bg-green-700'
+                  : 'bg-red-600 text-white hover:bg-red-700'
+              }
+              onClick={handleToggleClose}
+              disabled={isToggling}
+            >
+              {isToggling
+                ? 'Saving...'
+                : isClosed
+                  ? 'Yes, Reopen'
+                  : 'Yes, Close'}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
       {/* Remove Warning Dialog */}
       <Dialog open={showRemoveWarning} onOpenChange={setShowRemoveWarning}>
         <DialogContent className="sm:max-w-sm">
@@ -1467,9 +1658,9 @@ function DisciplinaryTab() {
             <DialogTitle className="flex items-center gap-2 text-red-600">
               <AlertTriangle className="h-5 w-5" /> Remove Document?
             </DialogTitle>
-            <DialogDescription className="pt-1 text-sm text-gray-600">
+            <DialogDescription className="pt-1 text-sm text-black">
               This document will be permanently removed and{' '}
-              <span className="font-semibold text-gray-800">
+              <span className="font-semibold text-black">
                 cannot be retrieved
               </span>{' '}
               once saved. Are you sure you want to continue?
@@ -1497,10 +1688,10 @@ function DisciplinaryTab() {
         <DialogContent className="flex h-[85vh] max-w-4xl flex-col gap-0 overflow-hidden p-0 sm:rounded-xl">
           <div className="z-10 flex items-center justify-between border-b bg-white px-6 py-4">
             <div>
-              <DialogTitle className="text-lg font-semibold text-gray-900">
+              <DialogTitle className="text-lg font-semibold text-black">
                 Document Preview
               </DialogTitle>
-              <DialogDescription className="mt-1 max-w-sm truncate text-xs text-gray-500">
+              <DialogDescription className="mt-1 max-w-sm truncate text-xs text-black">
                 {previewUrl?.split('/').pop()?.split('?')[0] ||
                   'Unknown Document'}
               </DialogDescription>

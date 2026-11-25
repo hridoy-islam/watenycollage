@@ -10,7 +10,6 @@ import {
   Settings,
   LayoutDashboard,
   Briefcase,
-  Users,
   X,
   Menu,
   User,
@@ -26,7 +25,6 @@ import { useState } from 'react';
 
 const navItems = [
   { icon: Briefcase, label: 'Jobs', href: '/dashboard/recruitment/jobs' },
-  { icon: Users, label: 'Employee', href: '/dashboard/recruitment/employee' },
   {
     icon: Settings,
     label: 'Settings',

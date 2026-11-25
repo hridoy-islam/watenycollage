@@ -1,4 +1,4 @@
-import React, {
+import {
   createContext,
   useContext,
   useState,
@@ -6,12 +6,9 @@ import React, {
   useCallback,
   type ReactNode
 } from 'react';
-import { useSelector } from 'react-redux';
 import axiosInstance from '@/lib/axios';
-import { useParams } from 'react-router-dom';
 
-// 1. Define the shape of the data
-export interface ScheduleStatus {
+export interface HRStatus {
   passport: number;
   visa: number;
   dbs: number;
@@ -20,24 +17,24 @@ export interface ScheduleStatus {
   rtw: number;
   spot: number;
   supervision: number;
-  // training: number;
-  induction: number;
+  training: number;
+  // induction: number;
   disciplinary: number;
   qa: number;
-  employeeDocument: number; 
-  // meeting: number; 
-  // policy: number;
-  // healthAndSafety: number;
+  holidays: number;
+  employeeDocument: number;
+  meeting: number;
+  policy: number;
+  healthAndSafety: number;
 }
 
-interface ScheduleStatusContextType {
-  status: ScheduleStatus;
+interface HRScheduleStatusContextType {
+  status: HRStatus;
   loading: boolean;
   refetchStatus: () => Promise<void>;
 }
 
-// 2. Default state
-const defaultStatus: ScheduleStatus = {
+const defaultStatus: HRStatus = {
   passport: 0,
   visa: 0,
   dbs: 0,
@@ -46,40 +43,33 @@ const defaultStatus: ScheduleStatus = {
   rtw: 0,
   spot: 0,
   supervision: 0,
-  // training: 0,
-  induction: 0,
+  training: 0,
+  // induction: 0,
   disciplinary: 0,
   qa: 0,
-  employeeDocument: 0 ,
-  // meeting: 0 ,
-  // policy: 0,
-  // healthAndSafety: 0
+  holidays: 0,
+  employeeDocument: 0,
+  meeting: 0,
+  policy: 0,
+  healthAndSafety: 0
 };
 
-
-const ScheduleStatusContext = createContext<
-  ScheduleStatusContextType | undefined
+const HRScheduleStatusContext = createContext<
+  HRScheduleStatusContextType | undefined
 >(undefined);
 
-// 4. Create the Provider Component
 export const ScheduleStatusProvider = ({
   children
 }: {
   children: ReactNode;
 }) => {
-  const { user } = useSelector((state: any) => state.auth);
-  const [status, setStatus] = useState<ScheduleStatus>(defaultStatus);
+  const [status, setStatus] = useState<HRStatus>(defaultStatus);
   const [loading, setLoading] = useState<boolean>(true);
 
-  // Assuming the route is something like /dashboard/:id
-
   const fetchStatus = useCallback(async () => {
-
-
     try {
       setLoading(true);
       const response = await axiosInstance.get(`/schedule-status`);
-
       if (response.data?.data) {
         setStatus(response.data.data);
       }
@@ -90,7 +80,6 @@ export const ScheduleStatusProvider = ({
     }
   }, []);
 
-  // Initial Fetch
   useEffect(() => {
     fetchStatus();
   }, [fetchStatus]);
@@ -102,15 +91,14 @@ export const ScheduleStatusProvider = ({
   };
 
   return (
-    <ScheduleStatusContext.Provider value={value}>
+    <HRScheduleStatusContext.Provider value={value}>
       {children}
-    </ScheduleStatusContext.Provider>
+    </HRScheduleStatusContext.Provider>
   );
 };
 
-// 5. Custom Hook for easy usage
 export const useScheduleStatus = () => {
-  const context = useContext(ScheduleStatusContext);
+  const context = useContext(HRScheduleStatusContext);
   if (context === undefined) {
     throw new Error(
       'useScheduleStatus must be used within a ScheduleStatusProvider'

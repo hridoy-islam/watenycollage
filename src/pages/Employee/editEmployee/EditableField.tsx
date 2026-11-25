@@ -9,7 +9,9 @@ import Select from 'react-select';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import moment from '@/lib/moment-setup';
-import { DATE_FORMAT_FNS } from '@/lib/date-utils';
+import { Button } from '@/components/ui/button';
+import { PhoneInput } from '@/components/shared/PhoneInput';
+import { phoneError } from '@/lib/phone';
 
 interface EditableFieldProps {
   id: string;
@@ -22,7 +24,8 @@ interface EditableFieldProps {
     | 'email'
     | 'textarea'
     | 'select'
-    | 'checkbox';
+    | 'checkbox'
+    | 'phone';
   options?: { value: string; label: string }[];
   isSaving?: boolean;
   required?: boolean;
@@ -114,7 +117,7 @@ export const EditableField: React.FC<EditableFieldProps> = ({
           {required && <span className="ml-1 text-red-500">*</span>}
         </Label>
         {isSaving && (
-          <Loader2 className="h-3 w-3 animate-spin text-gray-500" />
+          <Loader2 className="h-3 w-3 animate-spin text-black" />
         )}
       </div>
     );
@@ -149,7 +152,7 @@ if (type === 'date') {
             {required && <span className="ml-1 text-red-500">*</span>}
           </Label>
           {isSaving && (
-            <Loader2 className="h-3 w-3 animate-spin text-gray-500" />
+            <Loader2 className="h-3 w-3 animate-spin text-black" />
           )}
         </div>
 
@@ -163,7 +166,7 @@ if (type === 'date') {
               setFieldValue(formatted);
               onUpdate(formatted);
             }}
-            dateFormat={DATE_FORMAT_FNS}
+            dateFormat="dd-MM-yyyy"
             placeholderText="DD-MM-YYYY"
             dropdownMode="select"
             showYearDropdown
@@ -172,6 +175,68 @@ if (type === 'date') {
             wrapperClassName="w-full"
           />
         </div>
+      </div>
+    );
+  }
+
+  // The code and number are two controls, so a phone saves on a button rather
+  // than on blur - and only once it carries a country code.
+  if (type === 'phone') {
+    const error = phoneError(fieldValue as string, required);
+    const save = () => {
+      if (error) return;
+      if (fieldValue !== value) onUpdate(fieldValue);
+      setIsEditing(false);
+    };
+    return (
+      <div className={`${className}`}>
+        {renderHeader()}
+        {isEditing ? (
+          <div className="space-y-1">
+            <PhoneInput
+              id={id}
+              value={fieldValue as string}
+              onChange={(v) => setFieldValue(v)}
+              disabled={isSaving || disable}
+              invalid={!!error}
+              placeholder={placeholder || 'Phone number'}
+              autoFocus
+            />
+            {error && <p className="text-xs text-red-500">{error}</p>}
+            <div className="flex justify-end gap-2 pt-1">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="h-7"
+                onClick={() => {
+                  setFieldValue(value);
+                  setIsEditing(false);
+                }}
+              >
+                Cancel
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                className="h-7"
+                disabled={!!error || isSaving}
+                onClick={save}
+              >
+                Save
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <div
+            className="flex min-h-[38px] cursor-pointer items-center rounded-md border border-transparent px-2 py-1 transition-all hover:border-gray-200 hover:bg-gray-50"
+            onClick={() => !disable && setIsEditing(true)}
+          >
+            <span className={`text-sm ${!fieldValue ? 'italic text-black' : ''}`}>
+              {(fieldValue as string) || 'Click to edit'}
+            </span>
+          </div>
+        )}
       </div>
     );
   }
@@ -220,7 +285,7 @@ if (type === 'date') {
             onClick={() => !disable && setIsEditing(true)}
           >
             <span
-              className={`text-sm ${!fieldValue || (Array.isArray(fieldValue) && fieldValue.length === 0) ? 'italic text-gray-400' : ''}`}
+              className={`text-sm ${!fieldValue || (Array.isArray(fieldValue) && fieldValue.length === 0) ? 'italic text-black' : ''}`}
             >
               {Array.isArray(fieldValue)
                 ? fieldValue.length === 0
@@ -282,7 +347,7 @@ if (type === 'date') {
           className="flex min-h-[38px] cursor-pointer items-center rounded-md border border-transparent px-2 py-1 transition-all hover:border-gray-200 hover:bg-gray-50"
           onClick={() => !disable && setIsEditing(true)}
         >
-          <span className={`text-sm ${!fieldValue ? 'italic text-gray-400' : ''}`}>
+          <span className={`text-sm ${!fieldValue ? 'italic text-black' : ''}`}>
             {fieldValue || 'Click to edit'}
           </span>
         </div>

@@ -1,234 +1,295 @@
-import { useEffect, useState } from 'react';
-import { Plus, Pen, Trash, MoveLeft } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { useState, useEffect, useMemo } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow
-} from '@/components/ui/table';
+  Edit,
+  Plus,
+  Loader2,
+  Trash2,
+  Award,
+} from "lucide-react";
+import axiosInstance from "@/lib/axios";
+import { BlinkingDots } from "@/components/shared/blinking-dots";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogDescription,
-  DialogFooter
-} from '@/components/ui/dialog';
-import axiosInstance from '@/lib/axios';
-import { useToast } from '@/components/ui/use-toast';
-import { BlinkingDots } from '@/components/shared/blinking-dots';
-import { DataTablePagination } from '@/components/shared/data-table-pagination';
-import { useNavigate } from 'react-router-dom';
-import { DesignationDialog } from './components/DesignationDialog';
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { useToast } from "@/components/ui/use-toast";
+import { useEmployeeAccess } from "@/routes/hooks/use-employee-access";
 
-interface TDesignation {
+interface DesignationType {
   _id: string;
   title: string;
   description?: string;
-  createdAt?: string;
-  updatedAt?: string;
 }
 
-export default function DesignationPage() {
-  const [designations, setDesignations] = useState<TDesignation[]>([]);
-  const [initialLoading, setInitialLoading] = useState(true);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [entriesPerPage, setEntriesPerPage] = useState(100);
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [editingDesignation, setEditingDesignation] = useState<TDesignation | null>(null);
-  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
-  const [deletingId, setDeletingId] = useState<string | null>(null);
-  const { toast } = useToast();
-  const navigate = useNavigate();
+interface FormState {
+  title: string;
+  description: string;
+}
 
-  const fetchData = async (page = 1, limit) => {
+const emptyForm: FormState = { title: "", description: "" };
+
+const byTitle = (a: DesignationType, b: DesignationType) =>
+  a.title.localeCompare(b.title, undefined, { sensitivity: "base" });
+
+export default function DesignationPage() {
+  const [designations, setDesignations] = useState<DesignationType[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
+  const [selectedDesignation, setSelectedDesignation] = useState<DesignationType | null>(null);
+  const [formData, setFormData] = useState<FormState>(emptyForm);
+  const [saving, setSaving] = useState(false);
+
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [selectedDeleteDesignation, setSelectedDeleteDesignation] = useState<DesignationType | null>(null);
+  const [deleting, setDeleting] = useState(false);
+
+  const { toast } = useToast();
+  const { canCreate, canEdit, canDelete } = useEmployeeAccess();
+
+  const fetchDesignations = async (showLoader = true) => {
+    if (showLoader) setLoading(true);
     try {
-      setInitialLoading(true);
-      const response = await axiosInstance.get('/designation', {
-        params: { page, limit }
-      });
-      const data = response.data.data;
-      setDesignations(data.result || []);
-      setTotalPages(data.meta?.totalPage || 1);
+      const res = await axiosInstance.get("/designation", { params: { limit: "all" } });
+      setDesignations(res.data?.data?.result || []);
     } catch (error) {
-      console.error('Error fetching designations:', error);
-      toast({
-        title: 'Error',
-        description: 'Failed to load designations',
-        variant: 'destructive'
-      });
+      console.error("Failed to fetch designations:", error);
+      toast({ title: "Error", description: "Failed to fetch designations.", variant: "destructive" });
     } finally {
-      setInitialLoading(false);
+      setLoading(false);
     }
   };
 
   useEffect(() => {
-    fetchData(currentPage, entriesPerPage);
-  }, [currentPage, entriesPerPage]);
+    fetchDesignations();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-  const handleCreate = async (data: { title: string; description: string }) => {
-    try {
-      await axiosInstance.post('/designation', data);
-      toast({ title: 'Success', description: 'Designation created successfully' });
-      fetchData(currentPage, entriesPerPage);
-    } catch (error) {
-      toast({ title: 'Error', description: 'Failed to create designation', variant: 'destructive' });
-    }
-  };
+  const sortedDesignations = useMemo(() => [...designations].sort(byTitle), [designations]);
 
-  const handleEdit = async (data: { title: string; description: string }) => {
-    if (!editingDesignation) return;
-    try {
-      await axiosInstance.patch(`/designation/${editingDesignation._id}`, data);
-      toast({ title: 'Success', description: 'Designation updated successfully' });
-      setEditingDesignation(null);
-      fetchData(currentPage, entriesPerPage);
-    } catch (error) {
-      toast({ title: 'Error', description: 'Failed to update designation', variant: 'destructive' });
-    }
-  };
+  /* ---------------------------------------------------------------- */
+  /* Dialog                                                            */
+  /* ---------------------------------------------------------------- */
 
-  const handleDelete = async () => {
-    if (!deletingId) return;
-    try {
-      await axiosInstance.delete(`/designation/${deletingId}`);
-      toast({ title: 'Success', description: 'Designation deleted successfully' });
-      setDeleteDialogOpen(false);
-      setDeletingId(null);
-      fetchData(currentPage, entriesPerPage);
-    } catch (error) {
-      toast({ title: 'Error', description: 'Failed to delete designation', variant: 'destructive' });
-    }
-  };
-
-  const openCreateDialog = () => {
-    setEditingDesignation(null);
+  const handleAddNew = () => {
+    setIsEditing(false);
+    setSelectedDesignation(null);
+    setFormData(emptyForm);
     setDialogOpen(true);
   };
 
-  const openEditDialog = (designation: TDesignation) => {
-    setEditingDesignation(designation);
+  const handleEdit = (designation: DesignationType) => {
+    setIsEditing(true);
+    setSelectedDesignation(designation);
+    setFormData({
+      title: designation.title,
+      description: designation.description || "",
+    });
     setDialogOpen(true);
   };
 
-  const openDeleteDialog = (id: string) => {
-    setDeletingId(id);
+  const handleDialogClose = () => {
+    setDialogOpen(false);
+    setFormData(emptyForm);
+    setSelectedDesignation(null);
+    setIsEditing(false);
+  };
+
+  const handleSave = async () => {
+    if (!formData.title.trim()) {
+      toast({ title: "Validation Error", description: "Title is required.", variant: "destructive" });
+      return;
+    }
+
+    const payload = {
+      title: formData.title.trim(),
+      description: formData.description,
+    };
+
+    setSaving(true);
+    try {
+      if (isEditing && selectedDesignation) {
+        await axiosInstance.patch(`/designation/${selectedDesignation._id}`, payload);
+        toast({ title: "Success", description: "Designation updated successfully." });
+      } else {
+        await axiosInstance.post("/designation", payload);
+        toast({ title: "Success", description: "Designation created successfully." });
+      }
+      handleDialogClose();
+      await fetchDesignations(false);
+    } catch (error: any) {
+      toast({ title: "Error", description: error.response?.data?.message || "Failed to save designation.", variant: "destructive" });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleDeleteClick = (designation: DesignationType) => {
+    setSelectedDeleteDesignation(designation);
     setDeleteDialogOpen(true);
   };
 
+  const handleDeleteConfirm = async () => {
+    if (!selectedDeleteDesignation) return;
+    setDeleting(true);
+    try {
+      await axiosInstance.delete(`/designation/${selectedDeleteDesignation._id}`);
+      toast({ title: "Success", description: `"${selectedDeleteDesignation.title}" deleted.` });
+      setDeleteDialogOpen(false);
+      setSelectedDeleteDesignation(null);
+      await fetchDesignations(false);
+    } catch (error) {
+      toast({ title: "Error", description: "Failed to delete designation.", variant: "destructive" });
+    } finally {
+      setDeleting(false);
+    }
+  };
+
+  /* ---------------------------------------------------------------- */
+  /* Rows                                                              */
+  /* ---------------------------------------------------------------- */
+
+  const renderRows = () =>
+    sortedDesignations.map((designation) => (
+      <TableRow key={designation._id}>
+        <TableCell className="text-xs">{designation.title}</TableCell>
+        <TableCell className="text-xs">{designation.description || "�"}</TableCell>
+        <TableCell className="text-right">
+          <div className="flex items-center justify-end gap-2">
+            {canEdit("hr", "settings") && (
+              <Button variant="default" size="sm" onClick={() => handleEdit(designation)} className="flex items-center gap-2 bg-watney text-white hover:bg-watney/90 text-xs">
+                <Edit className="h-4 w-4" /> Edit
+              </Button>
+            )}
+            {canDelete("hr", "settings") && (
+              <Button variant="destructive" size="sm" onClick={() => handleDeleteClick(designation)} className="flex items-center gap-2 text-xs">
+                <Trash2 className="h-4 w-4" /> Delete
+              </Button>
+            )}
+          </div>
+        </TableCell>
+      </TableRow>
+    ));
+
+  if (loading) {
+    return (
+      <Card>
+        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-6">
+          <div>
+            <CardTitle className="text-2xl font-bold">Designation Management</CardTitle>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="flex items-center justify-center py-12"><BlinkingDots /></div>
+        </CardContent>
+      </Card>
+    );
+  }
+
   return (
-    <div className="space-y-6 ">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">Designations</h1>
-        <div className="flex items-center gap-2">
-          <Button
-            className="bg-watney text-white hover:bg-watney/90"
-            onClick={() => navigate('/dashboard/recruitment')}
-          >
-            <MoveLeft /> Back
-          </Button>
-          <Button
-            className="bg-watney text-white hover:bg-watney/90"
-            onClick={openCreateDialog}
-          >
-            <Plus className="mr-1 h-4 w-4" /> Create Designation
-          </Button>
-        </div>
-      </div>
-
-      <div className="rounded-md bg-white p-4 shadow-2xl">
-        {initialLoading ? (
-          <div className="flex justify-center py-6">
-            <BlinkingDots />
+    <>
+      <Card>
+        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-6">
+          <div>
+            <CardTitle className="text-2xl font-bold">Designation Management</CardTitle>
+            <p className="mt-1 text-xs text-black">
+              {designations.length} designation{designations.length === 1 ? "" : "s"}            </p>
           </div>
-        ) : designations.length === 0 ? (
-          <div className="flex justify-center py-6 text-gray-500">
-            No designations found.
+          <div className="flex items-center gap-2">
+            {canCreate("hr", "settings") && (
+              <Button onClick={() => handleAddNew()} className="flex items-center gap-2 text-xs bg-watney text-white hover:bg-watney/90">
+                <Plus className="h-4 w-4" /> Add Designation
+              </Button>
+            )}
           </div>
-        ) : (
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Title</TableHead>
-                <TableHead>Description</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {designations.map((designation) => (
-                <TableRow key={designation._id}>
-                  <TableCell className="font-medium">{designation.title}</TableCell>
-                  <TableCell className="">
-                    {designation.description || '—'}
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <div className="flex items-center justify-end gap-2">
-                      <Button
-                        size="icon"
-                        onClick={() => openEditDialog(designation)}
-                      >
-                        <Pen className="h-4 w-4" />
-                      </Button>
-                      <Button
-                        size="icon"
-                variant={'destructive'}
-                        onClick={() => openDeleteDialog(designation._id)}
-                      >
-                        <Trash className="h-4 w-4" />
-                      </Button>
-                    </div>
-                  </TableCell>
+        </CardHeader>
+        <CardContent>
+          {designations.length === 0 ? (
+            <div className="flex flex-col items-center justify-center py-12 text-center">
+              <div className="rounded-full bg-gray-100 p-4 mb-4">
+                <Award className="h-12 w-12 text-black" />
+              </div>
+              <h3 className="text-lg font-semibold text-black mb-1">No designations found</h3>
+              <p className="text-black mb-4">Get started by adding your first designation.</p>
+            </div>
+          ) : (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="text-xs">Title</TableHead>
+                  <TableHead className="text-xs">Description</TableHead>
+                  <TableHead className="text-right text-xs">Actions</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        )}
-        {
-          totalPages>1 &&
+              </TableHeader>
+              <TableBody>{renderRows()}</TableBody>
+            </Table>
+          )}
+        </CardContent>
+      </Card>
 
-        <DataTablePagination
-        pageSize={entriesPerPage}
-        setPageSize={setEntriesPerPage}
-        currentPage={currentPage}
-        totalPages={totalPages}
-        onPageChange={setCurrentPage}
-        />
-      }
-      </div>
-
-      <DesignationDialog
-        open={dialogOpen}
-        onOpenChange={setDialogOpen}
-        onSubmit={editingDesignation ? handleEdit : handleCreate}
-        initialData={editingDesignation}
-      />
-
-      <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
-        <DialogContent>
+      <Dialog open={dialogOpen} onOpenChange={(open) => (open ? setDialogOpen(true) : handleDialogClose())}>
+        <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
-            <DialogTitle>Confirm Deletion</DialogTitle>
-            <DialogDescription>
-              Are you sure you want to delete this designation? This action cannot be undone.
+            <DialogTitle className="text-lg">{isEditing ? "Edit Designation" : "Add Designation"}</DialogTitle>
+            <DialogDescription className="text-xs">
+              {isEditing ? "Update the designation details below." : "Enter the details for the new designation."}
             </DialogDescription>
           </DialogHeader>
-          <DialogFooter className="gap-2">
-            <Button variant="outline" onClick={() => setDeleteDialogOpen(false)}>
-              Cancel
-            </Button>
-            <Button
-              variant="destructive"
-              onClick={handleDelete}
-              className="bg-red-600 text-white hover:bg-red-700"
-            >
-              Delete
+          <div className="grid gap-4 py-4">
+            <div className="grid gap-2">
+              <Label htmlFor="title" className="text-xs">Title <span className="text-red-500">*</span></Label>
+              <Input id="title" value={formData.title} onChange={(e) => setFormData({ ...formData, title: e.target.value })} className="text-xs" placeholder="Enter designation title" />
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="description" className="text-xs">Description</Label>
+              <Input id="description" value={formData.description} onChange={(e) => setFormData({ ...formData, description: e.target.value })} className="text-xs" placeholder="Enter description (optional)" />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={handleDialogClose} disabled={saving} className="text-xs">Cancel</Button>
+            <Button onClick={handleSave} disabled={saving} className="text-xs bg-watney text-white hover:bg-watney/90">
+              {saving ? <><Loader2 className="mr-2 h-3 w-3 animate-spin" /> {isEditing ? "Updating..." : "Creating..."}</> : isEditing ? "Update" : "Create"}
             </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </div>
+
+      <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This will permanently delete <span className="font-semibold">"{selectedDeleteDesignation?.title}"</span>.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={deleting} className="text-xs">Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={handleDeleteConfirm} disabled={deleting} className="bg-destructive text-destructive-foreground hover:bg-destructive/90 text-xs">
+              {deleting ? <><Loader2 className="mr-2 h-3 w-3 animate-spin" /> Deleting...</> : "Delete"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
   );
 }
