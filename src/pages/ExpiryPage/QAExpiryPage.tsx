@@ -18,10 +18,9 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { BlinkingDots } from '@/components/shared/blinking-dots';
 import axiosInstance from '@/lib/axios';
-import { useNavigate, useParams } from 'react-router-dom';
-import { useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 import moment from '@/lib/moment-setup';
-import { DATE_FORMAT } from '@/lib/date-utils';
+import { useEmployeeAccess } from '@/routes/hooks/use-employee-access';
 
 // --- Interfaces ---
 
@@ -37,21 +36,18 @@ interface QAComplianceRow {
 
 const QAExpiryPage = () => {
   const navigate = useNavigate();
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const { user } = useSelector((state: any) => state.auth);
-  const {id} = useParams()
-  const [loading, setLoading] = useState(true);
+  const { canEdit } = useEmployeeAccess();
+    const [loading, setLoading] = useState(true);
   const [data, setData] = useState<QAComplianceRow[]>([]);
 
   useEffect(() => {
     const fetchData = async () => {
-      if (!id) return;
-
+      
       try {
         setLoading(true);
         // Fetch from the QA status endpoint (you'll need to ensure this route exists in your backend)
         const response = await axiosInstance.get(
-          `/schedule-status/${id}/qa`
+          `/schedule-status/qa`
         );
 
         // Map backend response
@@ -74,14 +70,14 @@ const QAExpiryPage = () => {
     };
 
     fetchData();
-  }, [id]);
+  },[]);
 
   const handleBack = () => {
     navigate(-1);
   };
 
   const handleEmployeeClick = (employeeId: string) => {
-    navigate(`/company/${id}/employee/${employeeId}`, {
+    navigate(`/dashboard/hr/employee/${employeeId}`, {
       state: { activeTab: 'qa' }
     });
   };
@@ -105,7 +101,7 @@ const QAExpiryPage = () => {
       case 'not-scheduled':
       case 'missing':
         return (
-          <Badge variant="outline" className="border-gray-300 text-gray-600">
+          <Badge variant="outline" className="border-gray-300 text-black">
             Not Scheduled
           </Badge>
         );
@@ -122,8 +118,8 @@ const QAExpiryPage = () => {
 
   const formatDate = (dateString: string | null) => {
     if (!dateString)
-      return <span className="italic text-gray-400">Not Set</span>;
-    return moment(dateString).format(DATE_FORMAT);
+      return <span className="italic text-black">Not Set</span>;
+    return moment(dateString).format('DD MMM YYYY');
   };
 
   return (
@@ -134,8 +130,8 @@ const QAExpiryPage = () => {
       <div className="space-y-3 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
         <div className="flex items-center justify-between gap-4">
           <div>
-            <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-gray-900">
-              <ClipboardCheck className="h-6 w-6 text-theme" />
+            <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-black">
+              <ClipboardCheck className="h-6 w-6 text-watney" />
               QA Check Status
             </h1>
           </div>
@@ -154,16 +150,16 @@ const QAExpiryPage = () => {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead className="font-semibold text-gray-900">
+                    <TableHead className="font-semibold text-black">
                       Employee
                     </TableHead>
-                    <TableHead className="font-semibold text-gray-900">
+                    <TableHead className="font-semibold text-black">
                       Scheduled Date
                     </TableHead>
-                    <TableHead className="font-semibold text-gray-900">
+                    <TableHead className="font-semibold text-black">
                       Status
                     </TableHead>
-                    <TableHead className="text-right font-semibold text-gray-900">
+                    <TableHead className="text-right font-semibold text-black">
                       Action
                     </TableHead>
                   </TableRow>
@@ -172,7 +168,7 @@ const QAExpiryPage = () => {
                   {data.length === 0 ? (
                     <TableRow>
                       <TableCell colSpan={4} className="h-32 text-center">
-                        <div className="flex flex-col items-center justify-center gap-2 text-gray-500">
+                        <div className="flex flex-col items-center justify-center gap-2 text-black">
                           <CheckCircle2 className="h-8 w-8 text-green-500/50" />
                           <p>All employees are compliant with QA checks.</p>
                         </div>
@@ -187,32 +183,34 @@ const QAExpiryPage = () => {
                       >
                         <TableCell>
                           <div className="flex flex-col">
-                            <span className="font-medium text-gray-900">
+                            <span className="font-medium text-black">
                               {emp.firstName} {emp.lastName}
                             </span>
-                            <span className="text-sm text-gray-500">
+                            <span className="text-sm text-black">
                               {emp.email}
                             </span>
                           </div>
                         </TableCell>
                         <TableCell>
-                          <div className="flex items-center gap-2 text-gray-700">
-                            <Calendar className="h-4 w-4 text-gray-400" />
+                          <div className="flex items-center gap-2 text-black">
+                            <Calendar className="h-4 w-4 text-black" />
                             {formatDate(emp.scheduledDate)}
                           </div>
                         </TableCell>
                         <TableCell>{getStatusBadge(emp.status)}</TableCell>
                         <TableCell className="text-right">
-                          <Button
-                            size="sm"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              handleEmployeeClick(emp._id);
-                            }}
-                            className="bg-watney text-white hover:bg-watney/90"
-                          >
-                            Manage
-                          </Button>
+                          {canEdit('hr', 'qualityAssurance') && (
+                            <Button
+                              size="sm"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleEmployeeClick(emp._id);
+                              }}
+                              className="bg-watney text-white hover:bg-watney/90"
+                            >
+                              Manage
+                            </Button>
+                          )}
                         </TableCell>
                       </TableRow>
                     ))

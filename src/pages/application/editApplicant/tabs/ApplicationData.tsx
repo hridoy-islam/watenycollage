@@ -315,8 +315,8 @@ const ApplicationData: React.FC<ApplicationDataProps> = ({
           {renderField('Will you be working solely for Care Square?', true, isEditing ? (
             <Select
               options={yesNoOptions}
-              value={yesNoOptions.find(opt => opt.value === localData.solelyForEverycare) || null}
-              onChange={(opt) => handleInputChange('solelyForEverycare', opt?.value ?? null)}
+              value={yesNoOptions.find(opt => opt.value === localData.solelyForCareSquare) || null}
+              onChange={(opt) => handleInputChange('solelyForCareSquare', opt?.value ?? null)}
               isClearable
               className="react-select-container"
               classNamePrefix="react-select"
@@ -348,15 +348,15 @@ const ApplicationData: React.FC<ApplicationDataProps> = ({
                           }}
             />
           ) : (
-            localData.solelyForEverycare !== null
-              ? localData.solelyForEverycare
+            localData.solelyForCareSquare !== null
+              ? localData.solelyForCareSquare
                 ? 'Yes'
                 : 'No'
               : '-'
           ))}
 
           {/* Other Employers */}
-          {localData.solelyForEverycare === false && (
+          {localData.solelyForCareSquare === false && (
             renderField('Who else do you work for?', true, isEditing ? (
               <Textarea
                 value={localData.otherEmployers || ''}

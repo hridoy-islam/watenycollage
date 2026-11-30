@@ -181,16 +181,16 @@ const ApplicationTab: React.FC<ApplicationTabProps> = ({
             </FormRow>
             <FormRow
               label="Solely For Care Square"
-              isSaving={isFieldSaving['solelyForEverycare']}
+              isSaving={isFieldSaving['solelyForCareSquare']}
             >
               <EditableField
-                id="solelyForEverycare"
+                id="solelyForCareSquare"
                 label=""
-                value={String(formData.solelyForEverycare)}
+                value={String(formData.solelyForCareSquare)}
                 type="select"
                 options={yesNoOptions}
-                onUpdate={(value) => onSelectChange('solelyForEverycare', value)}
-                isSaving={isFieldSaving['solelyForEverycare']}
+                onUpdate={(value) => onSelectChange('solelyForCareSquare', value)}
+                isSaving={isFieldSaving['solelyForCareSquare']}
               />
             </FormRow>
           </div>

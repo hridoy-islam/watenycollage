@@ -1,4 +1,3 @@
-import { DATE_FORMAT } from '@/lib/date-utils';
 import React, { useState, useEffect, useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -27,18 +26,27 @@ import {
   DialogFooter
 } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
-import { CalendarDays, Users, Edit2, Save, X } from 'lucide-react';
+import { CalendarDays, CalendarClock, Users, Edit2, Save, X, Info } from 'lucide-react';
 import axiosInstance from '@/lib/axios';
 import { useToast } from '@/components/ui/use-toast';
 import { BlinkingDots } from '@/components/shared/blinking-dots';
 import { useParams } from 'react-router-dom';
 import moment from '@/lib/moment-setup';
+import { formatHHmm } from '@/lib/hours';
+import {
+  WEEK_DAYS,
+  formatHours,
+  formatSlots,
+  type WorkingPattern
+} from '@/lib/working-pattern';
 
 interface HolidayTabProps {
   formData?: any;
 }
 
 const HolidayTab: React.FC<HolidayTabProps> = ({ formData }) => {
+  const [showEquation, setShowEquation] = useState(false);
+
   const getCurrentHolidayYear = () => {
     const year = moment().year();
     return `${year}-${year + 1}`;
@@ -50,7 +58,26 @@ const HolidayTab: React.FC<HolidayTabProps> = ({ formData }) => {
   const [error, setError] = useState<string | null>(null);
 
   const { toast } = useToast();
-  const { id, eid } = useParams();
+  const { eid } = useParams();
+
+  // The pattern leave is measured by - the same one the server uses.
+  const [workingPattern, setWorkingPattern] = useState<WorkingPattern | null>(null);
+  const [defaultHoursPerDay, setDefaultHoursPerDay] = useState<number | null>(null);
+  const [patternLoading, setPatternLoading] = useState(true);
+
+  useEffect(() => {
+    if (!eid) return;
+    setPatternLoading(true);
+    axiosInstance
+      .get(`/leave/working-pattern/${eid}`)
+      .then((res) => {
+        setWorkingPattern(res.data?.data?.pattern || null);
+        setDefaultHoursPerDay(res.data?.data?.defaultHoursPerDay ?? null);
+      })
+      .catch(() => setWorkingPattern(null))
+      .finally(() => setPatternLoading(false));
+    // The Settings tab can change the pattern, so follow the employee's id.
+  }, [eid, formData?.workingPatternId]);
 
   const [holidays, setHolidays] = useState<any[]>([]);
   const [holidayRecordId, setHolidayRecordId] = useState<string | null>(null);
@@ -66,15 +93,13 @@ const HolidayTab: React.FC<HolidayTabProps> = ({ formData }) => {
     remainingHours: 0,
     unpaidLeaveTaken: 0,
     unpaidBookedHours: 0,
-    unpaidLeaveRequest: 0,
-    hoursPerDay: 8 // 🚀 Added default hoursPerDay
+    unpaidLeaveRequest: 0
   });
 
   // ── Edit Dialog State ──
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [editEntitlement, setEditEntitlement] = useState<number | string>(0);
   const [editCarryForward, setEditCarryForward] = useState<number | string>(0);
-  const [editHoursPerDay, setEditHoursPerDay] = useState<number | string>(8); // 🚀 Added state for hoursPerDay
   const [carryForwardError, setCarryForwardError] = useState<string>('');
   const [previousYearRemainingHours, setPreviousYearRemainingHours] =
     useState<number>(0);
@@ -140,12 +165,10 @@ const HolidayTab: React.FC<HolidayTabProps> = ({ formData }) => {
           remainingHours: holidayRecord.remainingHours || 0,
           unpaidLeaveTaken: holidayRecord.unpaidLeaveTaken || 0,
           unpaidBookedHours: holidayRecord.unpaidBookedHours || 0,
-          unpaidLeaveRequest: holidayRecord.unpaidLeaveRequest || 0,
-          hoursPerDay: holidayRecord.hoursPerDay || 8 // 🚀 Added to state
+          unpaidLeaveRequest: holidayRecord.unpaidLeaveRequest || 0
         });
         setEditEntitlement(holidayRecord.holidayEntitlement || 0);
         setEditCarryForward(holidayRecord.carryForward || 0);
-        setEditHoursPerDay(holidayRecord.hoursPerDay || 8); // 🚀 Added to edit state
       } else {
         setHolidayRecordId(null);
         setLeaveAllowance({
@@ -159,12 +182,10 @@ const HolidayTab: React.FC<HolidayTabProps> = ({ formData }) => {
           remainingHours: 0,
           unpaidLeaveTaken: 0,
           unpaidBookedHours: 0,
-          unpaidLeaveRequest: 0,
-          hoursPerDay: 8
+          unpaidLeaveRequest: 0
         });
         setEditEntitlement(0);
         setEditCarryForward(0);
-        setEditHoursPerDay(8);
       }
     } catch (err: any) {
       console.error('Error fetching holiday allowance:', err);
@@ -191,7 +212,8 @@ const HolidayTab: React.FC<HolidayTabProps> = ({ formData }) => {
         title: item.title,
         reason: item.reason,
         holidayType: item.holidayType,
-        hours: formatHours(item.totalHours || 0),
+        isBankHoliday: !!item.isBankHoliday,
+        hours: formatHHmm(item.totalHours || 0),
         holidayYear: item.holidayYear
       }));
 
@@ -203,19 +225,16 @@ const HolidayTab: React.FC<HolidayTabProps> = ({ formData }) => {
   };
 
   useEffect(() => {
-    if (id) {
-      setLoading(true);
-      Promise.all([fetchHolidayAllowance(), fetchLeaveRequests()])
-        .catch(console.error)
-        .finally(() => setLoading(false));
-    }
-  }, [id, selectedYear]);
+    setLoading(true);
+    Promise.all([fetchHolidayAllowance(), fetchLeaveRequests()])
+      .catch(console.error)
+      .finally(() => setLoading(false));
+  }, [selectedYear]);
 
   // ── Open dialog: reset fields from current data + fetch prev year ──
   const handleOpenEditDialog = async () => {
     setEditEntitlement(leaveAllowance.holidayEntitlement);
     setEditCarryForward(leaveAllowance.carryForward);
-    setEditHoursPerDay(leaveAllowance.hoursPerDay); // 🚀 Initialize hoursPerDay field
     setCarryForwardError('');
     await fetchPreviousYearRemainingHours();
     setIsEditDialogOpen(true);
@@ -247,14 +266,12 @@ const HolidayTab: React.FC<HolidayTabProps> = ({ formData }) => {
 
     const carryForwardNum = Math.max(0, Number(editCarryForward));
     const entitlementNum = Number(editEntitlement);
-    const hoursPerDayNum = Number(editHoursPerDay); // 🚀 Parse hoursPerDay
 
     setIsUpdating(true);
     try {
       await axiosInstance.patch(`/holidays/${holidayRecordId}`, {
         holidayEntitlement: entitlementNum,
-        carryForward: carryForwardNum,
-        hoursPerDay: hoursPerDayNum // 🚀 Pass to backend
+        carryForward: carryForwardNum
       });
 
       toast({ title: 'Holiday allowance updated successfully!' });
@@ -285,11 +302,6 @@ const HolidayTab: React.FC<HolidayTabProps> = ({ formData }) => {
     }
   };
 
-  const formatHours = (hours: number): string => {
-  if (!hours) return '0 h';
-  return `${hours.toFixed(1)} h`;
-};
-
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'Approved':
@@ -304,7 +316,12 @@ const HolidayTab: React.FC<HolidayTabProps> = ({ formData }) => {
   };
 
   const formatDate = (dateString: string) => {
-    return moment(dateString).format(`ddd, ${DATE_FORMAT}`);
+    return new Date(dateString).toLocaleDateString('en-GB', {
+      weekday: 'short',
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric'
+    });
   };
 
   const generateHolidayYears = (backward = 20, forward = 50) => {
@@ -322,66 +339,75 @@ const HolidayTab: React.FC<HolidayTabProps> = ({ formData }) => {
 
   const holidayYears = useMemo(() => generateHolidayYears(20, 50), []);
 
+  /**
+   * The balance, as HR works it out:
+   *   Carry Forward (C) + Holiday Accrued (H) = Opening This Year (O)
+   *   O - (Taken (T) + Booked (B)) = Balance Remaining
+   */
+  const openingThisYear = leaveAllowance.carryForward + leaveAllowance.holidayAccured;
+  const balanceRemaining =
+    openingThisYear - (leaveAllowance.usedHours + leaveAllowance.bookedHours);
+
   const allowanceStatsList = useMemo(
     () => [
       {
-        label: 'Carry Forward From Last Year',
+        label: 'Carry Forward From Last Year = C',
         value: leaveAllowance.carryForward,
-        color: 'text-gray-800'
+        color: 'text-black'
       },
       {
         label: 'Present Year Holiday Entitlement',
         value: leaveAllowance.holidayEntitlement,
-        color: 'text-gray-800'
+        color: 'text-black'
       },
       {
-        label: 'Opening This Year',
-        value: leaveAllowance.holidayAllowance,
-        color: 'text-red-800'
+        label: 'Opening This Year O = (C + H)',
+        value: openingThisYear,
+        color: 'text-black'
       },
       {
-        label: 'Holiday Accrued',
+        label: 'Holiday Accrued = H',
         value: leaveAllowance.holidayAccured,
-        color: 'text-gray-800'
+        color: 'text-black'
       },
       {
-        label: 'Taken',
+        label: 'Taken = T',
         value: leaveAllowance.usedHours,
-        color: 'text-green-600'
+        color: 'text-black'
       },
       {
-        label: 'Booked',
+        label: 'Booked = B',
         value: leaveAllowance.bookedHours,
-        color: 'text-orange-600'
+        color: 'text-black'
       },
       {
         label: 'Requested',
         value: leaveAllowance.requestedHours,
-        color: 'text-yellow-600'
+        color: 'text-black'
       },
       {
-        label: 'Balance Remaining',
-        value: leaveAllowance.remainingHours,
-        color: 'text-red-600',
+        label: 'Balance Remaining = O − (T + B)',
+        value: balanceRemaining,
+        color: 'text-black',
         isBold: true
       },
       {
         label: 'Unpaid Leave Taken',
         value: leaveAllowance.unpaidLeaveTaken,
-        color: 'text-cyan-600'
+        color: 'text-black'
       },
       {
         label: 'Unpaid Booked',
         value: leaveAllowance.unpaidBookedHours,
-        color: 'text-blue-600'
+        color: 'text-black'
       },
       {
         label: 'Unpaid Requested',
         value: leaveAllowance.unpaidLeaveRequest,
-        color: 'text-theme'
+        color: 'text-black'
       }
     ],
-    [leaveAllowance]
+    [leaveAllowance, openingThisYear, balanceRemaining]
   );
 
   if (loading) {
@@ -416,13 +442,13 @@ const HolidayTab: React.FC<HolidayTabProps> = ({ formData }) => {
           <Card className="shadow-sm">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <CalendarDays className="h-5 w-5 text-theme" />
+                <CalendarDays className="h-5 w-5 text-watney" />
                 {`${formData?.firstName || 'User'}'s`} Leave Requests
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="mb-4 flex items-center justify-start gap-4">
-                <span className="font-semibold text-gray-700">
+                <span className="font-semibold text-black">
                   Holiday Year:
                 </span>
                 <ShadcnSelect
@@ -443,30 +469,73 @@ const HolidayTab: React.FC<HolidayTabProps> = ({ formData }) => {
               </div>
 
               <div className="space-y-4">
+                {/* Pattern ID and working days, as on My HR > Holiday */}
+                {patternLoading ? (
+                  <div className="flex h-8 items-center">
+                    <BlinkingDots size="small" color="bg-watney" />
+                  </div>
+                ) : (
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-watney/10 text-watney">
+                      <CalendarClock className="h-4 w-4" />
+                    </span>
+                    <span className="mr-1 text-sm font-semibold text-black">
+                      {workingPattern
+                        ? `Pattern ID: ${workingPattern.patternId}`
+                        : 'No working pattern'}
+                    </span>
+                    {workingPattern &&
+                      WEEK_DAYS.map((day) => {
+                        const d = workingPattern.days?.find((x) => x.day === day);
+                        if (!d?.isWorkingDay) return null;
+                        return (
+                          <span
+                            key={day}
+                            title={formatSlots(d) || undefined}
+                            className="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-xs font-medium capitalize text-black"
+                          >
+                            {day.slice(0, 3)} {formatHours(d.hours)}
+                          </span>
+                        );
+                      })}
+                    {workingPattern ? (
+                      <span className="text-xs text-black">
+                        ({formatHours(workingPattern.totalWeeklyHours)} hrs / week)
+                      </span>
+                    ) : (
+                      defaultHoursPerDay !== null && (
+                        <span className="text-xs text-black">
+                          (every day counts as {formatHours(defaultHoursPerDay)})
+                        </span>
+                      )
+                    )}
+                  </div>
+                )}
+
                 <div className="grid grid-cols-2 gap-4 rounded-lg bg-blue-50 p-4 md:grid-cols-4">
                   <div className="text-center">
-                    <div className="text-2xl font-bold text-gray-800">
-                      {leaveAllowance.holidayAllowance.toFixed(1)} h
+                    <div className="text-2xl font-bold text-black">
+                      {formatHHmm(openingThisYear)}
                     </div>
-                    <div className="text-sm text-gray-600">Total Allowance</div>
+                    <div className="text-sm text-black">Total Allowance</div>
                   </div>
                   <div className="text-center">
-                    <div className="text-2xl font-bold text-green-600">
-                      {leaveAllowance.usedHours.toFixed(1)} h
+                    <div className="text-2xl font-bold text-black">
+                      {formatHHmm(leaveAllowance.usedHours)}
                     </div>
-                    <div className="text-sm text-gray-600">Taken</div>
+                    <div className="text-sm text-black">Taken</div>
                   </div>
                   <div className="text-center">
-                    <div className="text-2xl font-bold text-orange-600">
-                      {leaveAllowance.bookedHours.toFixed(1)} h
+                    <div className="text-2xl font-bold text-black">
+                      {formatHHmm(leaveAllowance.bookedHours)}
                     </div>
-                    <div className="text-sm text-gray-600">Booked</div>
+                    <div className="text-sm text-black">Booked</div>
                   </div>
                   <div className="text-center">
-                    <div className="text-2xl font-bold text-purple-600">
-                      {leaveAllowance.remainingHours.toFixed(1)} h
+                    <div className="text-2xl font-bold text-black">
+                      {formatHHmm(balanceRemaining)}
                     </div>
-                    <div className="text-sm text-gray-600">
+                    <div className="text-sm text-black">
                       Remaining Balance
                     </div>
                   </div>
@@ -494,8 +563,15 @@ const HolidayTab: React.FC<HolidayTabProps> = ({ formData }) => {
                               {getStatusBadge(holiday.status)}
                             </TableCell>
                             <TableCell>
-                              {holiday.holidayType.charAt(0).toUpperCase() +
-                                holiday.holidayType.slice(1) || '-'}
+                              {holiday.holidayType === 'bankHoliday'
+                                ? 'Bank Holiday'
+                                : holiday.holidayType.charAt(0).toUpperCase() +
+                                    holiday.holidayType.slice(1) || '-'}
+                              {holiday.isBankHoliday && (
+                                <Badge className="ml-1 bg-blue-100 text-blue-800 hover:bg-blue-100">
+                                  Auto-booked
+                                </Badge>
+                              )}
                             </TableCell>
                             <TableCell>
                               {formatDate(holiday.startDate)}
@@ -511,7 +587,7 @@ const HolidayTab: React.FC<HolidayTabProps> = ({ formData }) => {
                         <TableRow>
                           <TableCell
                             colSpan={6}
-                            className="text-center text-gray-500"
+                            className="text-center text-black"
                           >
                             No leave requests found for {selectedYear}.
                           </TableCell>
@@ -542,18 +618,61 @@ const HolidayTab: React.FC<HolidayTabProps> = ({ formData }) => {
 
             <CardContent>
               <div className="space-y-4">
+                {(
+                  <div className="flex items-start justify-between gap-3 rounded-lg border border-gray-200 bg-white p-3">
+                    <p className="text-xs leading-relaxed text-black">
+  <span className="font-semibold">Calculation:</span>{" "}
+  Carry Forward = C | Holiday Accrued = H | Opening This Year (C + H = O) |
+  Taken = T | Booked = B | Balance Remaining = O − (T + B)
+</p>
+                    <button
+                      type="button"
+                      onClick={() => setShowEquation((prev) => !prev)}
+                      className="shrink-0 rounded-full border border-gray-300 bg-white p-1 text-black shadow-sm transition-colors hover:bg-gray-100"
+                      title={
+                        showEquation
+                          ? 'Hide formula'
+                          : 'Show holiday balance formula'
+                      }
+                      aria-label="Show holiday balance formula"
+                    >
+                      <Info className="h-4 w-4" />
+                    </button>
+                  </div>
+                )}
+
+                {showEquation && (
+                  <div className="rounded-lg border border-gray-300 bg-gray-50 p-3 text-xs text-black">
+                    <p className="font-semibold text-black">
+                      Holiday Balance Calculation
+                    </p>
+                    <p className="mt-1.5">
+                      <span className="font-semibold">C + H = O</span> &rarr;
+                      Carry Forward + Holiday Accrued = the Opening
+                      balance for this year.
+                    </p>
+                    <p className="mt-1">
+                      <span className="font-semibold">
+                        O − (T + B) = Balance Remaining
+                      </span>{' '}
+                      &rarr; Opening balance - (Taken + Booked hours)
+                      =  Remaining Balance.
+                    </p>
+                  </div>
+                )}
+
                 {allowanceStatsList.map(({ label, value, color }) => (
                   <div
                     key={label}
                     className="flex items-center justify-between border-b border-gray-300 py-2"
                   >
                     <span
-                      className={`max-w-[60%] text-gray-600 ${label === 'Balance Remaining' ? 'font-bold text-gray-900' : ''}`}
+                      className={`max-w-[60%] text-black ${label.startsWith('Balance Remaining') ? 'font-bold text-black' : ''}`}
                     >
                       {label}
                     </span>
                     <span className={`font-semibold ${color}`}>
-                      {value.toFixed(2)} h
+                      {formatHHmm(value)}
                     </span>
                   </div>
                 ))}
@@ -574,7 +693,7 @@ const HolidayTab: React.FC<HolidayTabProps> = ({ formData }) => {
           <div className="space-y-5 py-2">
             <div className="space-y-1.5">
               <Label htmlFor="carryForward">
-                Carry Forward from Last Year (hours)
+                Carry Forward from Last Year = C (hours)
               </Label>
               <Input
                 id="carryForward"
@@ -607,24 +726,6 @@ const HolidayTab: React.FC<HolidayTabProps> = ({ formData }) => {
               />
             </div>
 
-            {/* 🚀 ADDED: Hours Per Day Edit Field */}
-            <div className="space-y-1.5">
-              <Label htmlFor="hoursPerDay">
-                Hours Per Day
-              </Label>
-              <Input
-                id="hoursPerDay"
-                type="number"
-                min={1}
-                step={0.5}
-                value={editHoursPerDay}
-                onChange={(e) => setEditHoursPerDay(e.target.value)}
-                disabled={isUpdating}
-              />
-              <p className="text-xs text-gray-500">
-                This is used to calculate the standard daily deduction for leave requests.
-              </p>
-            </div>
           </div>
 
           <DialogFooter className="gap-2">

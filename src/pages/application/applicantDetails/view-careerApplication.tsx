@@ -146,7 +146,7 @@ type Application = {
   licenseNumber?: string
   carOwner?: boolean
   travelAreas?: string
-  solelyForEverycare?: boolean
+  solelyForCareSquare?: boolean
   otherEmployers?: string
   professionalBody?: boolean
   professionalBodyDetails?: string

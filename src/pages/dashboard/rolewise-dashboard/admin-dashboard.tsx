@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useNavigate } from 'react-router-dom';
-import { Briefcase, Users } from 'lucide-react';
+import { Briefcase, UserCog, Users } from 'lucide-react';
 
 export function AdminDashboard() {
   const navigate = useNavigate();
@@ -33,6 +33,20 @@ export function AdminDashboard() {
           <CardContent>
             <p>
               Plan and manage staff scheduling, rotas, and resource allocation
+            </p>
+          </CardContent>
+        </Card>
+        <Card
+          onClick={() => navigate('/dashboard/hr')}
+          className="cursor-pointer transition-all hover:shadow-md"
+        >
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-2xl font-bold">HR</CardTitle>
+            <UserCog className="h-8 w-8 text-watney" />
+          </CardHeader>
+          <CardContent>
+            <p>
+              Manage employees, attendance, leave, rotas, and compliance checks
             </p>
           </CardContent>
         </Card>

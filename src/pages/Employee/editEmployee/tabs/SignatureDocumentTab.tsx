@@ -26,15 +26,15 @@ import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { BlinkingDots } from '@/components/shared/blinking-dots';
 import { DynamicPagination } from '@/components/shared/DynamicPagination';
-import { DATE_FORMAT } from '@/lib/date-utils';
 
 interface SignatureDoc {
   _id: string;
   content: string;
   document: string;
-  employeeId: any;
-  approverIds?: any[];
-  signedBy?: any[];
+  employeeId: any; 
+  companyId: string;
+  approverIds?: any[]; 
+  signedBy?: any[]; 
   envelopeId?: string | null;
   signedDocument?: string;
   status: 'pending' | 'submitted' | 'forwarded' | 'completed' | 'rejected';
@@ -44,7 +44,7 @@ interface SignatureDoc {
 }
 
 function SignatureDocumentTab() {
-  const { eid } = useParams();
+  const { id, eid } = useParams();
   const location = useLocation();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -62,7 +62,7 @@ function SignatureDocumentTab() {
     if (!eid) return;
     try {
       const res = await axiosInstance.get(`/signature-documents`, {
-        params: { employeeId: eid, approverIds: eid, page, limit }
+        params: { employeeId: eid, approverIds: eid, companyId: id, page, limit }
       });
 
       const docs = res.data?.data?.result || res.data || [];
@@ -175,18 +175,18 @@ function SignatureDocumentTab() {
   return (
     <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
       <div className="mb-6 flex items-center justify-between">
-        <h2 className="flex items-center gap-2 text-xl font-semibold text-gray-900">
-          <FileSignature className="h-6 w-6 text-theme" />
+        <h2 className="flex items-center gap-2 text-xl font-semibold text-black">
+          <FileSignature className="h-6 w-6 text-watney" />
           Document Requests
         </h2>
       </div>
 
       {isProcessingSignature && (
         <div className="mb-6 flex items-center justify-center gap-3 rounded-md border border-blue-200 bg-blue-50 p-4 text-blue-800">
-          <Loader2 className="h-5 w-5 animate-spin text-theme" />
+          <Loader2 className="h-5 w-5 animate-spin text-watney" />
           <div>
             <p className="font-medium">Finalizing your signature...</p>
-            <p className="text-sm text-theme/80">
+            <p className="text-sm text-watney/80">
               Waiting for DocuSign to seal the document. This usually takes about 15–30 seconds.
             </p>
           </div>
@@ -207,9 +207,9 @@ function SignatureDocumentTab() {
           <TableBody>
             {documents.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={4} className="py-12 text-center text-gray-500">
+                <TableCell colSpan={4} className="py-12 text-center text-black">
                   <div className="flex flex-col items-center justify-center gap-2">
-                    <FileText className="h-8 w-8 text-gray-300" />
+                    <FileText className="h-8 w-8 text-black" />
                     <p>No signature documents found.</p>
                   </div>
                 </TableCell>
@@ -273,7 +273,7 @@ function SignatureDocumentTab() {
                   <TableRow key={doc._id} className="hover:bg-gray-50">
                     <TableCell>
                       <div className="flex flex-col">
-                        <span className="font-medium text-gray-900">
+                        <span className="font-medium text-black">
                           {doc.content || 'Document Request'}
                         </span>
                         {doc.document && doc.document !== 'docusign-template-used' && (
@@ -281,7 +281,7 @@ function SignatureDocumentTab() {
                             href={doc.document}
                             target="_blank"
                             rel="noreferrer"
-                            className="mt-1 flex items-center gap-1 text-xs text-theme hover:underline"
+                            className="mt-1 flex items-center gap-1 text-xs text-watney hover:underline"
                           >
                             <Eye className="h-3 w-3" /> View Original
                           </a>
@@ -293,8 +293,8 @@ function SignatureDocumentTab() {
                       {doc?.employeeId?.firstName} {doc?.employeeId?.lastName}
                     </TableCell>
                     <TableCell>
-                      <span className="text-sm text-gray-600">
-                        {moment(doc.createdAt).format(DATE_FORMAT)}
+                      <span className="text-sm text-black">
+                        {moment(doc.createdAt).format('DD MMM YYYY')}
                       </span>
                     </TableCell>
 

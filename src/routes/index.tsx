@@ -4,7 +4,7 @@ import SignUpPage from '@/pages/auth/sign-up';
 import NotFound from '@/pages/not-found';
 import ProfilePage from '@/pages/profile';
 import { Suspense, lazy } from 'react';
-import { Navigate, Outlet, useRoutes } from 'react-router-dom';
+import { Navigate, Outlet, useParams, useRoutes } from 'react-router-dom';
 import NotificationsPage from '@/pages/notification';
 import Otp from '@/pages/auth/otp';
 import NewPassword from '@/pages/new-password';
@@ -55,8 +55,46 @@ import ConfidentialityFormPage from '@/pages/confidentialityForm';
 import EditConfidentialityForm from '@/pages/editConfidentialityForm';
 import StatementOfUnderstandingFormPage from '@/pages/statementOfUnderstandingForm';
 import EditStatementOfUnderstandingForm from '@/pages/editStatementOfUnderstanding';
+// HR
+import HRLayout from '@/components/layout/hr-layout';
+import HrDashboard from '@/pages/dashboard/hr';
+import LiveStaffPage from '@/pages/dashboard/hr/live-staff';
 import EmployeePage from '@/pages/Employee';
 import EditEmployee from '@/pages/Employee/editEmployee';
+import CreateEmployee from '@/pages/Employee/CreateEmployee';
+import TrainingDetailsPage from '@/pages/Employee/employeeTraining/employeeTrainingDetails';
+import EmployeeRatePage from '@/pages/Employee/employeeRate';
+import EmployeeMatrixPage from '@/pages/EmployeeMatrix';
+import EmployeeAttendancePage from '@/pages/employeeAttendance/AttendanceList';
+import UnscheduleAttendancePage from '@/pages/employeeAttendance/UnscheduleAttendance';
+import RotaPage from '@/pages/Rota';
+import RotaReportPage from '@/pages/RotaReport';
+import PlannedRotaPage from '@/pages/planned-Rota';
+import LeaveApprovalPage from '@/pages/LeaveApproval';
+import LeaveReportPage from '@/pages/LeaveApproval/LeaveReport';
+import LeaveCalendarPage from '@/pages/leave-calendar';
+import MissingAttendancePage from '@/pages/MissingAttendance';
+import MissingShiftCalendarPage from '@/pages/MissingAttendance/MissingShiftCalendar';
+import RtwExpiryPage from '@/pages/ExpiryPage/rtwExpiryPage';
+import PassportExpiryPage from '@/pages/ExpiryPage/passportExpiray';
+import VisaExpiryPage from '@/pages/ExpiryPage/visaExpiryPage';
+import DbsExpiryPage from '@/pages/ExpiryPage/dbsExpiryPage';
+import ImmigrationExpiryPage from '@/pages/ExpiryPage/immigrationExpiryPage';
+import AppraisalExpiryPage from '@/pages/ExpiryPage/appraisalExpiryPage';
+import TrainingExpiryPage from '@/pages/ExpiryPage/trainingExpiryPage';
+import DisciplinaryExpiryPage from '@/pages/ExpiryPage/disciplinaryExpiryPage';
+import QAExpiryPage from '@/pages/ExpiryPage/QAExpiryPage';
+import SpotCheckExpiryPage from '@/pages/ExpiryPage/spotCheckExpiryPage';
+import SupervisionExpiryPage from '@/pages/ExpiryPage/supervisionExpiryPage';
+import RequiredDocumentExpiryPage from '@/pages/ExpiryPage/RequiredDocumentExpiryPage';
+import DepartmentPage from '@/pages/Department';
+import ScheduleCheckPage from '@/pages/ScheduleCheckPage';
+import ManageHolidayPage from '@/pages/ManageHoliday';
+import BankHolidayPage from '@/pages/Bank-Holiday';
+import AttendanceAccountPage from '@/pages/attendanceAccount';
+import TrainingPage from '@/pages/TrainingPage';
+import CreateTraining from '@/pages/TrainingPage/CreateTraining';
+import EditTraining from '@/pages/TrainingPage/EditTraining';
 import PeoplePlannerAdminDashboardPage from '@/pages/dashboard/people-planner/AdminDashboard';
 import ServiceUserList from '@/pages/ServiceUser';
 import CreateServiceUserPage from '@/pages/ServiceUser/create';
@@ -94,6 +132,12 @@ import CreateServiceUserAssessmentPage from '@/pages/serviceuserAssessment/creat
 import EditServiceUserAssessmentPage from '@/pages/serviceuserAssessment/edit';
 import ServiceUserAssessmentDetailPage from '@/pages/serviceuserAssessment/detail';
 import ServiceUserNeedsAssessmentPage from '@/pages/serviceUserModules/serviceuserNeedsAssessment';
+
+// Old links to an employee under Recruitment land on the same employee in HR.
+function EmployeeRedirect() {
+  const { eid } = useParams();
+  return <Navigate to={`/dashboard/hr/employee/${eid}`} replace />;
+}
 
 const SignInPage = lazy(() => import('@/pages/auth/signin/index'));
 const DashboardPage = lazy(() => import('@/pages/dashboard'));
@@ -208,15 +252,14 @@ export default function AppRouter() {
           element: withRole(<TemplatePage />, ['admin', 'applicant']),
           index: true
         },
+        // Employees moved to HR.
         {
           path: 'recruitment/employee',
-          element: withRole(<EmployeePage />, ['admin']),
-          index: true
+          element: <Navigate to="/dashboard/hr/employee" replace />
         },
         {
           path: 'recruitment/employee/:eid',
-          element: withRole(<EditEmployee />, ['admin']),
-          index: true
+          element: <EmployeeRedirect />
         },
         {
           path: 'recruitment/designation',
@@ -525,6 +568,180 @@ export default function AppRouter() {
     }
   ];
 
+  // HR - admin only.
+  const hrRoutes = [
+    {
+      path: '/dashboard/hr',
+      element: (
+        <HRLayout>
+          <ProtectedRoute allowedRoles={['admin']}>
+            <Suspense>
+              <Outlet />
+            </Suspense>
+          </ProtectedRoute>
+        </HRLayout>
+      ),
+      children: [
+        {
+          element: <HrDashboard />,
+          index: true
+        },
+        {
+          path: 'live-staff',
+          element: <LiveStaffPage />
+        },
+        {
+          path: 'employee',
+          element: <EmployeePage />
+        },
+        {
+          path: 'employee/create',
+          element: <CreateEmployee />
+        },
+        {
+          path: 'employee/:eid',
+          element: <EditEmployee />
+        },
+        {
+          path: 'employee/:eid/training-details/:tid',
+          element: <TrainingDetailsPage />
+        },
+        {
+          path: 'employee/:eid/employee-rate',
+          element: <EmployeeRatePage />
+        },
+        {
+          path: 'employee-matrix',
+          element: <EmployeeMatrixPage />
+        },
+        {
+          path: 'attendance',
+          element: <EmployeeAttendancePage />
+        },
+        {
+          path: 'unschedule-attendance',
+          element: <UnscheduleAttendancePage />
+        },
+        {
+          path: 'rota',
+          element: <RotaPage />
+        },
+        {
+          path: 'rota/report',
+          element: <RotaReportPage />
+        },
+        {
+          path: 'planned-rota',
+          element: <PlannedRotaPage />
+        },
+        {
+          path: 'leave-approval',
+          element: <LeaveApprovalPage />
+        },
+        {
+          path: 'leave-approval/leave-report',
+          element: <LeaveReportPage />
+        },
+        {
+          path: 'leave-approval/leave-calendar',
+          element: <LeaveCalendarPage />
+        },
+        {
+          path: 'missing-attendance',
+          element: <MissingAttendancePage />
+        },
+        {
+          path: 'missing-attendance/calendar',
+          element: <MissingShiftCalendarPage />
+        },
+        {
+          path: 'expiry/rtw',
+          element: <RtwExpiryPage />
+        },
+        {
+          path: 'expiry/passport',
+          element: <PassportExpiryPage />
+        },
+        {
+          path: 'expiry/visa',
+          element: <VisaExpiryPage />
+        },
+        {
+          path: 'expiry/dbs',
+          element: <DbsExpiryPage />
+        },
+        {
+          path: 'expiry/immigration',
+          element: <ImmigrationExpiryPage />
+        },
+        {
+          path: 'expiry/appraisal',
+          element: <AppraisalExpiryPage />
+        },
+        {
+          path: 'expiry/training',
+          element: <TrainingExpiryPage />
+        },
+        {
+          path: 'expiry/disciplinary',
+          element: <DisciplinaryExpiryPage />
+        },
+        {
+          path: 'expiry/qa',
+          element: <QAExpiryPage />
+        },
+        {
+          path: 'expiry/spot-check',
+          element: <SpotCheckExpiryPage />
+        },
+        {
+          path: 'expiry/supervision',
+          element: <SupervisionExpiryPage />
+        },
+        {
+          path: 'expiry/required-documents',
+          element: <RequiredDocumentExpiryPage />
+        },
+        {
+          path: 'settings/department',
+          element: <DepartmentPage />
+        },
+        {
+          path: 'settings/designation',
+          element: <DesignationPage />
+        },
+        {
+          path: 'settings/schedule-check',
+          element: <ScheduleCheckPage />
+        },
+        {
+          path: 'settings/manage-holiday',
+          element: <ManageHolidayPage />
+        },
+        {
+          path: 'settings/bank-holiday',
+          element: <BankHolidayPage />
+        },
+        {
+          path: 'settings/attendance-account',
+          element: <AttendanceAccountPage />
+        },
+        {
+          path: 'settings/training',
+          element: <TrainingPage />
+        },
+        {
+          path: 'settings/training/create-training',
+          element: <CreateTraining />
+        },
+        {
+          path: 'settings/training/edit-training/:tid',
+          element: <EditTraining />
+        }
+      ]
+    }
+  ];
+
   const publicRoutes = [
     {
       path: 'jobs/apply/:id',
@@ -581,7 +798,8 @@ export default function AppRouter() {
   const routes = useRoutes([
     ...publicRoutes,
     ...adminRoutes,
-    ...peoplePlannerAdminRoutes
+    ...peoplePlannerAdminRoutes,
+    ...hrRoutes
   ]);
 
   return routes;

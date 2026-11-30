@@ -417,7 +417,7 @@ export function ReviewStep({
           licenseNumber: defaultValues.licenseNumber,
           carOwner: defaultValues.carOwner,
           travelAreas: defaultValues.travelAreas,
-          solelyForEverycare: defaultValues.solelyForEverycare,
+          solelyForCareSquare: defaultValues.solelyForCareSquare,
           otherEmployers: defaultValues.otherEmployers,
           professionalBody: defaultValues.professionalBody,
           professionalBodyDetails: defaultValues.professionalBodyDetails,

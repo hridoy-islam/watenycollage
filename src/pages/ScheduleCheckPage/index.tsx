@@ -1,3 +1,4 @@
+import { useEmployeeAccess } from '@/routes/hooks/use-employee-access';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useSelector } from 'react-redux';
@@ -45,10 +46,9 @@ interface ScheduleCheckValues {
   qaCheckDuration: number; 
 }
 
-export default function CompanyScheduleCheckPage() {
-  const { user } = useSelector((state: any) => state.auth);
+export default function ScheduleCheckPage() {
+  const { canEdit } = useEmployeeAccess();
   const { toast } = useToast();
-  const { id } = useParams();
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [existingId, setExistingId] = useState<string | null>(null);
@@ -77,11 +77,10 @@ export default function CompanyScheduleCheckPage() {
   // Fetch Data
   useEffect(() => {
     const fetchData = async () => {
-      if (!id) return;
 
       try {
         setLoading(true);
-        const response = await axiosInstance.get(`/schedule-check?companyId=${id}`);
+        const response = await axiosInstance.get(`/schedule-check`);
         const results = response.data?.data?.result;
 
         if (results && results.length > 0) {
@@ -120,7 +119,7 @@ export default function CompanyScheduleCheckPage() {
     };
 
     fetchData();
-  }, [id, form, toast]);
+  }, [ form, toast]);
 
   const onSubmit = async (data: ScheduleCheckValues) => {
     try {
@@ -130,12 +129,10 @@ export default function CompanyScheduleCheckPage() {
       if (existingId) {
         response = await axiosInstance.patch(`/schedule-check/${existingId}`, {
           ...data,
-          companyId: id
         });
       } else {
         response = await axiosInstance.post(`/schedule-check`, {
           ...data,
-          companyId: id
         });
         if (response.data?.data?._id) {
           setExistingId(response.data.data._id);
@@ -364,7 +361,7 @@ export default function CompanyScheduleCheckPage() {
                 />
 
                 {/* Company Meeting */}
-                <FormField
+                {/* <FormField
                   control={form.control}
                   name="meetingCheckDate"
                   render={({ field }) => (
@@ -383,10 +380,10 @@ export default function CompanyScheduleCheckPage() {
                       <FormMessage />
                     </FormItem>
                   )}
-                />
+                /> */}
 
                 {/* Company Policy */}
-                <FormField
+                {/* <FormField
                   control={form.control}
                   name="policyCheckDate"
                   render={({ field }) => (
@@ -405,10 +402,10 @@ export default function CompanyScheduleCheckPage() {
                       <FormMessage />
                     </FormItem>
                   )}
-                />
+                /> */}
 
                 {/* Health and Safety */}
-                <FormField
+                {/* <FormField
                   control={form.control}
                   name="healthAndSafetyCheckDate"
                   render={({ field }) => (
@@ -427,7 +424,7 @@ export default function CompanyScheduleCheckPage() {
                       <FormMessage />
                     </FormItem>
                   )}
-                />
+                /> */}
 
                 {/* Divider */}
                 <div className="col-span-full my-4 border-t border-gray-100"></div>
@@ -503,7 +500,7 @@ export default function CompanyScheduleCheckPage() {
               <div className="flex justify-end pt-4">
                 <Button
                   type="submit"
-                  disabled={submitting}
+                  disabled={submitting || !canEdit('hr', 'settings')}
                   className="bg-watney px-8 text-white hover:bg-watney/90"
                 >
                   {submitting ? (

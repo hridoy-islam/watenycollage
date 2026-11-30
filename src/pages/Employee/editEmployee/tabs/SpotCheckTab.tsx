@@ -10,7 +10,9 @@ import {
   Eye,
   CheckCircle2,
   Download,
-  Pen
+  Pen,
+  Lock,
+  LockOpen
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import DatePicker from 'react-datepicker';
@@ -41,7 +43,6 @@ import {
 } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
 import { BlinkingDots } from '@/components/shared/blinking-dots';
-import { DATE_FORMAT, DATE_FORMAT_FNS } from '@/lib/date-utils';
 
 // --- Interfaces ---
 
@@ -49,9 +50,12 @@ interface LogEntry {
   _id?: string;
   title: string;
   date: string;
-  document?: string[] | string; // Updated to support array or legacy string
+  document?: string[] | string;
   note?: string;
   updatedBy: string | { firstName: string; lastName: string; name?: string };
+  createdAt?: string;
+  scheduledDate?: string;
+  completionDate?: string;
 }
 
 interface SpotCheckData {
@@ -60,6 +64,7 @@ interface SpotCheckData {
   scheduledDate: string;
   completionDate?: string;
   spotCheckNote?: string;
+  isClosed?: boolean;
   logs?: LogEntry[];
 }
 
@@ -71,7 +76,7 @@ interface UploadedFile {
 // --- Main Component ---
 
 function SpotCheckTab() {
-  const {  eid } = useParams(); // employeeId
+  const { eid } = useParams(); // employeeId
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { user } = useSelector((state: any) => state.auth); // companyId/userId
   const { toast } = useToast();
@@ -89,6 +94,7 @@ function SpotCheckTab() {
   const [completionDate, setCompletionDate] = useState<string | null>(null);
   const [savedNote, setSavedNote] = useState<string>('');
   const [history, setHistory] = useState<LogEntry[]>([]);
+  const [isClosed, setIsClosed] = useState(false);
   
   // Settings & Status
   const [scheduleInterval, setScheduleInterval] = useState<number>(0);
@@ -116,10 +122,15 @@ function SpotCheckTab() {
   const [editLogFiles, setEditLogFiles] = useState<UploadedFile[]>([]);
   const [editLogRemovedUrls, setEditLogRemovedUrls] = useState<string[]>([]);
   const [isEditLogSubmitting, setIsEditLogSubmitting] = useState(false);
+  const [editScheduledDate, setEditScheduledDate] = useState<Date | null>(null);
+  const [editCompletionDate, setEditCompletionDate] = useState<Date | null>(null);
+  const [editNote, setEditNote] = useState('');
   const [showRemoveWarning, setShowRemoveWarning] = useState(false);
   const [pendingRemoveIndex, setPendingRemoveIndex] = useState<{ type: 'existing' | 'new'; index: number } | null>(null);
   const editFileInputRef = useRef<HTMLInputElement>(null);
   const[leaverData,setLeaverData] = useState([]);
+  const [showToggleConfirm, setShowToggleConfirm] = useState(false);
+  const [isToggling, setIsToggling] = useState(false);
 
   const handleViewDocument = (url: string) => {
     setPreviewUrl(url);
@@ -201,9 +212,9 @@ function SpotCheckTab() {
 
     return (
       <div className="flex flex-col items-center justify-center text-center p-8 bg-white rounded-lg shadow-sm border border-gray-200">
-        <FileText className="h-16 w-16 text-gray-400 mb-4" />
-        <h3 className="text-lg font-medium text-gray-900">Preview not available</h3>
-        <p className="text-sm text-gray-500 mt-2 mb-6">
+        <FileText className="h-16 w-16 text-black mb-4" />
+        <h3 className="text-lg font-medium text-black">Preview not available</h3>
+        <p className="text-sm text-black mt-2 mb-6">
           This file format cannot be safely previewed in the browser.
         </p>
         <Button onClick={() => handleForceDownload(previewUrl)} className="bg-watney hover:bg-watney/90 text-white">
@@ -216,6 +227,7 @@ function SpotCheckTab() {
   // --- Fetch Data ---
 
   const fetchSettings = async () => {
+    if (!eid) return;
     try {
       const res = await axiosInstance.get(`/schedule-check`);
       const result = res.data?.data?.result;
@@ -239,6 +251,7 @@ function SpotCheckTab() {
         setScheduledDate(data.scheduledDate);
         setCompletionDate(data.completionDate || null);
         setSavedNote(data.spotCheckNote || ''); 
+        setIsClosed(data.isClosed || false);
         setHistory(data.logs || []);
       } else {
         setSpotCheckId(null);
@@ -254,8 +267,8 @@ function SpotCheckTab() {
   const fetchLeaverData = async () => {
     if (!eid) return;
     try {
-      const leaverData = await axiosInstance.get(`/leaver?userId=${eid}`)
-        setLeaverData(leaverData.data.data.result);
+      const leaverData = await axiosInstance.get(`/leaver?userId=${eid}`);
+      setLeaverData(leaverData.data.data.result);
     } catch (err) {
       console.error('Error fetching Appraisal data:', err);
       toast({
@@ -284,12 +297,12 @@ function SpotCheckTab() {
     }
 
     // 2. Check for "Cycle Active" state.
-    const isCycleOpen = !completionDate || moment(scheduledDate).isAfter(moment(completionDate));
+    // const isCycleOpen = !completionDate || moment(scheduledDate).isAfter(moment(completionDate));
 
-    if (!isCycleOpen) {
-      setComplianceStatus('completed');
-      return;
-    }
+    // if (!isCycleOpen) {
+    //   setComplianceStatus('completed');
+    //   return;
+    // }
 
     // 3. If cycle is open, calculate status based on Today vs Scheduled
     const now = moment().startOf('day');
@@ -299,7 +312,7 @@ function SpotCheckTab() {
     if (now.isAfter(target, 'day')) {
       setComplianceStatus('overdue');
     } 
-    else if (scheduleInterval > 0 && diffDays <= 7 && diffDays >= 0) {
+    else if (diffDays <= 7 && diffDays >= 0) {
       setComplianceStatus('due-soon');
     } 
     else {
@@ -326,7 +339,7 @@ function SpotCheckTab() {
 
   const handleFileSelect = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(event.target.files || []);
-    if (!files.length ) return;
+    if (!files.length || !eid) return;
 
     // Validate all files first
     for (const file of files) {
@@ -385,12 +398,18 @@ function SpotCheckTab() {
 
   // Submit: Schedule (Create or Update Date)
   const submitSchedule = async () => {
-    if (!inputDate ) return;
+    if (!inputDate || !eid) return;
     setIsSubmitting(true);
 
     try {
       const payload = {
-        scheduledDate: moment(inputDate).toISOString(),
+        scheduledDate: new Date(
+          Date.UTC(
+            inputDate!.getFullYear(),
+            inputDate!.getMonth(),
+            inputDate!.getDate()
+          )
+        ).toISOString(),
         updatedBy: user._id,
         note: inputNote,
         document: uploadedFiles.map(f => f.url) // Passed as Array
@@ -423,12 +442,18 @@ function SpotCheckTab() {
   // Submit: Complete
   const submitCompletion = async () => {
     // Requires at least one uploaded document
-    if (!inputDate || uploadedFiles.length === 0 || !spotCheckId) return;
+    if (!inputDate || uploadedFiles.length === 0 || !spotCheckId || !eid) return;
     setIsSubmitting(true);
 
     try {
       await axiosInstance.patch(`/spot-check/${spotCheckId}`, {
-        completionDate: moment(inputDate).toISOString(),
+        completionDate: new Date(
+          Date.UTC(
+            inputDate!.getFullYear(),
+            inputDate!.getMonth(),
+            inputDate!.getDate()
+          )
+        ).toISOString(),
         document: uploadedFiles.map(f => f.url), // Array submission
         note: inputNote,
         updatedBy: user._id
@@ -445,11 +470,57 @@ function SpotCheckTab() {
     }
   };
 
+  const handleToggleClose = async () => {
+    setIsToggling(true);
+    try {
+      let currentSpotCheckId = spotCheckId;
+
+      if (!currentSpotCheckId) {
+        const createRes = await axiosInstance.post('/spot-check', {
+          employeeId: eid,
+          updatedBy: user._id,
+          scheduledDate: null,
+          note: '',
+          isClosed: !isClosed
+        });
+        currentSpotCheckId = createRes.data?.data?._id;
+      } else {
+        await axiosInstance.patch(`/spot-check/${currentSpotCheckId}`, {
+          isClosed: !isClosed,
+          updatedBy: user._id
+        });
+      }
+
+      await fetchSpotCheckData();
+      toast({
+        title: isClosed
+          ? 'Spot Check reopened successfully!'
+          : 'Spot Check closed successfully!',
+        className: 'bg-watney text-white'
+      });
+      setShowToggleConfirm(false);
+    } catch (err: any) {
+      toast({
+        title: err.response?.data?.message || 'Toggle failed.',
+        className: 'bg-destructive text-white'
+      });
+    } finally {
+      setIsToggling(false);
+    }
+  };
+
+  const handleToggleClick = () => {
+    setShowToggleConfirm(true);
+  };
+
   // Log Edit Functions
   const openEditLogModal = (entry: LogEntry) => {
     setEditingLog(entry);
     setEditLogFiles([]);
     setEditLogRemovedUrls([]);
+    setEditScheduledDate(entry.scheduledDate ? new Date(moment.utc(entry.scheduledDate).year(), moment.utc(entry.scheduledDate).month(), moment.utc(entry.scheduledDate).date()) : null);
+    setEditCompletionDate(entry.completionDate ? new Date(moment.utc(entry.completionDate).year(), moment.utc(entry.completionDate).month(), moment.utc(entry.completionDate).date()) : null);
+    setEditNote(entry.note || '');
     setShowEditLogModal(true);
   };
 
@@ -533,7 +604,10 @@ function SpotCheckTab() {
 
     try {
       await axiosInstance.patch(`/spot-check/${spotCheckId}/logs/${editingLog._id}`, {
-        document: finalDocuments
+        document: finalDocuments,
+        scheduledDate: editScheduledDate ? new Date(Date.UTC(editScheduledDate.getFullYear(), editScheduledDate.getMonth(), editScheduledDate.getDate())).toISOString() : null,
+        completionDate: editCompletionDate ? new Date(Date.UTC(editCompletionDate.getFullYear(), editCompletionDate.getMonth(), editCompletionDate.getDate())).toISOString() : null,
+        note: editNote
       });
 
       await fetchSpotCheckData();
@@ -552,6 +626,7 @@ function SpotCheckTab() {
   // Check if we should show "Complete" button
   const showCompleteButton = scheduledDate && (!completionDate || moment(scheduledDate).isAfter(moment(completionDate)));
 
+
   if (isLoading) {
     return (
       <div className="flex h-64 w-full items-center justify-center">
@@ -563,8 +638,8 @@ function SpotCheckTab() {
   // Helper for rendering File Input (Reusable Logic)
   const renderFileInput = (isOptional: boolean = false) => (
     <div className="space-y-3 pt-2">
-      <Label className="text-sm font-medium text-gray-700">
-        Proof Document(s) <span className={isOptional ? "text-gray-400 font-normal" : "text-red-500"}>
+      <Label className="text-sm font-medium text-black">
+        Proof Document(s) <span className={isOptional ? "text-black font-normal" : "text-red-500"}>
           {isOptional ? "(Optional)" : "*"}
         </span>
       </Label>
@@ -617,9 +692,9 @@ function SpotCheckTab() {
           </div>
         ) : (
           <div className="flex flex-col items-center gap-1 text-center">
-            <Upload className="h-6 w-6 text-gray-400" />
-            <span className="text-sm font-medium text-gray-600">Upload Document</span>
-            <span className="text-xs text-gray-400">PDF/Images (Max 20MB each)</span>
+            <Upload className="h-6 w-6 text-black" />
+            <span className="text-sm font-medium text-black">Upload Document</span>
+            <span className="text-xs text-black">PDF/Images (Max 20MB each)</span>
           </div>
         )}
       </div>
@@ -635,29 +710,29 @@ function SpotCheckTab() {
         {/* Left Column: Status & Actions */}
        <div className="lg:col-span-1">
           <div className="h-auto rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-            <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-gray-900">
-              <ClipboardCheck className="h-5 w-5 text-theme" />
+            <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-black">
+              <ClipboardCheck className="h-5 w-5 text-watney" />
               Spot Check Status
             </h2>
 
             <div className="space-y-6">
               {/* 1. Scheduled Date */}
               <div className="space-y-1">
-                <Label className="text-xs font-medium uppercase tracking-wide text-gray-500">
+                <Label className="text-xs font-medium uppercase tracking-wide text-black">
                   Scheduled Date
                 </Label>
-                <div className="text-lg font-semibold text-gray-900">
-                  {scheduledDate ? moment(scheduledDate).format(DATE_FORMAT) : 'Not Set'}
+                <div className="text-lg font-semibold text-black">
+                  {scheduledDate ? moment(scheduledDate).format('DD MMMM YYYY') : 'Not Set'}
                 </div>
               </div>
 
               {/* 2. Active Note Display */}
               {savedNote && (
                 <div className="space-y-1">
-                  <Label className="text-xs font-medium uppercase tracking-wide text-gray-500">
+                  <Label className="text-xs font-medium uppercase tracking-wide text-black">
                     Session Note
                   </Label>
-                  <div className="rounded-md bg-gray-50 p-3 text-sm text-gray-700 border border-gray-100 whitespace-pre-wrap">
+                  <div className="rounded-md bg-gray-50 p-3 text-sm text-black border border-gray-100 whitespace-pre-wrap">
                     {savedNote}
                   </div>
                 </div>
@@ -670,7 +745,7 @@ function SpotCheckTab() {
               {!showCompleteButton && completionDate && (
                 <div className="rounded-md bg-green-50 p-3 text-sm text-green-700 flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 mt-0.5" />
-                  <p>Last check completed on <strong>{moment(completionDate).format(DATE_FORMAT)}</strong></p>
+                  <p>Last check completed on <strong>{moment(completionDate).format('DD MMM YYYY')}</strong></p>
                 </div>
               )}
               
@@ -691,19 +766,47 @@ function SpotCheckTab() {
 
               {/* 6. Action Buttons */}
               <div className="border-t border-gray-100 pt-6 space-y-3">
-                {showCompleteButton ? (
-                   <div className="space-y-3">
-                     <Button onClick={handleOpenComplete} disabled={leaverData.length > 0}  className="w-full bg-green-600 text-white hover:bg-green-700">
-                       <CheckCircle2 className="mr-2 h-4 w-4" />
-                       Complete Check
-                     </Button>
-                   </div>
-                ) : (
-                  <Button onClick={handleOpenSchedule} disabled={leaverData.length > 0} className="w-full bg-watney text-white hover:bg-watney/90">
-                    <CalendarClock className="mr-2 h-4 w-4" />
-                    {scheduledDate ? 'Update Spot Date' : 'Create First Spot Date'}
+                <Button
+                  onClick={handleOpenSchedule}
+                  disabled={leaverData.length > 0 || isClosed}
+                  className="w-full bg-watney text-white hover:bg-watney/90"
+                >
+                  <CalendarClock className="mr-2 h-4 w-4" />
+                  {scheduledDate ? 'Update Spot Date' : 'Create First Spot Date'}
+                </Button>
+
+                {showCompleteButton && (
+                  <Button
+                    onClick={handleOpenComplete}
+                    disabled={leaverData.length > 0 || isClosed}
+                    className="w-full bg-green-600 text-white hover:bg-green-700"
+                  >
+                    <CheckCircle2 className="mr-2 h-4 w-4" />
+                    Complete Check
                   </Button>
                 )}
+
+                <Button
+                  onClick={handleToggleClick}
+                  disabled={leaverData.length > 0}
+                  variant="outline"
+                  className={cn(
+                    'w-full border',
+                    spotCheckId && isClosed
+                      ? 'border-none bg-green-700 text-white hover:bg-green-600'
+                      : spotCheckId && !isClosed
+                        ? 'border-none bg-destructive text-white hover:bg-destructive'
+                        : 'border-none bg-destructive text-white hover:bg-destructive'
+                  )}
+                >
+                  {spotCheckId && isClosed ? (
+                    <><LockOpen className="mr-2 h-4 w-4" /> Open Spot Check</>
+                  ) : spotCheckId && !isClosed ? (
+                    <><Lock className="mr-2 h-4 w-4" /> Close Spot Check</>
+                  ) : (
+                    <><Lock className="mr-2 h-4 w-4" /> Close Spot Check</>
+                  )}
+                </Button>
               </div>
             </div>
           </div>
@@ -712,8 +815,8 @@ function SpotCheckTab() {
         {/* Right Column: History Log */}
         <div className="lg:col-span-2">
           <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-            <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-gray-900">
-              <History className="h-5 w-5 text-theme" />
+            <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-black">
+              <History className="h-5 w-5 text-watney" />
               History Log
             </h2>
 
@@ -731,7 +834,7 @@ function SpotCheckTab() {
                 <TableBody>
                   {history.length === 0 ? (
                     <TableRow>
-                      <TableCell colSpan={5} className="py-8 text-center italic text-gray-500">
+                      <TableCell colSpan={5} className="py-8 text-center italic text-black">
                         No history records found.
                       </TableCell>
                     </TableRow>
@@ -741,7 +844,7 @@ function SpotCheckTab() {
                       .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
                       .map((entry) => (
                         <TableRow key={entry._id || Math.random()} className="hover:bg-gray-50">
-                          <TableCell className="font-medium text-gray-900">
+                          <TableCell className="font-medium text-black">
                             {entry.title || 'Update'}
                           </TableCell>
                           <TableCell>
@@ -751,13 +854,13 @@ function SpotCheckTab() {
                                   ? entry.updatedBy.name || `${entry.updatedBy.firstName ?? ''} ${entry.updatedBy.lastName ?? ''}`.trim()
                                   : 'System'}
                               </span>
-                              <span className="text-xs text-gray-500">
-                                {moment(entry.date).format(DATE_FORMAT)}
+                              <span className="text-xs text-black">
+                                {moment(entry.date).format('DD MMM YYYY')}
                               </span>
                             </div>
                           </TableCell>
                           <TableCell className="max-w-[200px]">
-                            <p className="truncate text-sm text-gray-600" title={entry.note}>
+                            <p className="truncate text-sm text-black" title={entry.note}>
                               {entry.note || '-'}
                             </p>
                           </TableCell>
@@ -788,7 +891,7 @@ function SpotCheckTab() {
                                   Document 
                                 </Button>
                               ) : (
-                                <span className="text-gray-300">-</span>
+                                <span className="text-black">-</span>
                               )}
                             </div>
                           </TableCell>
@@ -815,14 +918,14 @@ function SpotCheckTab() {
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div className="flex flex-col space-y-2">
-              <Label className="text-sm font-medium text-gray-700">
+              <Label className="text-sm font-medium text-black">
                 Scheduled Date <span className="text-red-500">*</span>
               </Label>
               <DatePicker
                 selected={inputDate}
                 onChange={(date) => setInputDate(date)}
-                dateFormat={DATE_FORMAT_FNS}
-                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-theme focus:outline-none focus:ring-2 focus:ring-theme"
+                dateFormat="dd-MM-yyyy"
+                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-watney focus:outline-none focus:ring-2 focus:ring-watney"
                 placeholderText="Select date..."
                 // minDate={new Date()} 
                 showYearDropdown
@@ -832,8 +935,8 @@ function SpotCheckTab() {
             </div>
 
             <div className="space-y-2">
-              <Label className="text-sm font-medium text-gray-700">
-                Note <span className="text-gray-400 font-normal">(Optional)</span>
+              <Label className="text-sm font-medium text-black">
+                Note <span className="text-black font-normal">(Optional)</span>
               </Label>
               <Textarea 
                 placeholder="Add a note about this schedule..." 
@@ -866,14 +969,14 @@ function SpotCheckTab() {
           <div className="space-y-4 py-4">
             
             <div className="flex flex-col space-y-2">
-              <Label className="text-sm font-medium text-gray-700">
+              <Label className="text-sm font-medium text-black">
                 Completion Date <span className="text-red-500">*</span>
               </Label>
               <DatePicker
                 selected={inputDate}
                 onChange={(date) => setInputDate(date)}
-                dateFormat={DATE_FORMAT_FNS}
-                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-theme focus:outline-none focus:ring-2 focus:ring-blue-500"
+                dateFormat="dd-MM-yyyy"
+                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-watney focus:outline-none focus:ring-2 focus:ring-blue-500"
                 placeholderText="Select date..."
                 showMonthDropdown
                 showYearDropdown
@@ -883,8 +986,8 @@ function SpotCheckTab() {
             </div>
 
             <div className="space-y-2">
-              <Label className="text-sm font-medium text-gray-700">
-                Note / Observation <span className="text-gray-400 font-normal">(Optional)</span>
+              <Label className="text-sm font-medium text-black">
+                Note / Observation <span className="text-black font-normal">(Optional)</span>
               </Label>
               <Textarea 
                 placeholder="Enter details about the check..." 
@@ -922,9 +1025,57 @@ function SpotCheckTab() {
           </DialogHeader>
 
           <div className="space-y-6 py-4">
+            {/* Editable Log Dates */}
+            {editingLog && (
+              <div className="grid grid-cols-2 gap-4 rounded-md border border-gray-200 bg-gray-50 p-4">
+                <div className="flex flex-col space-y-1">
+                  <Label className="text-xs font-medium uppercase tracking-wide text-black">Scheduled Date</Label>
+                  <DatePicker
+                    selected={editScheduledDate}
+                    onChange={(date) => setEditScheduledDate(date)}
+                    dateFormat="dd-MM-yyyy"
+                    className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-watney focus:outline-none focus:ring-2 focus:ring-watney"
+                    placeholderText="Select date..."
+                    showYearDropdown
+                    dropdownMode="select"
+                    preventOpenOnFocus
+                  />
+                </div>
+                <div className="flex flex-col space-y-1">
+                  <Label className="text-xs font-medium uppercase tracking-wide text-black">Completion Date</Label>
+                  <DatePicker
+                    selected={editCompletionDate}
+                    onChange={(date) => setEditCompletionDate(date)}
+                    dateFormat="dd-MM-yyyy"
+                    className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-watney focus:outline-none focus:ring-2 focus:ring-watney"
+                    placeholderText="Select date..."
+                    showYearDropdown
+                    dropdownMode="select"
+                    preventOpenOnFocus
+                  />
+                </div>
+              </div>
+            )}
+
+            {/* Editable Note */}
+            {editingLog && (
+              <div className="flex flex-col space-y-1">
+                <Label className="text-sm font-medium text-black">
+                  Note <span className="font-normal text-black">(Optional)</span>
+                </Label>
+                <textarea
+                  value={editNote}
+                  onChange={(e) => setEditNote(e.target.value)}
+                  rows={3}
+                  className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-watney focus:outline-none focus:ring-2 focus:ring-watney"
+                  placeholder="Add a note..."
+                />
+              </div>
+            )}
+
             {/* Existing Documents */}
             <div className="space-y-3">
-              <Label className="text-sm font-medium text-gray-700">Current Documents</Label>
+              <Label className="text-sm font-medium text-black">Current Documents</Label>
               {(() => {
                 const existingDocs = editingLog 
                   ? (Array.isArray(editingLog.document) 
@@ -937,8 +1088,8 @@ function SpotCheckTab() {
                     {existingDocs.map((docUrl, idx) => (
                       <div key={idx} className="flex items-center justify-between rounded-md border border-gray-200 bg-gray-50 p-2">
                         <div className="flex items-center gap-2 overflow-hidden">
-                          <FileText className="h-4 w-4 flex-shrink-0 text-gray-500" />
-                          <span className="truncate text-xs text-gray-700" title={docUrl}>
+                          <FileText className="h-4 w-4 flex-shrink-0 text-black" />
+                          <span className="truncate text-xs text-black" title={docUrl}>
                             {decodeURIComponent(docUrl.split('/').pop()?.split('?')[0] || `Document ${idx + 1}`)}
                           </span>
                         </div>
@@ -954,7 +1105,7 @@ function SpotCheckTab() {
                     ))}
                   </div>
                 ) : (
-                  <p className="text-xs italic text-gray-400">No documents attached.</p>
+                  <p className="text-xs italic text-black">No documents attached.</p>
                 );
               })()}
             </div>
@@ -962,7 +1113,7 @@ function SpotCheckTab() {
             {/* Newly Uploaded Documents */}
             {editLogFiles.length > 0 && (
               <div className="space-y-2">
-                <Label className="text-sm font-medium text-gray-700">New Documents to Add</Label>
+                <Label className="text-sm font-medium text-black">New Documents to Add</Label>
                 <div className="max-h-32 overflow-y-auto pr-1 space-y-2">
                   {editLogFiles.map((file, index) => (
                     <div key={`new-${index}`} className="flex w-full items-center justify-between rounded-md border border-green-200 bg-green-50 p-2">
@@ -1009,9 +1160,9 @@ function SpotCheckTab() {
                   </div>
                 ) : (
                   <div className="flex flex-col items-center gap-1 text-center">
-                    <Upload className="h-5 w-5 text-gray-400" />
-                    <span className="text-sm font-medium text-gray-600">Add Documents</span>
-                    <span className="text-xs text-gray-400">PDF/Images (Max 20MB)</span>
+                    <Upload className="h-5 w-5 text-black" />
+                    <span className="text-sm font-medium text-black">Add Documents</span>
+                    <span className="text-xs text-black">PDF/Images (Max 20MB)</span>
                   </div>
                 )}
               </div>
@@ -1030,6 +1181,51 @@ function SpotCheckTab() {
         </DialogContent>
       </Dialog>
 
+      {/* Close/Open Spot Check Confirmation Dialog */}
+      <Dialog open={showToggleConfirm} onOpenChange={setShowToggleConfirm}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              {isClosed ? (
+                <LockOpen className="h-5 w-5 text-green-600" />
+              ) : (
+                <Lock className="h-5 w-5 text-red-600" />
+              )}
+              {isClosed ? 'Reopen Spot Check?' : 'Close Spot Check?'}
+            </DialogTitle>
+            <DialogDescription className="pt-1 text-sm text-black">
+              {isClosed
+                ? 'This will reopen the spot check and add a log entry for the reopening.'
+                : 'This will close the spot check and add a log entry for the closure.'}
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter className="gap-2 pt-2 sm:justify-end">
+            <Button
+              variant="outline"
+              onClick={() => setShowToggleConfirm(false)}
+              disabled={isToggling}
+            >
+              Cancel
+            </Button>
+            <Button
+              className={
+                isClosed
+                  ? 'bg-green-600 text-white hover:bg-green-700'
+                  : 'bg-red-600 text-white hover:bg-red-700'
+              }
+              onClick={handleToggleClose}
+              disabled={isToggling}
+            >
+              {isToggling
+                ? 'Saving...'
+                : isClosed
+                  ? 'Yes, Reopen'
+                  : 'Yes, Close'}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
       {/* Remove Warning Dialog */}
       <Dialog open={showRemoveWarning} onOpenChange={setShowRemoveWarning}>
         <DialogContent className="sm:max-w-sm">
@@ -1037,8 +1233,8 @@ function SpotCheckTab() {
             <DialogTitle className="flex items-center gap-2 text-red-600">
               <AlertCircle className="h-5 w-5" /> Remove Document?
             </DialogTitle>
-            <DialogDescription className="text-sm text-gray-600 pt-1">
-              This document will be permanently removed and <span className="font-semibold text-gray-800">cannot be retrieved</span> once saved. Are you sure you want to continue?
+            <DialogDescription className="text-sm text-black pt-1">
+              This document will be permanently removed and <span className="font-semibold text-black">cannot be retrieved</span> once saved. Are you sure you want to continue?
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="gap-2 sm:justify-end pt-2">
@@ -1057,8 +1253,8 @@ function SpotCheckTab() {
         <DialogContent className="max-w-4xl h-[85vh] flex flex-col p-0 gap-0 overflow-hidden sm:rounded-xl">
           <div className="flex items-center justify-between border-b px-6 py-4 bg-white z-10">
             <div>
-              <DialogTitle className="text-lg font-semibold text-gray-900">Document Preview</DialogTitle>
-              <DialogDescription className="mt-1 text-xs text-gray-500 truncate max-w-sm">
+              <DialogTitle className="text-lg font-semibold text-black">Document Preview</DialogTitle>
+              <DialogDescription className="mt-1 text-xs text-black truncate max-w-sm">
                 {previewUrl?.split('/').pop()?.split('?')[0] || 'Unknown Document'}
               </DialogDescription>
             </div>

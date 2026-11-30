@@ -7,8 +7,8 @@ import { Loader2, FileText, Globe } from 'lucide-react';
 
 const SectionHeader = ({ icon: Icon, title }: { icon: any, title: string }) => (
   <div className="flex items-center gap-2 border-b border-gray-200 bg-gray-50/80 px-4 py-3">
-    <Icon className="h-4 w-4 text-theme" />
-    <h3 className="text-sm font-bold uppercase tracking-wide text-gray-700">
+    <Icon className="h-4 w-4 text-watney" />
+    <h3 className="text-sm font-bold uppercase tracking-wide text-black">
       {title}
     </h3>
   </div>
@@ -27,12 +27,12 @@ const FormRow = ({ label, children, className = '', required, isSaving }: FormRo
     {/* Label Column */}
     <div className="flex items-center justify-between bg-gray-50/30 px-4 py-3 sm:w-1/3 lg:w-2/5 xl:w-1/3">
       <div className="flex items-center">
-        <span className="text-sm font-medium text-gray-600 transition-colors group-hover:text-gray-900">
+        <span className="text-sm font-medium text-black transition-colors group-hover:text-black">
           {label}
         </span>
         {required && <span className="ml-1 text-red-500">*</span>}
       </div>
-      {isSaving && <Loader2 className="h-3.5 w-3.5 animate-spin text-theme" />}
+      {isSaving && <Loader2 className="h-3.5 w-3.5 animate-spin text-watney" />}
     </div>
     {/* Input Column */}
     <div className="flex items-center bg-white px-4 py-2 sm:w-2/3 lg:w-3/5 xl:w-2/3">
@@ -81,18 +81,10 @@ const IdentificationTab: React.FC<IdentificationTabProps> = ({
               />
             </FormRow>
 
-            <FormRow 
-              label="NHS Number" 
-              isSaving={isFieldSaving['nhsNumber']}
-            >
-              <EditableField
-                id="nhsNumber"
-                label=""
-                value={formData.nhsNumber}
-                onUpdate={(value) => onUpdate('nhsNumber', value)}
-                isSaving={isFieldSaving['nhsNumber']}
-              />
-            </FormRow>
+            {/*
+              The career application asks for a National Insurance number but
+              never an NHS number, so this field has nothing behind it.
+            */}
           </div>
         </div>
 

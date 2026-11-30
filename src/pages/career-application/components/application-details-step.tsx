@@ -98,7 +98,7 @@ const applicationDetailsSchema = z
       invalid_type_error: 'Please select if you own a car'
     }),
     travelAreas: z.string().min(1, { message: 'Please specify travel areas' }),
-    solelyForEverycare: z.boolean({
+    solelyForCareSquare: z.boolean({
       required_error: 'Please select if you will work solely for Care Square',
       invalid_type_error: 'Please select if you will work solely for Care Square'
     }),
@@ -130,7 +130,7 @@ const applicationDetailsSchema = z
       }
     }
 
-    if (data.solelyForEverycare === false && !data.otherEmployers) {
+    if (data.solelyForCareSquare === false && !data.otherEmployers) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         message: 'Please provide other employer(s)',
@@ -189,7 +189,7 @@ export function ApplicationDetailsStep({
   licenseNumber: '',
   carOwner: undefined as any,
   travelAreas: '',
-  solelyForEverycare: undefined as any,
+  solelyForCareSquare: undefined as any,
   otherEmployers: '',
   professionalBody: undefined as any,
   professionalBodyDetails: ''
@@ -539,7 +539,7 @@ useEffect(() => {
               {/* Solely for Care Square */}
               <FormField
                 control={form.control}
-                name="solelyForEverycare"
+                name="solelyForCareSquare"
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
@@ -576,7 +576,7 @@ useEffect(() => {
               />
 
               {/* Other Employers */}
-              {form.watch('solelyForEverycare') === false && (
+              {form.watch('solelyForCareSquare') === false && (
                 <FormField
                   control={form.control}
                   name="otherEmployers"

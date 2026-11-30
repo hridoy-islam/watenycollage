@@ -7,7 +7,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { countries, nationalities } from "@/types";
-import { useSelector } from "react-redux";
 import { ImageUploader } from "../components/userImage-uploader";
 import { formatDate } from '@/lib/date-utils';
 
@@ -30,7 +29,6 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
 }) => {
   const [localData, setLocalData] = useState(userData);
   const [uploadOpen, setUploadOpen] = useState(false);
-  const { user } = useSelector((state: any) => state.auth);
 
   useEffect(() => {
     setLocalData(userData);
@@ -77,7 +75,11 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
     value: string
   ) => options.find((opt) => opt.value === value);
 
-  const handleUploadComplete = () => {
+  const handleUploadComplete = (res: any) => {
+    const fileUrl = res?.data?.fileUrl;
+    if (fileUrl) {
+      setLocalData((prev) => ({ ...prev, image: fileUrl }));
+    }
     setUploadOpen(false);
     refreshData?.();
   };
@@ -418,7 +420,7 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
           open={uploadOpen}
           onOpenChange={setUploadOpen}
           onUploadComplete={handleUploadComplete}
-          entityId={user?._id}
+          entityId={userData?._id}
         />
       </div>
     </TabSection>

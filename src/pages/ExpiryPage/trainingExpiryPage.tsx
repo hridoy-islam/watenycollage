@@ -1,8 +1,7 @@
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import {
   ArrowLeft,
-  GraduationCap, // Icon for Training context
-  AlertCircle
+  GraduationCap
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -16,10 +15,9 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { BlinkingDots } from '@/components/shared/blinking-dots';
 import axiosInstance from '@/lib/axios';
-import { useNavigate, useParams } from 'react-router-dom';
-import { useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 import moment from '@/lib/moment-setup';
-import { DATE_FORMAT } from '@/lib/date-utils';
+import { useEmployeeAccess } from '@/routes/hooks/use-employee-access';
 
 // --- Interfaces ---
 
@@ -43,21 +41,18 @@ interface TrainingComplianceRow {
 
 const TrainingExpiryPage = () => {
   const navigate = useNavigate();
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const { user } = useSelector((state: any) => state.auth);
-  const {id} = useParams()
+  const { canEdit } = useEmployeeAccess();
   const [loading, setLoading] = useState(true);
   const [records, setRecords] = useState<TrainingComplianceRow[]>([]);
 
   // --- 1. Fetch Training Status ---
   const fetchTrainingStatus = async () => {
-    const companyId = id || user?.company;
-    if (!companyId) return;
-
+    
+    
     setLoading(true);
     try {
       const response = await axiosInstance.get(
-        `/schedule-status/${companyId}/training`
+        `/schedule-status/training`
       );
 
       // The backend returns a list of EmployeeTraining documents that are non-compliant
@@ -73,7 +68,7 @@ const TrainingExpiryPage = () => {
   useEffect(() => {
     fetchTrainingStatus();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user]);
+  }, []);
 
   // --- 2. Helpers ---
   
@@ -91,14 +86,14 @@ const TrainingExpiryPage = () => {
 
   const formatDate = (dateString: string | null) => {
     if (!dateString) return 'N/A';
-    return moment(dateString).format(DATE_FORMAT);
+    return moment(dateString).format('DD MMM YYYY');
   };
 
   // --- 3. Handlers ---
 
   const handleNavigateToEmployee = (employeeId: string) => {
     // Navigate to employee profile with the 'training' tab active
-    navigate(`/company/${id}/employee/${employeeId}`, {
+    navigate(`/dashboard/hr/employee/${employeeId}`, {
       state: { activeTab: 'training' }
     });
   };
@@ -107,14 +102,14 @@ const TrainingExpiryPage = () => {
     <div className="">
       <div className="space-y-3">
         {/* Header */}
-        <div className="space-y-3 rounded-xl bg-white p-4 shadow-lg">
+        <div className="space-y-3 rounded-xl border border-gray-200 bg-white p-4 shadow-lg">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
               <div className="rounded-lg bg-rose-100 p-2">
                 <GraduationCap className="h-6 w-6 text-rose-700" />
               </div>
               <div>
-                <h1 className="text-2xl font-bold text-gray-900">
+                <h1 className="text-2xl font-bold text-black">
                   Training Compliance
                 </h1>
               </div>
@@ -155,7 +150,7 @@ const TrainingExpiryPage = () => {
                     <TableRow>
                       <TableCell
                         colSpan={5}
-                        className="py-8 text-center text-gray-500"
+                        className="py-8 text-center text-black"
                       >
                         All employee trainings are compliant.
                       </TableCell>
@@ -169,36 +164,38 @@ const TrainingExpiryPage = () => {
                       >
                         <TableCell>
                           <div className="flex flex-col">
-                            <span className="font-medium text-gray-900">
+                            <span className="font-medium text-black">
                               {record.employeeId.firstName} {record.employeeId.lastName}
                             </span>
-                            <span className="text-sm text-gray-500">
+                            <span className="text-sm text-black">
                               {record.employeeId.email}
                             </span>
                           </div>
                         </TableCell>
                         <TableCell>
-                          <span className="font-medium text-gray-700">
+                          <span className="font-medium text-black">
                             {record.trainingId?.name || 'Unknown Training'}
                           </span>
                         </TableCell>
-                        <TableCell className="font-medium text-gray-600">
+                        <TableCell className="font-medium text-black">
                            {formatDate(record.expireDate)}
                         </TableCell>
                         <TableCell>
                           {getStatusBadge(record.expireDate)}
                         </TableCell>
                         <TableCell className="text-right">
-                          <Button
-                            size="sm"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              handleNavigateToEmployee(record.employeeId._id);
-                            }}
-                            className="bg-watney hover:bg-watney/90 text-white"
-                          >
-                            Update
-                          </Button>
+                          {canEdit('hr', 'training') && (
+                            <Button
+                              size="sm"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleNavigateToEmployee(record.employeeId._id);
+                              }}
+                              className="bg-watney hover:bg-watney/90 text-white"
+                            >
+                              Update
+                            </Button>
+                          )}
                         </TableCell>
                       </TableRow>
                     ))

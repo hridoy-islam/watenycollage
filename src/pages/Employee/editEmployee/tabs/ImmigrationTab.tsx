@@ -29,7 +29,6 @@ import {
 } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
 import { BlinkingDots } from '@/components/shared/blinking-dots';
-import { DATE_FORMAT, DATE_FORMAT_FNS } from '@/lib/date-utils';
 
 // Interfaces based on the provided Mongoose model
 interface HistoryEntry {
@@ -181,9 +180,9 @@ function ImmigrationTab() {
 
     return (
       <div className="flex flex-col items-center justify-center text-center p-8 bg-white rounded-lg shadow-sm border border-gray-200">
-        <FileText className="h-16 w-16 text-gray-400 mb-4" />
-        <h3 className="text-lg font-medium text-gray-900">Preview not available</h3>
-        <p className="text-sm text-gray-500 mt-2 mb-6">
+        <FileText className="h-16 w-16 text-black mb-4" />
+        <h3 className="text-lg font-medium text-black">Preview not available</h3>
+        <p className="text-sm text-black mt-2 mb-6">
           This file format cannot be safely previewed in the browser.
         </p>
         <Button onClick={() => handleForceDownload(previewUrl)} className="bg-watney hover:bg-watney/90 text-white">
@@ -193,12 +192,13 @@ function ImmigrationTab() {
     );
   };
 
-   // 1. Fetch Schedule Settings (Get Immigration Interval)
-   const fetchScheduleSettings = async () => {
-     try {
-       const res = await axiosInstance.get(
-         `/schedule-check`
-       );
+  // 1. Fetch Schedule Settings (Get Immigration Interval)
+  const fetchScheduleSettings = async () => {
+    if (!eid) return;
+    try {
+      const res = await axiosInstance.get(
+        `/schedule-check`
+      );
       const result = res.data?.data?.result;
       if (result && result.length > 0) {
         setCheckInterval(result[0].immigrationCheckDate || 30);
@@ -271,7 +271,7 @@ function ImmigrationTab() {
     const loadData = async () => {
       setIsLoading(true);
       await Promise.all([
-        fetchScheduleSettings(),
+        fetchScheduleSettings(), 
         fetchImmigrationData(),
         fetchUserData(),
         fetchLeaverData()
@@ -422,7 +422,7 @@ function ImmigrationTab() {
     switch (complianceStatus) {
       case 'no-check-required':
         return (
-          <Badge className="bg-gray-100 text-gray-800 hover:bg-gray-100 px-3 py-1">
+          <Badge className="bg-gray-100 text-black hover:bg-gray-100 px-3 py-1">
             No Check Required
           </Badge>
         );
@@ -452,7 +452,7 @@ function ImmigrationTab() {
   // File Upload Logic (Multiple Files)
   const handleFileSelect = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(event.target.files || []);
-    if (!files.length || !id) return;
+    if (!files.length || !eid) return;
 
     const validTypes = ['application/pdf', 'image/jpeg', 'image/png'];
     
@@ -503,7 +503,7 @@ function ImmigrationTab() {
 
   // Submit Logic
   const handleSubmitUpdate = async () => {
-    if (!id || uploadedFiles.length === 0 || !newCheckDate) return;
+    if (!eid || uploadedFiles.length === 0 || !newCheckDate) return;
 
     setIsSubmitting(true);
 
@@ -560,22 +560,22 @@ nextCheckDate: new Date(
         {/* Left Column: Status & Action */}
         <div className="lg:col-span-1">
           <div className="h-auto rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-            <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-gray-900">
-              <Calendar className="h-5 w-5 text-theme" />
+            <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-black">
+              <Calendar className="h-5 w-5 text-watney" />
               Immigration Status
             </h2>
 
             <div className="space-y-8">
               {/* Status Display */}
               <div className="space-y-2">
-                <Label className="text-sm font-medium uppercase tracking-wide text-gray-500">
+                <Label className="text-sm font-medium uppercase tracking-wide text-black">
                   Next Check Date
                 </Label>
-                <div className="text-2xl font-bold text-gray-900">
+                <div className="text-2xl font-bold text-black">
                   {userData?.noRtwCheck  || leaverData.length > 0
                     ? 'N/A' 
                     : currentCheckDate
-                    ? moment(currentCheckDate).format(DATE_FORMAT)
+                    ? moment(currentCheckDate).format('DD MMMM YYYY')
                     : 'Not Set'}
                 </div>
 
@@ -604,8 +604,8 @@ nextCheckDate: new Date(
         {/* Right Column: History Log & Documents */}
         <div className="lg:col-span-2">
           <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-            <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-gray-900">
-              <History className="h-5 w-5 text-theme" />
+            <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-black">
+              <History className="h-5 w-5 text-watney" />
               History Log
             </h2>
 
@@ -623,7 +623,7 @@ nextCheckDate: new Date(
                     <TableRow>
                       <TableCell
                         colSpan={3}
-                        className="py-8 text-center italic text-gray-500"
+                        className="py-8 text-center italic text-black"
                       >
                         No history records found.
                       </TableCell>
@@ -638,7 +638,7 @@ nextCheckDate: new Date(
                       )
                       .map((entry) => (
                         <TableRow key={entry._id} className="hover:bg-gray-50">
-                          <TableCell className="font-medium text-gray-900">
+                          <TableCell className="font-medium text-black">
                             {entry.title || 'Update'}
                           </TableCell>
 
@@ -653,7 +653,7 @@ nextCheckDate: new Date(
                                     : 'System'}
                                 </span>
                                 <span className="text-xs ">
-                                  {moment(entry.date).format(DATE_FORMAT)}
+                                  {moment(entry.date).format('DD MMM YYYY')}
                                 </span>
                               </div>
                             </div>
@@ -689,7 +689,7 @@ nextCheckDate: new Date(
                                   Document 
                                 </Button>
                               ) : (
-                                <span className="text-gray-300">-</span>
+                                <span className="text-black">-</span>
                               )}
                               </div>
                                 <Button className="border border-solid border-black bg-black text-white hover:bg-black/90 hover:text-white"
@@ -727,7 +727,7 @@ nextCheckDate: new Date(
                 <p>
                   Current check expires on{' '}
                   <span className="font-semibold">
-                    {moment(currentCheckDate).format(DATE_FORMAT)}
+                    {moment(currentCheckDate).format('DD MMM YYYY')}
                   </span>
                   .
                 </p>
@@ -736,13 +736,13 @@ nextCheckDate: new Date(
 
             {/* Date Input */}
             <div className="flex flex-col space-y-2">
-              <Label className="text-sm font-medium text-gray-700">
+              <Label className="text-sm font-medium text-black">
                 New Next Check Date (DD-MM-YYYY)<span className="text-red-500">*</span>
               </Label>
               <DatePicker
                 selected={newCheckDate}
                 onChange={(date) => setNewCheckDate(date)}
-                dateFormat={DATE_FORMAT_FNS}
+                dateFormat="dd-MM-yyyy"
                 className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 placeholderText="Select date..."
                 showMonthDropdown
@@ -767,7 +767,7 @@ nextCheckDate: new Date(
 
             {/* Document Upload */}
             <div className="space-y-3 pt-2">
-              <Label className="text-sm font-medium text-gray-700">
+              <Label className="text-sm font-medium text-black">
                 Supporting Document(s) <span className="text-red-500">*</span>
               </Label>
 
@@ -820,11 +820,11 @@ nextCheckDate: new Date(
                   </div>
                 ) : (
                   <div className="flex flex-col items-center gap-1 text-center">
-                    <Upload className="h-6 w-6 text-gray-400" />
-                    <span className="text-sm font-medium text-gray-600">
+                    <Upload className="h-6 w-6 text-black" />
+                    <span className="text-sm font-medium text-black">
                       Upload Proof
                     </span>
-                    <span className="text-xs text-gray-400">PDF/Images (Max 20MB each)</span>
+                    <span className="text-xs text-black">PDF/Images (Max 20MB each)</span>
                   </div>
                 )}
               </div>
@@ -869,7 +869,7 @@ nextCheckDate: new Date(
           <div className="space-y-5 py-4">
             {/* Existing Documents */}
             <div className="space-y-2">
-              <Label className="text-sm font-medium text-gray-700">Current Documents</Label>
+              <Label className="text-sm font-medium text-black">Current Documents</Label>
               {(() => {
                 const existingDocs = Array.isArray(editingLog?.document)
                   ? editingLog!.document
@@ -882,8 +882,8 @@ nextCheckDate: new Date(
                     {existingDocs.map((docUrl, idx) => (
                       <div key={idx} className="flex items-center justify-between rounded-md border border-gray-200 bg-gray-50 p-2">
                         <div className="flex items-center gap-2 overflow-hidden">
-                          <FileText className="h-4 w-4 flex-shrink-0 text-gray-500" />
-                          <span className="truncate text-xs text-gray-700" title={docUrl}>
+                          <FileText className="h-4 w-4 flex-shrink-0 text-black" />
+                          <span className="truncate text-xs text-black" title={docUrl}>
                             {decodeURIComponent(docUrl.split('/').pop()?.split('?')[0] || `Document ${idx + 1}`)}
                           </span>
                         </div>
@@ -899,7 +899,7 @@ nextCheckDate: new Date(
                     ))}
                   </div>
                 ) : (
-                  <p className="text-xs italic text-gray-400">No documents attached.</p>
+                  <p className="text-xs italic text-black">No documents attached.</p>
                 );
               })()}
             </div>
@@ -907,7 +907,7 @@ nextCheckDate: new Date(
             {/* Newly Uploaded Documents */}
             {editLogFiles.length > 0 && (
               <div className="space-y-2">
-                <Label className="text-sm font-medium text-gray-700">New Documents</Label>
+                <Label className="text-sm font-medium text-black">New Documents</Label>
                 <div className="space-y-2">
                   {editLogFiles.map((file, idx) => (
                     <div key={idx} className="flex items-center justify-between rounded-md border border-green-200 bg-green-50 p-2">
@@ -946,9 +946,9 @@ nextCheckDate: new Date(
                 </div>
               ) : (
                 <div className="flex flex-col items-center gap-1 text-center">
-                  <Upload className="h-6 w-6 text-gray-400" />
-                  <span className="text-sm font-medium text-gray-600">Add Documents</span>
-                  <span className="text-xs text-gray-400">PDF/Images (Max 20MB each)</span>
+                  <Upload className="h-6 w-6 text-black" />
+                  <span className="text-sm font-medium text-black">Add Documents</span>
+                  <span className="text-xs text-black">PDF/Images (Max 20MB each)</span>
                 </div>
               )}
             </div>
@@ -974,8 +974,8 @@ nextCheckDate: new Date(
             <DialogTitle className="flex items-center gap-2 text-red-600">
               <AlertCircle className="h-5 w-5" /> Remove Document?
             </DialogTitle>
-            <DialogDescription className="text-sm text-gray-600 pt-1">
-              This document will be permanently removed and <span className="font-semibold text-gray-800">cannot be retrieved</span> once saved. Are you sure you want to continue?
+            <DialogDescription className="text-sm text-black pt-1">
+              This document will be permanently removed and <span className="font-semibold text-black">cannot be retrieved</span> once saved. Are you sure you want to continue?
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="gap-2 sm:justify-end pt-2">
@@ -994,8 +994,8 @@ nextCheckDate: new Date(
         <DialogContent className="max-w-4xl h-[85vh] flex flex-col p-0 gap-0 overflow-hidden sm:rounded-xl">
           <div className="flex items-center justify-between border-b px-6 py-4 bg-white z-10">
             <div>
-              <DialogTitle className="text-lg font-semibold text-gray-900">Document Preview</DialogTitle>
-              <DialogDescription className="mt-1 text-xs text-gray-500 truncate max-w-sm">
+              <DialogTitle className="text-lg font-semibold text-black">Document Preview</DialogTitle>
+              <DialogDescription className="mt-1 text-xs text-black truncate max-w-sm">
                 {previewUrl?.split('/').pop()?.split('?')[0] || 'Unknown Document'}
               </DialogDescription>
             </div>

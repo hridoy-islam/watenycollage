@@ -39,7 +39,6 @@ import {
 } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
 import { BlinkingDots } from '@/components/shared/blinking-dots';
-import { DATE_FORMAT, DATE_FORMAT_FNS } from '@/lib/date-utils';
 
 interface HistoryEntry {
   _id: string;
@@ -203,11 +202,11 @@ function VisaTab() {
 
     return (
       <div className="flex flex-col items-center justify-center rounded-lg border border-gray-200 bg-white p-8 text-center shadow-sm">
-        <FileText className="mb-4 h-16 w-16 text-gray-400" />
-        <h3 className="text-lg font-medium text-gray-900">
+        <FileText className="mb-4 h-16 w-16 text-black" />
+        <h3 className="text-lg font-medium text-black">
           Preview not available
         </h3>
-        <p className="mb-6 mt-2 text-sm text-gray-500">
+        <p className="mb-6 mt-2 text-sm text-black">
           This file format cannot be safely previewed in the browser.
         </p>
         <Button
@@ -222,6 +221,7 @@ function VisaTab() {
 
   // 1. Fetch Schedule Settings (Visa Interval)
   const fetchScheduleSettings = async () => {
+    if (!eid) return;
     try {
       const res = await axiosInstance.get(`/schedule-check`);
       const result = res.data?.data?.result;
@@ -333,7 +333,7 @@ function VisaTab() {
     event: React.ChangeEvent<HTMLInputElement>
   ) => {
     const files = Array.from(event.target.files || []);
-    if (!files.length ) return;
+    if (!files.length || !eid) return;
 
     // Validate all files first
     for (const file of files) {
@@ -390,7 +390,7 @@ function VisaTab() {
 
   // Submit Logic
   const handleSubmitUpdate = async () => {
-    if ( uploadedFiles.length === 0 || !newExpiryDate || !newStartDate)
+    if (!eid || uploadedFiles.length === 0 || !newExpiryDate || !newStartDate)
       return;
 
     setIsSubmitting(true);
@@ -566,35 +566,35 @@ function VisaTab() {
         {/* Left Column: Status & Action */}
         <div className="lg:col-span-1">
           <div className="h-auto rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-            <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-gray-900">
-              <Calendar className="h-5 w-5 text-theme" />
+            <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-black">
+              <Calendar className="h-5 w-5 text-watney" />
               Visa Status
             </h2>
 
             <div className="space-y-6">
               <div className="space-y-4">
                 <div>
-                  <Label className="text-sm font-medium uppercase tracking-wide text-gray-500">
+                  <Label className="text-sm font-medium uppercase tracking-wide text-black">
                     Visa Start Date
                   </Label>
-                  <div className="text-lg font-semibold text-gray-900">
+                  <div className="text-lg font-semibold text-black">
                     {userData?.noRtwCheck || leaverData.length > 0
                       ? 'N/A'
                       : currentStartDate
-                        ? moment(currentStartDate).format(DATE_FORMAT)
+                        ? moment(currentStartDate).format('DD MMMM YYYY')
                         : 'Not Set'}
                   </div>
                 </div>
 
                 <div>
-                  <Label className="text-sm font-medium uppercase tracking-wide text-gray-500">
+                  <Label className="text-sm font-medium uppercase tracking-wide text-black">
                     Visa Expiry Date
                   </Label>
-                  <div className="text-lg font-semibold text-gray-900">
+                  <div className="text-lg font-semibold text-black">
                     {userData?.noRtwCheck || leaverData.length > 0
                       ? 'N/A'
                       : currentExpiryDate
-                        ? moment(currentExpiryDate).format(DATE_FORMAT)
+                        ? moment(currentExpiryDate).format('DD MMMM YYYY')
                         : 'Not Set'}
                   </div>
                 </div>
@@ -605,7 +605,7 @@ function VisaTab() {
                       className={cn(
                         'px-3 py-1 text-sm',
                         complianceStatus === 'no-check-required' &&
-                          'bg-gray-100 text-gray-800 hover:bg-gray-100',
+                          'bg-gray-100 text-black hover:bg-gray-100',
                         complianceStatus === 'active' &&
                           'bg-green-100 text-green-800 hover:bg-green-100',
                         complianceStatus === 'expiring-soon' &&
@@ -644,7 +644,7 @@ function VisaTab() {
                       : 'Add Visa Details'}
                 </Button>
                 {visaCheckInterval > 0 && !userData?.noRtwCheck && (
-                  <p className="mt-3 text-center text-xs text-gray-500">
+                  <p className="mt-3 text-center text-xs text-black">
                     Policy: Alert if expiring within {visaCheckInterval} days
                   </p>
                 )}
@@ -656,8 +656,8 @@ function VisaTab() {
         {/* Right Column: History Log & Documents */}
         <div className="lg:col-span-2">
           <div className=" rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-            <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-gray-900">
-              <History className="h-5 w-5 text-theme" />
+            <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-black">
+              <History className="h-5 w-5 text-watney" />
               History Log
             </h2>
 
@@ -676,7 +676,7 @@ function VisaTab() {
                     <TableRow>
                       <TableCell
                         colSpan={4}
-                        className="py-8 text-center italic text-gray-500"
+                        className="py-8 text-center italic text-black"
                       >
                         No history records found.
                       </TableCell>
@@ -691,7 +691,7 @@ function VisaTab() {
                       )
                       .map((entry) => (
                         <TableRow key={entry._id} className="hover:bg-gray-50">
-                          <TableCell className="font-medium text-gray-900">
+                          <TableCell className="font-medium text-black">
                             {entry.title || 'Update'}
                           </TableCell>
 
@@ -706,7 +706,7 @@ function VisaTab() {
                                     : 'System'}
                                 </span>
                                 <span className="text-xs ">
-                                  {moment(entry.date).format(DATE_FORMAT)}
+                                  {moment(entry.date).format('DD MMM YYYY')}
                                 </span>
                               </div>
                             </div>
@@ -743,7 +743,7 @@ function VisaTab() {
                                   Document
                                 </Button>
                               ) : (
-                                <span className="text-gray-300">-</span>
+                                <span className="text-black">-</span>
                               )}
                             </div>
                           </TableCell>
@@ -776,13 +776,13 @@ function VisaTab() {
           <div className="space-y-6 py-4">
             {/* Start Date Input */}
             <div className="flex flex-col space-y-2">
-              <Label className="text-sm font-medium text-gray-700">
+              <Label className="text-sm font-medium text-black">
                 New Visa Start Date (DD-MM-YYYY)<span className="text-red-500">*</span>
               </Label>
               <DatePicker
                 selected={newStartDate}
                 onChange={(date) => setNewStartDate(date)}
-                dateFormat={DATE_FORMAT_FNS}
+                dateFormat="dd-MM-yyyy"
                 className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 placeholderText="Select start date..."
                 showMonthDropdown
@@ -801,22 +801,22 @@ function VisaTab() {
   }}
               />
               {currentExpiryDate && (
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-black">
                   Must be on or after{' '}
-                  {moment(currentExpiryDate).format(DATE_FORMAT)}
+                  {moment(currentExpiryDate).format('DD MMM YYYY')}
                 </p>
               )}
             </div>
 
             {/* Expiry Date Input */}
             <div className="flex flex-col space-y-2">
-              <Label className="text-sm font-medium text-gray-700">
+              <Label className="text-sm font-medium text-black">
                 New Visa Expiry Date (DD-MM-YYYY) <span className="text-red-500">*</span>
               </Label>
               <DatePicker
                 selected={newExpiryDate}
                 onChange={(date) => setNewExpiryDate(date)}
-                dateFormat={DATE_FORMAT_FNS}
+                dateFormat="dd-MM-yyyy"
                 className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 placeholderText="Select expiry date..."
                 showMonthDropdown
@@ -836,7 +836,7 @@ function VisaTab() {
 
             {/* Document Upload */}
             <div className="space-y-3">
-              <Label className="text-sm font-medium text-gray-700">
+              <Label className="text-sm font-medium text-black">
                 Supporting Documents <span className="text-red-500">*</span>
               </Label>
 
@@ -895,11 +895,11 @@ function VisaTab() {
                   </div>
                 ) : (
                   <div className="flex flex-col items-center gap-1 text-center">
-                    <Upload className="h-6 w-6 text-gray-400" />
-                    <span className="text-sm font-medium text-gray-600">
+                    <Upload className="h-6 w-6 text-black" />
+                    <span className="text-sm font-medium text-black">
                       Upload Proof
                     </span>
-                    <span className="text-xs text-gray-400">
+                    <span className="text-xs text-black">
                       PDF/Images (Max 20MB each)
                     </span>
                   </div>
@@ -949,7 +949,7 @@ function VisaTab() {
           <div className="space-y-6 py-4">
             {/* Existing Documents */}
             <div className="space-y-3">
-              <Label className="text-sm font-medium text-gray-700">
+              <Label className="text-sm font-medium text-black">
                 Existing Documents
               </Label>
               {(() => {
@@ -967,9 +967,9 @@ function VisaTab() {
                         className="flex items-center justify-between rounded-md border border-gray-200 bg-gray-50 p-2"
                       >
                         <div className="flex items-center gap-2 overflow-hidden">
-                          <FileText className="h-4 w-4 flex-shrink-0 text-gray-500" />
+                          <FileText className="h-4 w-4 flex-shrink-0 text-black" />
                           <span
-                            className="truncate text-xs text-gray-700"
+                            className="truncate text-xs text-black"
                             title={docUrl}
                           >
                             {decodeURIComponent(
@@ -1002,7 +1002,7 @@ function VisaTab() {
                     ))}
                   </div>
                 ) : (
-                  <p className="text-xs italic text-gray-400">
+                  <p className="text-xs italic text-black">
                     No documents attached.
                   </p>
                 );
@@ -1012,7 +1012,7 @@ function VisaTab() {
             {/* Newly Uploaded Documents */}
             {editLogFiles.length > 0 && (
               <div className="space-y-2">
-                <Label className="text-sm font-medium text-gray-700">
+                <Label className="text-sm font-medium text-black">
                   New Documents to Add
                 </Label>
                 <div className="max-h-32 space-y-2 overflow-y-auto pr-1">
@@ -1069,11 +1069,11 @@ function VisaTab() {
                   </div>
                 ) : (
                   <div className="flex flex-col items-center gap-1 text-center">
-                    <Upload className="h-5 w-5 text-gray-400" />
-                    <span className="text-sm font-medium text-gray-600">
+                    <Upload className="h-5 w-5 text-black" />
+                    <span className="text-sm font-medium text-black">
                       Add Documents
                     </span>
-                    <span className="text-xs text-gray-400">
+                    <span className="text-xs text-black">
                       PDF/Images (Max 20MB)
                     </span>
                   </div>
@@ -1111,9 +1111,9 @@ function VisaTab() {
             <DialogTitle className="flex items-center gap-2 text-red-600">
               <AlertCircle className="h-5 w-5" /> Remove Document?
             </DialogTitle>
-            <DialogDescription className="pt-1 text-sm text-gray-600">
+            <DialogDescription className="pt-1 text-sm text-black">
               This document will be permanently removed and{' '}
-              <span className="font-semibold text-gray-800">
+              <span className="font-semibold text-black">
                 cannot be retrieved
               </span>{' '}
               once saved. Are you sure you want to continue?
@@ -1141,10 +1141,10 @@ function VisaTab() {
         <DialogContent className="flex h-[85vh] max-w-4xl flex-col gap-0 overflow-hidden p-0 sm:rounded-xl">
           <div className="z-10 flex items-center justify-between border-b bg-white px-6 py-4">
             <div>
-              <DialogTitle className="text-lg font-semibold text-gray-900">
+              <DialogTitle className="text-lg font-semibold text-black">
                 Document Preview
               </DialogTitle>
-              <DialogDescription className="mt-1 max-w-sm truncate text-xs text-gray-500">
+              <DialogDescription className="mt-1 max-w-sm truncate text-xs text-black">
                 {previewUrl?.split('/').pop()?.split('?')[0] ||
                   'Unknown Document'}
               </DialogDescription>
