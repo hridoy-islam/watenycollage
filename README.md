@@ -14,7 +14,7 @@ This repository contains multiple branches for different organizations and manag
 
 | Branch       | System                                                |
 | ------------ | ----------------------------------------------------- |
-| `main`       | **Watney College Student and Teacher Management System**          |
+| `main`       | **Watney College Dubai Student and Teacher Management System**          |
 | `cyberpeers` | **Cyberpeers Recruitment & Employee Management System**             |
 | `caresquare` | **CareSquare Recruitment & Employee Management System**             |
 | `everycare`  | **EveryCare Recruitment & Employee Management System**              |

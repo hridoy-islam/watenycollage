@@ -157,7 +157,7 @@ const ApplicationFormPDF: React.FC<Props> = ({ formData }) => {
 
   const HeaderLogo = () => (
     <View style={{ marginBottom: 10 }}>
-      <Text style={styles.header}>WATNEY COLLEGE</Text>
+      <Text style={styles.header}>Watney College Dubai</Text>
       <Image style={styles.logo} src="/logo.png" />
     </View>
   );
@@ -564,7 +564,7 @@ const ApplicationFormPDF: React.FC<Props> = ({ formData }) => {
           SECTION E: Diversity and Equality Policy Statement
         </Text>
         <Text style={styles.textBlock}>
-          Watney College is committed to equality of opportunity and to a
+          Watney College Dubai is committed to equality of opportunity and to a
           pro-active and inclusive approach to equality, which supports and
           encourages all under-represented groups, promotes an inclusive
           culture, and values diversity. In pursuit of this it is essential that
@@ -1043,12 +1043,12 @@ const ApplicationFormPDF: React.FC<Props> = ({ formData }) => {
         {/* SECTION F */}
         <Text style={styles.sectionHeader}>SECTION G: DISABILITY</Text>
         <Text style={styles.textBlock}>
-          Watney College is committed to equality of opportunity and to creating
+          Watney College Dubai is committed to equality of opportunity and to creating
           an inclusive environment. No applicant will be treated less favourably
           on the grounds of any protected characteristic as defined by the
           Equality Act 2010, including age, disability, gender reassignment,
           marriage or civil partnership, pregnancy or maternity, race, religion
-          or belief, sex, or sexual orientation. Watney College is a Disability
+          or belief, sex, or sexual orientation. Watney College Dubai is a Disability
           Confident employer and will offer an interview to disabled applicants
           who meet the minimum criteria for the role.
         </Text>
@@ -1180,7 +1180,7 @@ const ApplicationFormPDF: React.FC<Props> = ({ formData }) => {
 
           <View style={{ width: '95%' }}>
             <Text style={styles.textBlock}>
-              I confirm that I have read and understood how Watney College will
+              I confirm that I have read and understood how Watney College Dubai will
               use and process my personal data for purposes related to my
               application, enrolment, studies, student support, health and
               safety, and compliance with College policies and legal
@@ -1241,7 +1241,7 @@ const ApplicationFormPDF: React.FC<Props> = ({ formData }) => {
               complete and accurate and that none of the information requested
               or other material information has been omitted. I accept that if
               it is discovered that I have supplied false, inaccurate or
-              misleading information, WATNEY COLLEGE reserves the right to
+              misleading information, Watney College Dubai reserves the right to
               cancel my application, withdraw its offer of a place or terminate
               attendance at the College and I shall have no claim against WATNEY
               COLLEGE in relation thereto.
@@ -1269,7 +1269,7 @@ const ApplicationFormPDF: React.FC<Props> = ({ formData }) => {
           to the following address
         </Text>
         <View>
-          <Text style={{ fontWeight: 'bold' }}>Watney College</Text>
+          <Text style={{ fontWeight: 'bold' }}>Watney College Dubai</Text>
           <Text>80-82 Nelson Street, London, E1 2DY</Text>
           <Text>
             Email: admission@watneycollege.co.uk | Phone: +44 (0)208 004 6463
@@ -1315,7 +1315,7 @@ const ApplicationFormPDF: React.FC<Props> = ({ formData }) => {
               complete and accurate and that none of the information requested
               or other material information has been omitted. I accept that if
               it is discovered that I have supplied false, inaccurate or
-              misleading information, WATNEY COLLEGE reserves the right to
+              misleading information, Watney College Dubai reserves the right to
               cancel my application, withdraw its offer of a place or terminate
               attendance at the College and I shall have no claim against WATNEY
               COLLEGE in relation thereto.
@@ -1343,7 +1343,7 @@ const ApplicationFormPDF: React.FC<Props> = ({ formData }) => {
           to the following address
         </Text>
         <View>
-          <Text style={{ fontWeight: 'bold' }}>Watney College</Text>
+          <Text style={{ fontWeight: 'bold' }}>Watney College Dubai</Text>
           <Text>80-82 Nelson Street, London, E1 2DY</Text>
           <Text>
             Email: admission@watneycollege.co.uk | Phone: +44 (0)208 004 6463

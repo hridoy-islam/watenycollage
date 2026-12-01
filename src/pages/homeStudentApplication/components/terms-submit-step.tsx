@@ -228,10 +228,10 @@ export function TermsSubmitStep({
                         information requested or other material information has
                         been omitted. I accept that if it is discovered that I
                         have supplied false, inaccurate or misleading
-                        information, WATNEY COLLEGE reserves the right to cancel
+                        information, Watney College Dubai reserves the right to cancel
                         my application, withdraw its offer of a place or
                         terminate attendance at the College and I shall have no
-                        claim against WATNEY COLLEGE in relation thereto.
+                        claim against Watney College Dubai in relation thereto.
                       </label>
                       <FormMessage />
                     </div>
@@ -252,7 +252,7 @@ export function TermsSubmitStep({
                     </FormControl>
                     <div className="space-y-1 leading-none">
                       <label className="cursor-pointer text-sm font-medium">
-                        I consent to Watney College processing my personal data
+                        I consent to Watney College Dubai processing my personal data
                         for purposes related to my application, studies, health
                         and safety, and compliance with College policies. This
                         includes academic performance, learning support,

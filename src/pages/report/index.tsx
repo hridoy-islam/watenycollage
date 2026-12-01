@@ -150,7 +150,7 @@ const ReportDocument = ({
   return (
     <Document>
       <Page size="A4" orientation="portrait" style={pdfStyles.page}>
-        <Text style={pdfStyles.title}>Watney College</Text>
+        <Text style={pdfStyles.title}>Watney College Dubai</Text>
 
         <View style={pdfStyles.headerRow}>
           <View style={pdfStyles.headerLeft}>

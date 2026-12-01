@@ -190,7 +190,7 @@ const ComplianceData = ({
           </div>
           <div>
             <label className="block text-sm font-medium text-black">
-              Where did I hear about Watney College?
+              Where did I hear about Watney College Dubai?
             </label>
             {isEditing ? (
               <Select

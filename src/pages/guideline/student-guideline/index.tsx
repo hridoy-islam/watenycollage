@@ -20,10 +20,10 @@ import { AppDispatch } from '@/redux/store';
 import { updateAuthIsAuthorized } from '@/redux/features/authSlice';
 
 const steps: React.ReactNode[] = [
-  // Step 1: Welcome to Watney College
+  // Step 1: Welcome to Watney College Dubai
   <div key="step-1" className="space-y-4">
     <p className="text-2xl font-medium">
-      👋 <strong>Welcome to Watney College</strong> — a proud UK-based
+      👋 <strong>Welcome to Watney College Dubai</strong> — a proud UK-based
       institution committed to helping students like you achieve their academic
       goals and career ambitions.
     </p>
@@ -112,7 +112,7 @@ const steps: React.ReactNode[] = [
   <div key="step-4" className="space-y-6 text-start">
     <h3 className="text-2xl font-semibold">🔐 Data Privacy & Support</h3>
     <p className="text-xl text-black">
-      Watney College handles your data securely in compliance with UK GDPR. Your
+      Watney College Dubai handles your data securely in compliance with UK GDPR. Your
       personal information will only be used for admissions purposes.
     </p>
 

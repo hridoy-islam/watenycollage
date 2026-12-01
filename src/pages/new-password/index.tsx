@@ -113,7 +113,7 @@ export default function NewPassword() {
                   </Link>
 
                   <div className="h-12 border"></div>
-                  <h1 className='font-semibold text-2xl'>Watney College</h1>
+                  <h1 className='font-semibold text-2xl'>Watney College Dubai</h1>
                 </div> */}
                 <h1 className="text-2xl font-semibold tracking-tight">
                   Enter New Password

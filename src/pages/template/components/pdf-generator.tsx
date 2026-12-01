@@ -30,7 +30,7 @@ const MOCK_DATA: Record<string, string> = {
   emergencyEmail: "emergency.contact@example.com",
   emergencyFullName: "John Smith",
   emergencyRelationship: "Brother",
-  admin: "Watney College",
+  admin: "Watney College Dubai",
   adminEmail: "info@watneycollege.co.uk",
   applicationLocation: "Online Portal",
   courseName: "Exam Preparation Courses",

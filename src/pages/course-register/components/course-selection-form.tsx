@@ -97,10 +97,10 @@ export default function CourseSelectionForm({
       >
         {/* --- Logo and Title --- */}
         <motion.div variants={itemVariants} className="mb-8 flex flex-row items-center justify-center gap-4">
-          <img src={logo} alt="Watney College Logo" className="w-12 md:w-16" />
+          <img src={logo} alt="Watney College Dubai Logo" className="w-12 md:w-16" />
           <div className="border-l-2 border-gray-300 h-12"></div>
           <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-black">
-            Watney College
+            Watney College Dubai
           </h1>
         </motion.div>
 

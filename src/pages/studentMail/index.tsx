@@ -384,7 +384,7 @@ function StudentMailPage() {
         value = moment(value).format('DD MMM, YYYY');
       }
       // Admin overrides
-      if (variable === 'admin') value = 'Watney College';
+      if (variable === 'admin') value = 'Watney College Dubai';
       if (variable === 'adminEmail') value = 'info@watneycollege.co.uk';
 
       replacedText = replacedText.replace(

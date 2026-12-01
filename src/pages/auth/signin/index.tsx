@@ -39,7 +39,7 @@ onClick={() => window.location.href = 'https://www.watneycollege.co.uk/'}       
           <div className="flex flex-row space-y-2 text-center items-center gap-4">
             <img src={logo} alt="logo" className="w-12" />
             <div className="border h-12"></div>
-            <h1 className="text-2xl font-semibold tracking-tight">Watney College</h1>
+            <h1 className="text-2xl font-semibold tracking-tight">Watney College Dubai</h1>
           </div>
           <h1 className="font-semibold text-2xl">Login</h1>
           <UserAuthForm />
