@@ -506,7 +506,7 @@ export function EmploymentStep({
                           control={form.control}
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-watney">
+                              <FormLabel className="text-medicareLink">
                                 <div>
                                   Employer Name{' '}
                                   <span className="text-red-500">*</span>
@@ -531,7 +531,7 @@ export function EmploymentStep({
                           control={form.control}
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-watney">
+                              <FormLabel className="text-medicareLink">
                                 <div>
                                   Employer Address{' '}
                                   <span className="text-red-500">*</span>
@@ -556,7 +556,7 @@ export function EmploymentStep({
                           control={form.control}
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-watney">
+                              <FormLabel className="text-medicareLink">
                                 <div>
                                   Job Position{' '}
                                   <span className="text-red-500">*</span>
@@ -585,7 +585,7 @@ export function EmploymentStep({
                               : null;
                             return (
                               <FormItem>
-                                <FormLabel className="text-watney">
+                                <FormLabel className="text-medicareLink">
                                   <div>
                                     Start Date (DD-MM-YYYY){' '}
                                     <span className="text-red-500">*</span>
@@ -612,7 +612,7 @@ export function EmploymentStep({
                           control={form.control}
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-watney">
+                              <FormLabel className="text-medicareLink">
                                 <div>
                                   Employment Type{' '}
                                   <span className="text-red-500">*</span>
@@ -654,7 +654,7 @@ export function EmploymentStep({
                           control={form.control}
                           render={({ field }) => (
                             <FormItem className="sm:col-span-2 lg:col-span-3">
-                              <FormLabel className="text-watney">
+                              <FormLabel className="text-medicareLink">
                                 <div>
                                   Main Responsibilities{' '}
                                   <span className="text-red-500">*</span>
@@ -737,7 +737,7 @@ export function EmploymentStep({
                               control={form.control}
                               render={({ field }) => (
                                 <FormItem>
-                                  <FormLabel className="text-watney">
+                                  <FormLabel className="text-medicareLink">
                                     <div>
                                       Employer Name{' '}
                                       <span className="text-red-500">*</span>
@@ -762,7 +762,7 @@ export function EmploymentStep({
                               control={form.control}
                               render={({ field }) => (
                                 <FormItem>
-                                  <FormLabel className="text-watney">
+                                  <FormLabel className="text-medicareLink">
                                     <div>
                                       Employer Address{' '}
                                       <span className="text-red-500">*</span>
@@ -787,7 +787,7 @@ export function EmploymentStep({
                               control={form.control}
                               render={({ field }) => (
                                 <FormItem>
-                                  <FormLabel className="text-watney">
+                                  <FormLabel className="text-medicareLink">
                                     <div>
                                       Job Position{' '}
                                       <span className="text-red-500">*</span>
@@ -816,7 +816,7 @@ export function EmploymentStep({
                                   : null;
                                 return (
                                   <FormItem>
-                                    <FormLabel className="text-watney">
+                                    <FormLabel className="text-medicareLink">
                                       <div>
                                         Start Date (DD-MM-YYYY){' '}
                                         <span className="text-red-500">*</span>
@@ -850,7 +850,7 @@ export function EmploymentStep({
                                   : null;
                                 return (
                                   <FormItem>
-                                    <FormLabel className="text-watney">
+                                    <FormLabel className="text-medicareLink">
                                       <div>
                                         End Date (DD-MM-YYYY){' '}
                                         <span className="text-red-500">*</span>
@@ -880,7 +880,7 @@ export function EmploymentStep({
                               control={form.control}
                               render={({ field }) => (
                                 <FormItem>
-                                  <FormLabel className="text-watney">
+                                  <FormLabel className="text-medicareLink">
                                     <div>
                                       Reason for Leaving{' '}
                                       <span className="text-red-500">*</span>
@@ -905,7 +905,7 @@ export function EmploymentStep({
                               control={form.control}
                               render={({ field }) => (
                                 <FormItem className="sm:col-span-2 lg:col-span-3">
-                                  <FormLabel className="text-watney">
+                                  <FormLabel className="text-medicareLink">
                                     <div>
                                       Main Responsibilities{' '}
                                       <span className="text-red-500">*</span>
@@ -930,7 +930,7 @@ export function EmploymentStep({
                               control={form.control}
                               render={({ field }) => (
                                 <FormItem className="max-w-md">
-                                  <FormLabel className="text-watney">
+                                  <FormLabel className="text-medicareLink">
                                     <div>
                                       Any gaps of more than 1 month after this
                                       role?{' '}
@@ -974,7 +974,7 @@ export function EmploymentStep({
                                 control={form.control}
                                 render={({ field }) => (
                                   <FormItem className="sm:col-span-2 lg:col-span-3">
-                                    <FormLabel className="text-watney">
+                                    <FormLabel className="text-medicareLink">
                                       <div>
                                         Please explain the reason{' '}
                                         <span className="text-red-500">*</span>
@@ -1024,7 +1024,7 @@ export function EmploymentStep({
                             employmentGapsExplanation: ''
                           })
                         }
-                        className=" bg-watney text-lg text-white hover:bg-watney/90"
+                        className=" bg-medicareLink text-lg text-white hover:bg-medicareLink/90"
                       >
                         Add More Experience
                       </Button>
@@ -1037,21 +1037,21 @@ export function EmploymentStep({
                       type="button"
                       variant="outline"
                       onClick={handleBack}
-                      className="w-full bg-watney text-lg text-white hover:bg-watney/90 sm:w-auto"
+                      className="w-full bg-medicareLink text-lg text-white hover:bg-medicareLink/90 sm:w-auto"
                     >
                       Back
                     </Button>
 
                     <Button
                       onClick={() => saveAndLogout()}
-                      className="w-full bg-watney text-white hover:bg-watney/90 sm:w-auto"
+                      className="w-full bg-medicareLink text-white hover:bg-medicareLink/90 sm:w-auto"
                     >
                       Save And Exit
                     </Button>
 
                     <Button
                       type="submit"
-                      className="w-full bg-watney text-lg text-white hover:bg-watney/90 sm:w-auto"
+                      className="w-full bg-medicareLink text-lg text-white hover:bg-medicareLink/90 sm:w-auto"
                     >
                       Save And Next
                     </Button>

@@ -10,7 +10,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          'bg-watney text-white shadow hover:bg-watney/90',
+          'bg-medicareLink text-white shadow hover:bg-medicareLink/90',
         destructive:
           'bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90',
         outline:

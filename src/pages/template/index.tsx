@@ -74,7 +74,7 @@ const TemplatePage = () => {
         await axiosInstance.patch(`/email-drafts/${editingDraft?._id}`, data);
         toast({
           title: 'Template Updated successfully',
-          className: 'bg-watney border-none text-white'
+          className: 'bg-medicareLink border-none text-white'
         });
         fetchData(currentPage, entriesPerPage);
         setEditingDraft(null);
@@ -82,7 +82,7 @@ const TemplatePage = () => {
         await axiosInstance.post(`/email-drafts`, data);
         toast({
           title: 'Template Created successfully',
-          className: 'bg-watney border-none text-white'
+          className: 'bg-medicareLink border-none text-white'
         });
         fetchData(currentPage, entriesPerPage);
       }
@@ -108,7 +108,7 @@ const TemplatePage = () => {
       await axiosInstance.delete(`/email-drafts/${deletingDraft._id}`);
       toast({
         title: 'Template deleted successfully',
-        className: 'bg-watney border-none text-white'
+        className: 'bg-medicareLink border-none text-white'
       });
       fetchData(currentPage, entriesPerPage);
     } catch (error) {
@@ -131,7 +131,7 @@ const TemplatePage = () => {
       await downloadEmailPDF(draft.subject, draft.body);
       toast({
         title: 'PDF downloaded successfully',
-        className: 'bg-watney border-none text-white'
+        className: 'bg-medicareLink border-none text-white'
       });
     } catch (error) {
       console.error('Error downloading PDF:', error);
@@ -161,7 +161,7 @@ const TemplatePage = () => {
             <Button
               onClick={handleSearch}
               size="sm"
-              className="min-w-[100px] border-none bg-watney text-white hover:bg-watney/90"
+              className="min-w-[100px] border-none bg-medicareLink text-white hover:bg-medicareLink/90"
             >
               Search
             </Button>
@@ -169,14 +169,14 @@ const TemplatePage = () => {
         </div>
         <div className='flex gap-4'>
           <Button
-            className="bg-watney text-white hover:bg-watney/90"
+            className="bg-medicareLink text-white hover:bg-medicareLink/90"
             onClick={() => navigate('/dashboard/recruitment/signature')}
             size={'sm'}
           >
             Signature
           </Button>
           <Button
-            className="bg-watney text-white hover:bg-watney/90"
+            className="bg-medicareLink text-white hover:bg-medicareLink/90"
             onClick={() => setDraftDialogOpen(true)}
             size={'sm'}
           >
@@ -189,7 +189,7 @@ const TemplatePage = () => {
       <div className="rounded-md bg-white p-4 shadow-2xl">
         {initialLoading ? (
           <div className="flex justify-center py-6">
-            <BlinkingDots size="large" color="bg-watney" />
+            <BlinkingDots size="large" color="bg-medicareLink" />
           </div>
         ) : drafts.length === 0 ? (
           <div className="flex justify-center py-6 text-gray-500">

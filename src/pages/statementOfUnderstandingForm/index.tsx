@@ -127,7 +127,7 @@ export default function StatementOfUnderstandingFormPage() {
   if (loading) {
     return (
       <div className="flex justify-center py-6">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }
@@ -153,8 +153,8 @@ export default function StatementOfUnderstandingFormPage() {
   if (isSubmitted) {
     return (
       <div className="flex min-h-screen items-center justify-center p-6">
-        <Card className="w-full max-w-3xl border-t-4 border-t-watney p-8 text-center shadow-lg">
-          <CardTitle className="mb-4 text-3xl text-watney">
+        <Card className="w-full max-w-3xl border-t-4 border-t-medicareLink p-8 text-center shadow-lg">
+          <CardTitle className="mb-4 text-3xl text-medicareLink">
             Thank You!
           </CardTitle>
           <CardDescription className="text-2xl text-black mb-6">
@@ -173,11 +173,11 @@ export default function StatementOfUnderstandingFormPage() {
       <div className="w-full">
         <Card className="overflow-hidden border-0 shadow-xl">
           <CardHeader className="border-b border-gray-100 bg-white pb-6 pt-8">
-            <CardTitle className="text-2xl font-bold text-watney">
+            <CardTitle className="text-2xl font-bold text-medicareLink">
               <div className="flex flex-row items-center justify-between">
                 <div>Statement of Understanding</div>
                 <Button
-                  className="border-none bg-watney text-white hover:bg-watney/90"
+                  className="border-none bg-medicareLink text-white hover:bg-medicareLink/90"
                   onClick={() => navigate(-1)}
                 >
                   <MoveLeft className="mr-2 h-4 w-4" />
@@ -215,13 +215,13 @@ export default function StatementOfUnderstandingFormPage() {
 
             <div className="mb-6 rounded-lg border border-gray-200 bg-gray-50 p-6">
               <div className="flex items-start gap-4">
-                <CheckCircle className="mt-1 h-6 w-6 text-watney shrink-0" />
+                <CheckCircle className="mt-1 h-6 w-6 text-medicareLink shrink-0" />
                 <div className="space-y-4 text-lg text-black">
                   <h3 className="text-lg font-semibold text-gray-900">Statement of Understanding</h3>
 
                   <p>I hereby confirm that I have received, read and understand the Medication Policy of</p>
 
-                  <p className="font-bold text-gray-900">CARE SQUARE</p>
+                  <p className="font-bold text-gray-900">MEDICARE LINK</p>
                 </div>
               </div>
             </div>
@@ -287,7 +287,7 @@ export default function StatementOfUnderstandingFormPage() {
                           size="sm"
                           onClick={handleSaveSignature}
                           disabled={signatureSaving}
-                          className="bg-watney text-white hover:bg-watney/90"
+                          className="bg-medicareLink text-white hover:bg-medicareLink/90"
                         >
                           {signatureSaving ? (
                             <>
@@ -314,7 +314,7 @@ export default function StatementOfUnderstandingFormPage() {
                     type="submit"
                     size="lg"
                     disabled={submitting || signatureSaving}
-                    className="h-12 w-full min-w-[200px] bg-watney text-base text-white hover:bg-watney/90 md:w-auto"
+                    className="h-12 w-full min-w-[200px] bg-medicareLink text-base text-white hover:bg-medicareLink/90 md:w-auto"
                   >
                     {submitting ? (
                       <>

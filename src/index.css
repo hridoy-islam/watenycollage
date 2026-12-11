@@ -15,7 +15,7 @@
     --secondary: 240 4.8% 95.9%;
     --secondary-foreground: 240 5.9% 10%;
     --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
+    --muted-foreground: 0 0% 0%;
     --accent: 240 4.8% 95.9%;
     --accent-foreground: 240 5.9% 10%;
     --destructive: 0 84.2% 60.2%;
@@ -31,7 +31,7 @@
     --chart-5: 27 87% 67%;
     --supperagent: 180 84% 30%;
     --supperagent-foreground: 0 0% 98%;
-    --watney: 251.29 37.78% 44.12%
+    --medicareLink: 0 100% 23.9%; /* #7a0000 */
   }
 
   .dark {

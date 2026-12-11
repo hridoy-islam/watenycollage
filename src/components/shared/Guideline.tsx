@@ -54,7 +54,7 @@ export default function Guideline({
         <div className="text-gray-700 min-h-[100px] py-4">{steps[step]}</div>
 
         <DialogFooter>
-          <Button onClick={handleNext} className='bg-watney text-white hover:bg-watney/90'>
+          <Button onClick={handleNext} className='bg-medicareLink text-white hover:bg-medicareLink/90'>
             {step === steps.length - 1 ? 'Finish' : 'Next'}
           </Button>
         </DialogFooter>

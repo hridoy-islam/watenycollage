@@ -62,7 +62,7 @@ const RefereeDetails = ({
 
         {/* Name */}
         <div>
-          <label className="block text-sm font-medium text-gray-700">Name</label>
+          <label className="block text-sm font-medium text-black">Name</label>
           {isEditing ? (
             <Input
               value={referee.name || ''}
@@ -76,7 +76,7 @@ const RefereeDetails = ({
 
         {/* Position */}
         <div>
-          <label className="block text-sm font-medium text-gray-700">Position</label>
+          <label className="block text-sm font-medium text-black">Position</label>
           {isEditing ? (
             <Input
               value={referee.position || ''}
@@ -90,7 +90,7 @@ const RefereeDetails = ({
 
         {/* Organisation */}
         <div>
-          <label className="block text-sm font-medium text-gray-700">Organisation</label>
+          <label className="block text-sm font-medium text-black">Organisation</label>
           {isEditing ? (
             <Input
               value={referee.organisation || ''}
@@ -104,7 +104,7 @@ const RefereeDetails = ({
 
         {/* Address */}
         <div>
-          <label className="block text-sm font-medium text-gray-700">Address</label>
+          <label className="block text-sm font-medium text-black">Address</label>
           {isEditing ? (
             <Input
               value={referee.address || ''}
@@ -118,7 +118,7 @@ const RefereeDetails = ({
 
         {/* Relationship */}
         <div>
-          <label className="block text-sm font-medium text-gray-700">Relationship</label>
+          <label className="block text-sm font-medium text-black">Relationship</label>
           {isEditing ? (
             <Input
               value={referee.relationship || ''}
@@ -135,7 +135,7 @@ const RefereeDetails = ({
         {/* Specify Other Relationship */}
         {referee.relationship?.toLowerCase() === 'other' && (
           <div>
-            <label className="block text-sm font-medium text-gray-700">
+            <label className="block text-sm font-medium text-black">
               Specify Other Relationship
             </label>
             {isEditing ? (
@@ -154,7 +154,7 @@ const RefereeDetails = ({
 
         {/* Email */}
         <div>
-          <label className="block text-sm font-medium text-gray-700">Email</label>
+          <label className="block text-sm font-medium text-black">Email</label>
           {isEditing ? (
             <Input
               type="email"
@@ -169,7 +169,7 @@ const RefereeDetails = ({
 
         {/* Phone (tel) */}
         <div>
-          <label className="block text-sm font-medium text-gray-700">Phone</label>
+          <label className="block text-sm font-medium text-black">Phone</label>
           {isEditing ? (
             <Input
               value={referee.tel || referee.phone || ''}
@@ -183,7 +183,7 @@ const RefereeDetails = ({
 
         {/* Fax (optional) */}
         <div>
-          <label className="block text-sm font-medium text-gray-700">Fax (Optional)</label>
+          <label className="block text-sm font-medium text-black">Fax (Optional)</label>
           {isEditing ? (
             <Input
               value={referee.fax || ''}

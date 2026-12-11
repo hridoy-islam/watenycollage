@@ -58,7 +58,7 @@ export function BankDetailsTab({ userId }: Props) {
   if (loading) {
     return (
       <div className="flex justify-center py-10">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }

@@ -303,7 +303,7 @@ const VisaExpiryPage = () => {
       toast({
         title: 'Success',
         description: 'Visa details updated successfully',
-        className: 'bg-watney text-white'
+        className: 'bg-medicareLink text-white'
       });
 
       setSelectedEmployee(null);
@@ -340,7 +340,7 @@ const VisaExpiryPage = () => {
               variant="outline"
               size="sm"
               onClick={() => navigate(-1)}
-              className="bg-watney hover:bg-watney/90 flex items-center space-x-2 border-none text-white"
+              className="bg-medicareLink hover:bg-medicareLink/90 flex items-center space-x-2 border-none text-white"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Back</span>
@@ -350,7 +350,7 @@ const VisaExpiryPage = () => {
           {/* Data Table */}
           {loading ? (
             <div className="flex justify-center py-12">
-              <BlinkingDots size="large" color="bg-watney" />
+              <BlinkingDots size="large" color="bg-medicareLink" />
             </div>
           ) : (
             <div className="overflow-x-auto">
@@ -402,7 +402,7 @@ const VisaExpiryPage = () => {
                               <Button
                                 size="sm"
                                 onClick={(e) => handleUpdateClick(e, emp, status)}
-                                className="bg-watney hover:bg-watney/90 text-white"
+                                className="bg-medicareLink hover:bg-medicareLink/90 text-white"
                               >
                                 Update
                               </Button>
@@ -428,7 +428,7 @@ const VisaExpiryPage = () => {
           <DialogHeader>
             <DialogTitle>
               Renew Visa for{' '}
-              <span className="text-watney">
+              <span className="text-medicareLink">
                 {selectedEmployee?.firstName} {selectedEmployee?.lastName}
               </span>
             </DialogTitle>
@@ -471,7 +471,7 @@ const VisaExpiryPage = () => {
                   //     : undefined
                   // }
                  
-                  className="focus:ring-watney w-full rounded-md border border-gray-300 p-2.5 outline-none focus:border-transparent focus:ring-2"
+                  className="focus:ring-medicareLink w-full rounded-md border border-gray-300 p-2.5 outline-none focus:border-transparent focus:ring-2"
                   preventOpenOnFocus
                 />
                 {/* Helper Text */}
@@ -499,7 +499,7 @@ const VisaExpiryPage = () => {
                   dropdownMode="select"
                   // Expiry must be after start date
                   // minDate={newStartDate || undefined}
-                  className="focus:ring-watney w-full rounded-md border border-gray-300 p-2.5 outline-none focus:border-transparent focus:ring-2"
+                  className="focus:ring-medicareLink w-full rounded-md border border-gray-300 p-2.5 outline-none focus:border-transparent focus:ring-2"
                   preventOpenOnFocus
                 />
               </div>
@@ -593,7 +593,7 @@ const VisaExpiryPage = () => {
                 !newStartDate ||
                 !uploadedFileUrl
               }
-              className="bg-watney hover:bg-watney/90 text-white"
+              className="bg-medicareLink hover:bg-medicareLink/90 text-white"
             >
               {isSubmitting ? 'Updating...' : 'Save Changes'}
             </Button>

@@ -184,7 +184,7 @@ export function ImageUploader({
           {uploadError && <p className="text-red-600">{uploadError}</p>}
 
           {selectedImage && !uploading && (
-            <Button className="w-full bg-watney text-white hover:bg-watney/90"  onClick={uploadImage}>
+            <Button className="w-full bg-medicareLink text-white hover:bg-medicareLink/90"  onClick={uploadImage}>
               Upload
             </Button>
           )}

@@ -217,7 +217,7 @@ function SpotCheckTab() {
         <p className="text-sm text-black mt-2 mb-6">
           This file format cannot be safely previewed in the browser.
         </p>
-        <Button onClick={() => handleForceDownload(previewUrl)} className="bg-watney hover:bg-watney/90 text-white">
+        <Button onClick={() => handleForceDownload(previewUrl)} className="bg-medicareLink hover:bg-medicareLink/90 text-white">
           <Download className="mr-2 h-4 w-4" /> Download to View
         </Button>
       </div>
@@ -429,7 +429,7 @@ function SpotCheckTab() {
       }
 
       await fetchSpotCheckData();
-      toast({ title: 'Spot check scheduled successfully', className: 'bg-watney text-white' });
+      toast({ title: 'Spot check scheduled successfully', className: 'bg-medicareLink text-white' });
       setShowScheduleModal(false);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (error: any) {
@@ -460,7 +460,7 @@ function SpotCheckTab() {
       });
 
       await fetchSpotCheckData(); 
-      toast({ title: 'Spot check marked as completed', className: 'bg-watney text-white' });
+      toast({ title: 'Spot check marked as completed', className: 'bg-medicareLink text-white' });
       setShowCompleteModal(false);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (error: any) {
@@ -496,7 +496,7 @@ function SpotCheckTab() {
         title: isClosed
           ? 'Spot Check reopened successfully!'
           : 'Spot Check closed successfully!',
-        className: 'bg-watney text-white'
+        className: 'bg-medicareLink text-white'
       });
       setShowToggleConfirm(false);
     } catch (err: any) {
@@ -611,7 +611,7 @@ function SpotCheckTab() {
       });
 
       await fetchSpotCheckData();
-      toast({ title: 'Log document updated successfully!', className: 'bg-watney text-white' });
+      toast({ title: 'Log document updated successfully!', className: 'bg-medicareLink text-white' });
       setShowEditLogModal(false);
     } catch (err: any) {
       toast({
@@ -630,7 +630,7 @@ function SpotCheckTab() {
   if (isLoading) {
     return (
       <div className="flex h-64 w-full items-center justify-center">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }
@@ -711,7 +711,7 @@ function SpotCheckTab() {
        <div className="lg:col-span-1">
           <div className="h-auto rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
             <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-black">
-              <ClipboardCheck className="h-5 w-5 text-watney" />
+              <ClipboardCheck className="h-5 w-5 text-medicareLink" />
               Spot Check Status
             </h2>
 
@@ -769,7 +769,7 @@ function SpotCheckTab() {
                 <Button
                   onClick={handleOpenSchedule}
                   disabled={leaverData.length > 0 || isClosed}
-                  className="w-full bg-watney text-white hover:bg-watney/90"
+                  className="w-full bg-medicareLink text-white hover:bg-medicareLink/90"
                 >
                   <CalendarClock className="mr-2 h-4 w-4" />
                   {scheduledDate ? 'Update Spot Date' : 'Create First Spot Date'}
@@ -816,7 +816,7 @@ function SpotCheckTab() {
         <div className="lg:col-span-2">
           <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
             <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-black">
-              <History className="h-5 w-5 text-watney" />
+              <History className="h-5 w-5 text-medicareLink" />
               History Log
             </h2>
 
@@ -925,7 +925,7 @@ function SpotCheckTab() {
                 selected={inputDate}
                 onChange={(date) => setInputDate(date)}
                 dateFormat="dd-MM-yyyy"
-                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-watney focus:outline-none focus:ring-2 focus:ring-watney"
+                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-medicareLink focus:outline-none focus:ring-2 focus:ring-medicareLink"
                 placeholderText="Select date..."
                 // minDate={new Date()} 
                 showYearDropdown
@@ -953,7 +953,7 @@ function SpotCheckTab() {
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setShowScheduleModal(false)} disabled={isSubmitting || isUploading}>Cancel</Button>
-            <Button className="bg-watney text-white hover:bg-watney/90" onClick={submitSchedule} disabled={!inputDate || isSubmitting || isUploading}>
+            <Button className="bg-medicareLink text-white hover:bg-medicareLink/90" onClick={submitSchedule} disabled={!inputDate || isSubmitting || isUploading}>
               {isSubmitting ? 'Saving...' : 'Confirm Schedule'}
             </Button>
           </DialogFooter>
@@ -976,7 +976,7 @@ function SpotCheckTab() {
                 selected={inputDate}
                 onChange={(date) => setInputDate(date)}
                 dateFormat="dd-MM-yyyy"
-                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-watney focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-medicareLink focus:outline-none focus:ring-2 focus:ring-blue-500"
                 placeholderText="Select date..."
                 showMonthDropdown
                 showYearDropdown
@@ -1034,7 +1034,7 @@ function SpotCheckTab() {
                     selected={editScheduledDate}
                     onChange={(date) => setEditScheduledDate(date)}
                     dateFormat="dd-MM-yyyy"
-                    className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-watney focus:outline-none focus:ring-2 focus:ring-watney"
+                    className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-medicareLink focus:outline-none focus:ring-2 focus:ring-medicareLink"
                     placeholderText="Select date..."
                     showYearDropdown
                     dropdownMode="select"
@@ -1047,7 +1047,7 @@ function SpotCheckTab() {
                     selected={editCompletionDate}
                     onChange={(date) => setEditCompletionDate(date)}
                     dateFormat="dd-MM-yyyy"
-                    className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-watney focus:outline-none focus:ring-2 focus:ring-watney"
+                    className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-medicareLink focus:outline-none focus:ring-2 focus:ring-medicareLink"
                     placeholderText="Select date..."
                     showYearDropdown
                     dropdownMode="select"
@@ -1067,7 +1067,7 @@ function SpotCheckTab() {
                   value={editNote}
                   onChange={(e) => setEditNote(e.target.value)}
                   rows={3}
-                  className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-watney focus:outline-none focus:ring-2 focus:ring-watney"
+                  className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-medicareLink focus:outline-none focus:ring-2 focus:ring-medicareLink"
                   placeholder="Add a note..."
                 />
               </div>
@@ -1174,7 +1174,7 @@ function SpotCheckTab() {
             <Button variant="outline" onClick={() => setShowEditLogModal(false)} disabled={isEditLogSubmitting || isUploading}>
               Cancel
             </Button>
-            <Button className="bg-watney hover:bg-watney/90 text-white" onClick={handleSubmitEditLog} disabled={isEditLogSubmitting || isUploading}>
+            <Button className="bg-medicareLink hover:bg-medicareLink/90 text-white" onClick={handleSubmitEditLog} disabled={isEditLogSubmitting || isUploading}>
               {isEditLogSubmitting ? 'Saving...' : 'Save Changes'}
             </Button>
           </DialogFooter>
@@ -1261,7 +1261,7 @@ function SpotCheckTab() {
             <div className="flex items-center gap-3">
               <Button
                 onClick={() => previewUrl && handleForceDownload(previewUrl)}
-                className="bg-watney text-white hover:bg-watney/90 shadow-sm"
+                className="bg-medicareLink text-white hover:bg-medicareLink/90 shadow-sm"
                 size="sm"
               >
                 <Download className="mr-2 h-4 w-4" /> Download

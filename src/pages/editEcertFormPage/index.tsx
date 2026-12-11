@@ -246,7 +246,7 @@ export default function EditTrainingCertificatesPage() {
   if (loading) {
     return (
       <div className="flex justify-center py-6">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }
@@ -267,7 +267,7 @@ export default function EditTrainingCertificatesPage() {
               </div>
               <div className="flex flex-row items-center gap-4">
                 <Button
-                  className="border-none bg-watney text-white hover:bg-watney/90"
+                  className="border-none bg-medicareLink text-white hover:bg-medicareLink/90"
                   onClick={() => navigate(-1)}
                 >
                   <MoveLeft className="mr-2 h-4 w-4" />
@@ -277,7 +277,7 @@ export default function EditTrainingCertificatesPage() {
                 {/* Add Certificate Dialog */}
                 <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
                   <DialogTrigger asChild>
-                    <Button className="bg-watney text-white shadow-md hover:bg-watney/90">
+                    <Button className="bg-medicareLink text-white shadow-md hover:bg-medicareLink/90">
                       <Plus className="mr-2 h-4 w-4" />
                       Add Certificate
                     </Button>
@@ -322,7 +322,7 @@ export default function EditTrainingCertificatesPage() {
                                   ? 'border-blue-300 bg-blue-50'
                                   : uploadedFileUrl
                                     ? 'border-green-300 bg-green-50'
-                                    : 'border-gray-300 bg-gray-50 hover:border-watney hover:bg-watney/5'
+                                    : 'border-gray-300 bg-gray-50 hover:border-medicareLink hover:bg-medicareLink/5'
                               }
                             `}
                           >
@@ -399,7 +399,7 @@ export default function EditTrainingCertificatesPage() {
                       <Button
                         onClick={handleSubmitDocument}
                         disabled={!uploadedFileUrl || isUploading}
-                        className="bg-watney text-white hover:bg-watney/90"
+                        className="bg-medicareLink text-white hover:bg-medicareLink/90"
                       >
                         Confirm
                       </Button>
@@ -439,7 +439,7 @@ export default function EditTrainingCertificatesPage() {
                             className="flex items-center justify-between rounded-md border border-gray-200 bg-white p-3 shadow-sm gap-4"
                           >
                             <div className="flex items-center gap-2 overflow-hidden">
-                              <FileText className="h-4 w-4 text-watney" />
+                              <FileText className="h-4 w-4 text-medicareLink" />
                               <span className="max-w-[150px] truncate text-sm text-gray-600">
                                 Document
                               </span>
@@ -450,7 +450,7 @@ export default function EditTrainingCertificatesPage() {
                                 variant="ghost"
                                 size="sm"
                                 onClick={() => window.open(fileRecord.document, '_blank')}
-                                className="h-8 w-8 p-0 text-gray-500 hover:bg-watney/10 hover:text-watney"
+                                className="h-8 w-8 p-0 text-gray-500 hover:bg-medicareLink/10 hover:text-medicareLink"
                                 title="View Document"
                               >
                                 <Eye className="h-4 w-4" />

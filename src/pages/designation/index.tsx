@@ -177,7 +177,7 @@ export default function DesignationPage() {
         <TableCell className="text-right">
           <div className="flex items-center justify-end gap-2">
             {canEdit("hr", "settings") && (
-              <Button variant="default" size="sm" onClick={() => handleEdit(designation)} className="flex items-center gap-2 bg-watney text-white hover:bg-watney/90 text-xs">
+              <Button variant="default" size="sm" onClick={() => handleEdit(designation)} className="flex items-center gap-2 bg-medicareLink text-white hover:bg-medicareLink/90 text-xs">
                 <Edit className="h-4 w-4" /> Edit
               </Button>
             )}
@@ -217,7 +217,7 @@ export default function DesignationPage() {
           </div>
           <div className="flex items-center gap-2">
             {canCreate("hr", "settings") && (
-              <Button onClick={() => handleAddNew()} className="flex items-center gap-2 text-xs bg-watney text-white hover:bg-watney/90">
+              <Button onClick={() => handleAddNew()} className="flex items-center gap-2 text-xs bg-medicareLink text-white hover:bg-medicareLink/90">
                 <Plus className="h-4 w-4" /> Add Designation
               </Button>
             )}
@@ -267,7 +267,7 @@ export default function DesignationPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={handleDialogClose} disabled={saving} className="text-xs">Cancel</Button>
-            <Button onClick={handleSave} disabled={saving} className="text-xs bg-watney text-white hover:bg-watney/90">
+            <Button onClick={handleSave} disabled={saving} className="text-xs bg-medicareLink text-white hover:bg-medicareLink/90">
               {saving ? <><Loader2 className="mr-2 h-3 w-3 animate-spin" /> {isEditing ? "Updating..." : "Creating..."}</> : isEditing ? "Update" : "Create"}
             </Button>
           </DialogFooter>

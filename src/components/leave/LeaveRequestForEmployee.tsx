@@ -157,7 +157,7 @@ const LeaveRequestForEmployee: React.FC<Props> = ({ employeeOptions, onSubmitted
           ) : (
             <>
               <div className="flex flex-wrap items-center gap-2">
-                <CalendarDays className="h-4 w-4 text-watney" />
+                <CalendarDays className="h-4 w-4 text-medicareLink" />
                 <span className="mr-1 text-sm font-semibold text-black">
                   {pattern
                     ? `Pattern ${pattern.patternId}: ${pattern.name}`

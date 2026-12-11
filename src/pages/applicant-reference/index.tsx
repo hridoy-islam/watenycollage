@@ -179,7 +179,7 @@ export default function ApplicantReferencePage() {
   if (loading) {
     return (
       <div className="flex justify-center py-8">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }
@@ -196,7 +196,7 @@ export default function ApplicantReferencePage() {
     referenceType: 'ref1' | 'ref2' | 'ref3'
   ) => (
     <Card className="w-full overflow-hidden rounded-none">
-      <div className={`flex items-center justify-between px-4 py-2 text-white bg-watney`}>
+      <div className={`flex items-center justify-between px-4 py-2 text-white bg-medicareLink`}>
         <div className="flex items-center gap-2">
           {icon}
           <span className="text-lg font-medium">{title}</span>
@@ -220,7 +220,7 @@ export default function ApplicantReferencePage() {
                         variant="secondary" 
                         size="sm" 
                         disabled={loading}
-                        className="flex items-center gap-2 bg-white text-watney hover:bg-gray-100"
+                        className="flex items-center gap-2 bg-white text-medicareLink hover:bg-gray-100"
                     >
                         <Download className="h-4 w-4" />
                         {loading ? 'Generating...' : 'Download PDF'}
@@ -256,7 +256,7 @@ export default function ApplicantReferencePage() {
           </h1>
         </div>
         <Button
-          className="bg-watney text-white hover:bg-watney/90"
+          className="bg-medicareLink text-white hover:bg-medicareLink/90"
           onClick={() => navigate(-1)}
         >
           <MoveLeft className="mr-2 h-4 w-4" />
@@ -361,7 +361,7 @@ const ReferenceContent = ({
       <CardContent>
         {!isSubmitted ? (
           <div className="py-6 text-center">
-            <div className="mb-4 text-watney">
+            <div className="mb-4 text-medicareLink">
               <Briefcase className="mx-auto h-12 w-12" />
             </div>
             <p className="mt-2 text-sm text-muted-foreground">

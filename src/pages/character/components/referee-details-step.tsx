@@ -306,19 +306,19 @@ export function RefereeDetailsStep({
                 type="button"
                 variant="outline"
                 onClick={handleBack}
-                className="bg-watney text-lg text-white hover:bg-watney/90"
+                className="bg-medicareLink text-lg text-white hover:bg-medicareLink/90"
               >
                 Back
               </Button>
               <Button
                 onClick={() => saveAndLogout()}
-                className="bg-watney text-white hover:bg-watney/90"
+                className="bg-medicareLink text-white hover:bg-medicareLink/90"
               >
                 Save And Exit
               </Button>
               <Button
                 type="submit"
-                className="bg-watney text-lg text-white hover:bg-watney/90"
+                className="bg-medicareLink text-lg text-white hover:bg-medicareLink/90"
               >
                 Save and Next
               </Button>

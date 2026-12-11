@@ -100,7 +100,7 @@ export default function NeedPage() {
       if (response.data?.success === true) {
         toast({
           title: response.data.message || 'Record saved successfully',
-          className: 'bg-watney border-none text-white'
+          className: 'bg-medicareLink border-none text-white'
         });
 
         const saved = response.data.data;
@@ -169,7 +169,7 @@ export default function NeedPage() {
           childNeeds.length > 0
             ? 'Need and its sub-needs deleted successfully'
             : 'Need deleted successfully',
-        className: 'bg-watney border-none text-white'
+        className: 'bg-medicareLink border-none text-white'
       });
     } catch (error: any) {
       toast({
@@ -208,7 +208,7 @@ export default function NeedPage() {
             />
             <Button
               onClick={handleSearch}
-              className="min-w-[100px] border-none bg-watney text-white hover:bg-watney/90"
+              className="min-w-[100px] border-none bg-medicareLink text-white hover:bg-medicareLink/90"
             >
               Search
             </Button>
@@ -216,14 +216,14 @@ export default function NeedPage() {
         </div>
         <div className="flex flex-row items-center gap-4">
           <Button
-            className="border-none bg-watney text-white hover:bg-watney/90"
+            className="border-none bg-medicareLink text-white hover:bg-medicareLink/90"
             onClick={() => navigate(-1)}
           >
             <MoveLeft className="mr-2 h-4 w-4" />
             Back
           </Button>
           <Button
-            className="border-none bg-watney text-white hover:bg-watney/90"
+            className="border-none bg-medicareLink text-white hover:bg-medicareLink/90"
             onClick={() => setDialogOpen(true)}
           >
             <Plus className="mr-2 h-4 w-4" />
@@ -234,7 +234,7 @@ export default function NeedPage() {
       <CardContent>
         {initialLoading ? (
           <div className="flex justify-center py-6">
-            <BlinkingDots size="large" color="bg-watney" />
+            <BlinkingDots size="large" color="bg-medicareLink" />
           </div>
         ) : needs.length === 0 ? (
           <div className="flex justify-center py-6 text-gray-500">

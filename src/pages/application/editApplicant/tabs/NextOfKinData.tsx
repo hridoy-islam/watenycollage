@@ -55,7 +55,7 @@ const NextToKinData = ({
           </h3>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <div>
-              <Label className="block text-sm font-medium text-gray-700">
+              <Label className="block text-sm font-medium text-black">
                 Full Name
               </Label>
               {isEditing ? (
@@ -74,7 +74,7 @@ const NextToKinData = ({
             </div>
 
             <div>
-              <Label className="block text-sm font-medium text-gray-700">
+              <Label className="block text-sm font-medium text-black">
                 Relationship
               </Label>
 
@@ -131,7 +131,7 @@ const NextToKinData = ({
             </div>
 
             <div>
-              <Label className="block text-sm font-medium text-gray-700">
+              <Label className="block text-sm font-medium text-black">
                 Contact Number
               </Label>
               {isEditing ? (
@@ -150,7 +150,7 @@ const NextToKinData = ({
             </div>
 
             <div>
-              <Label className="block text-sm font-medium text-gray-700">
+              <Label className="block text-sm font-medium text-black">
                 Email
               </Label>
               {isEditing ? (
@@ -169,7 +169,7 @@ const NextToKinData = ({
             </div>
 <div>
 
-              <Label className="block text-sm font-medium text-gray-700">
+              <Label className="block text-sm font-medium text-black">
                 Address
               </Label>
               {isEditing ? (

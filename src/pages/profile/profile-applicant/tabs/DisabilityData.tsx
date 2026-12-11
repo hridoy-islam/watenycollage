@@ -99,7 +99,7 @@ const DisabilityData = ({
         {/* Disability Details (conditional) */}
         {localData?.hasDisability && (
           <div>
-            <Label className="block text-sm font-medium text-gray-700">
+            <Label className="block text-sm font-medium text-black">
              Disability Details
             </Label>
             {isEditing ? (
@@ -175,7 +175,7 @@ const DisabilityData = ({
         {/* Reasonable Adjustment Details (conditional) */}
         {localData?.needsReasonableAdjustment && (
           <div>
-            <Label className="block text-sm font-medium text-gray-700">
+            <Label className="block text-sm font-medium text-black">
               Reasonable Adjustment Details
             </Label>
             {isEditing ? (

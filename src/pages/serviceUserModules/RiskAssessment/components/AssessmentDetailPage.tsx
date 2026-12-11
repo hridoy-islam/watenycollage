@@ -204,7 +204,7 @@ export default function RiskAssessmentDetailPage() {
           <Button
             variant="ghost"
             size="sm"
-            className="bg-watney text-white hover:bg-watney/90"
+            className="bg-medicareLink text-white hover:bg-medicareLink/90"
             onClick={() => navigate(-1)}
           >
             <ArrowLeft className="h-4 w-4" />
@@ -223,7 +223,7 @@ export default function RiskAssessmentDetailPage() {
           <Button
             variant="ghost"
             size="sm"
-            className="bg-watney text-white hover:bg-watney/90"
+            className="bg-medicareLink text-white hover:bg-medicareLink/90"
             onClick={() => navigate(-1)}
           >
             <ArrowLeft className="h-4 w-4" />

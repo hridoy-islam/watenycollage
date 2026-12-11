@@ -199,7 +199,7 @@ export default function ServiceUserEmergencyContractPage() {
         <CardContent className="p-6">
           {isLoading ? (
             <div className="flex justify-center py-12">
-              <BlinkingDots size="large" color="bg-watney" />
+              <BlinkingDots size="large" color="bg-medicareLink" />
             </div>
           ) : contracts.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-16 text-gray-400">

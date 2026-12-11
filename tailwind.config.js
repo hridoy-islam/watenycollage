@@ -24,7 +24,7 @@ module.exports = {
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         primary: 'hsl(var(--primary))',
-         watney: 'hsl(var(--watney))',
+         medicareLink: 'hsl(var(--medicareLink))',
         secondary: {
           DEFAULT: 'hsl(var(--secondary))',
           foreground: 'hsl(var(--secondary-foreground))'
@@ -35,7 +35,7 @@ module.exports = {
         },
         muted: {
           DEFAULT: 'hsl(var(--muted))',
-          foreground: 'hsl(var(--muted-foreground))'
+          foreground: 'hsl(var(--muted-foreground) / 0.9)'
         },
         accent: {
           DEFAULT: 'hsl(var(--accent))',

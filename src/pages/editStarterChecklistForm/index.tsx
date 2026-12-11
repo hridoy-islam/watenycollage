@@ -243,7 +243,7 @@ export default function EditStarterChecklistForm() {
   if (loading) {
     return (
       <div className="flex justify-center py-6">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }
@@ -263,9 +263,9 @@ export default function EditStarterChecklistForm() {
         <Card className="overflow-hidden border-0 shadow-xl">
           <CardHeader className="border-b border-gray-100 bg-white pb-6 pt-8">
             <div className="flex items-center justify-between">
-              <CardTitle className="text-2xl font-bold text-watney">Employee Information</CardTitle>
+              <CardTitle className="text-2xl font-bold text-medicareLink">Employee Information</CardTitle>
               <Button
-                className="border-none bg-watney text-white hover:bg-watney/90"
+                className="border-none bg-medicareLink text-white hover:bg-medicareLink/90"
                 onClick={() => navigate(-1)}
               >
                 <MoveLeft className="mr-2 h-4 w-4" />
@@ -340,9 +340,9 @@ export default function EditStarterChecklistForm() {
                                   id="gender-male"
                                   checked={field.value === 'male'}
                                   onCheckedChange={(checked) => checked && field.onChange('male')}
-                                  className="data-[state=checked]:border-watney data-[state=checked]:bg-watney"
+                                  className="data-[state=checked]:border-medicareLink data-[state=checked]:bg-medicareLink"
                                 />
-                                <label htmlFor="gender-male" className="cursor-pointer text-gray-700">
+                                <label htmlFor="gender-male" className="cursor-pointer text-black">
                                   Male
                                 </label>
                               </div>
@@ -351,9 +351,9 @@ export default function EditStarterChecklistForm() {
                                   id="gender-female"
                                   checked={field.value === 'female'}
                                   onCheckedChange={(checked) => checked && field.onChange('female')}
-                                  className="data-[state=checked]:border-watney data-[state=checked]:bg-watney"
+                                  className="data-[state=checked]:border-medicareLink data-[state=checked]:bg-medicareLink"
                                 />
-                                <label htmlFor="gender-female" className="cursor-pointer text-gray-700">
+                                <label htmlFor="gender-female" className="cursor-pointer text-black">
                                   Female
                                 </label>
                               </div>
@@ -407,9 +407,9 @@ export default function EditStarterChecklistForm() {
                             {['A', 'B', 'C'].map((option) => (
                               <label
                                 key={option}
-                                className={`relative flex cursor-pointer rounded-lg border p-4 shadow-sm transition-all hover:border-watney ${
+                                className={`relative flex cursor-pointer rounded-lg border p-4 shadow-sm transition-all hover:border-medicareLink ${
                                   field.value === option
-                                    ? 'border-watney bg-watney/5 ring-1 ring-watney'
+                                    ? 'border-medicareLink bg-medicareLink/5 ring-1 ring-medicareLink'
                                     : 'border-gray-200'
                                 }`}
                               >
@@ -417,7 +417,7 @@ export default function EditStarterChecklistForm() {
                                   <Checkbox
                                     checked={field.value === option}
                                     onCheckedChange={() => field.onChange(option)}
-                                    className="mt-1 data-[state=checked]:bg-watney"
+                                    className="mt-1 data-[state=checked]:bg-medicareLink"
                                   />
                                   <div>
                                     <span className="font-bold text-gray-900">Statement {option}</span>
@@ -449,7 +449,7 @@ export default function EditStarterChecklistForm() {
                       name="hasStudentLoan"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-base font-medium text-gray-900">
+                          <FormLabel className="text-base font-medium text-black">
                             Do you have a student loan which is not fully repaid?
                           </FormLabel>
                           <FormControl>
@@ -462,7 +462,7 @@ export default function EditStarterChecklistForm() {
                                     if (checked) field.onChange('yes');
                                     else if (field.value === 'yes') field.onChange(undefined);
                                   }}
-                                  className="data-[state=checked]:bg-watney"
+                                  className="data-[state=checked]:bg-medicareLink"
                                 />
                                 <label htmlFor="loan-yes" className="cursor-pointer font-medium">Yes</label>
                               </div>
@@ -486,7 +486,7 @@ export default function EditStarterChecklistForm() {
                   </div>
 
                   {hasStudentLoan === 'yes' && (
-                    <div className="ml-4 space-y-4 border-l-2 border-watney/20 pl-4 animate-in fade-in slide-in-from-top-2">
+                    <div className="ml-4 space-y-4 border-l-2 border-medicareLink/20 pl-4 animate-in fade-in slide-in-from-top-2">
                       <h4 className="font-medium text-gray-900">
                         To avoid repaying more than you need to, tick the correct Student Loans that you have:
                       </h4>
@@ -610,7 +610,7 @@ export default function EditStarterChecklistForm() {
                               <Button type="button" size="sm" variant="outline" onClick={handleClearSignature}>
                                 <Trash2 className="mr-1 h-3 w-3" /> Clear
                               </Button>
-                              <Button type="button" size="sm" className="bg-watney text-white hover:bg-watney/90" onClick={handleSaveSignature} disabled={signatureSaving}>
+                              <Button type="button" size="sm" className="bg-medicareLink text-white hover:bg-medicareLink/90" onClick={handleSaveSignature} disabled={signatureSaving}>
                                 {signatureSaving ? 'Saving...' : 'Save Signature'}
                               </Button>
                             </div>
@@ -638,7 +638,7 @@ export default function EditStarterChecklistForm() {
                     type="submit"
                     size="lg"
                     disabled={submitting}
-                    className="w-full min-w-[200px] bg-watney text-white hover:bg-watney/90 md:w-auto"
+                    className="w-full min-w-[200px] bg-medicareLink text-white hover:bg-medicareLink/90 md:w-auto"
                   >
                     {submitting ? 'Submitting...' : checklistId ? 'Update Checklist' : 'Complete Checklist'}
                   </Button>

@@ -23,10 +23,10 @@ export function DashboardTopNav() {
       <div className="flex items-center gap-4">
         {isCompleted ? (
           <Link to="/dashboard">
-            <img src={logo} className="w-16" />
+            <img src={logo} className="w-36" />
           </Link>
         ) : (
-          <img src={logo} className="w-16" />
+          <img src={logo} className="w-36" />
         )}
       </div>
 
@@ -41,7 +41,7 @@ export function DashboardTopNav() {
         </div>
         <Button
           onClick={handleLogout}
-          className="flex items-center gap-2 rounded-md bg-watney px-3 py-2 text-sm font-medium text-white hover:bg-watney/90"
+          className="flex items-center gap-2 rounded-md bg-medicareLink px-3 py-2 text-sm font-medium text-white hover:bg-medicareLink/90"
         >
           <LogOut className="h-4 w-4" />
           <span className="max-md:hidden">Log out</span>

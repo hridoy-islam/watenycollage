@@ -66,7 +66,7 @@ export function VerticalTabs({ activeTab, onTabChange, children }: VerticalTabsP
                   hover:bg-gray-50
                   ${
                     activeTab === tab.id
-                      ? 'bg-watney text-white hover:bg-watney/90'
+                      ? 'bg-medicareLink text-white hover:bg-medicareLink/90'
                       : 'text-gray-700'
                   }
                 `}

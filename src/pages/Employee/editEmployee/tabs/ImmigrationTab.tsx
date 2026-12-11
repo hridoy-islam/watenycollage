@@ -185,7 +185,7 @@ function ImmigrationTab() {
         <p className="text-sm text-black mt-2 mb-6">
           This file format cannot be safely previewed in the browser.
         </p>
-        <Button onClick={() => handleForceDownload(previewUrl)} className="bg-watney hover:bg-watney/90 text-white">
+        <Button onClick={() => handleForceDownload(previewUrl)} className="bg-medicareLink hover:bg-medicareLink/90 text-white">
           <Download className="mr-2 h-4 w-4" /> Download to View
         </Button>
       </div>
@@ -405,7 +405,7 @@ function ImmigrationTab() {
       });
 
       await fetchImmigrationData();
-      toast({ title: 'Log document updated successfully!', className: 'bg-watney text-white' });
+      toast({ title: 'Log document updated successfully!', className: 'bg-medicareLink text-white' });
       setShowEditLogModal(false);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (err: any) {
@@ -532,7 +532,7 @@ nextCheckDate: new Date(
       await fetchImmigrationData();
       toast({
         title: 'Immigration status updated successfully!',
-        className: 'bg-watney text-white'
+        className: 'bg-medicareLink text-white'
       });
       setShowUpdateModal(false);
     } catch (err: any) {
@@ -549,7 +549,7 @@ nextCheckDate: new Date(
   if (isLoading) {
     return (
       <div className="flex h-64 w-full items-center justify-center">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }
@@ -561,7 +561,7 @@ nextCheckDate: new Date(
         <div className="lg:col-span-1">
           <div className="h-auto rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
             <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-black">
-              <Calendar className="h-5 w-5 text-watney" />
+              <Calendar className="h-5 w-5 text-medicareLink" />
               Immigration Status
             </h2>
 
@@ -591,7 +591,7 @@ nextCheckDate: new Date(
                     "w-full text-white",
                     userData?.noRtwCheck  || leaverData.length > 0
                       ? "bg-gray-300 hover:bg-gray-300 cursor-not-allowed" 
-                      : "bg-watney hover:bg-watney/90"
+                      : "bg-medicareLink hover:bg-medicareLink/90"
                   )}
                 >
                   {userData?.noRtwCheck || leaverData.length > 0 ? 'Update Not Required' : 'Update Next Check Date'}
@@ -605,7 +605,7 @@ nextCheckDate: new Date(
         <div className="lg:col-span-2">
           <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
             <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-black">
-              <History className="h-5 w-5 text-watney" />
+              <History className="h-5 w-5 text-medicareLink" />
               History Log
             </h2>
 
@@ -844,7 +844,7 @@ nextCheckDate: new Date(
               Cancel
             </Button>
             <Button
-              className="bg-watney text-white hover:bg-watney/90"
+              className="bg-medicareLink text-white hover:bg-medicareLink/90"
               onClick={handleSubmitUpdate}
               disabled={
                 isSubmitting || isUploading || uploadedFiles.length === 0 || !newCheckDate
@@ -960,7 +960,7 @@ nextCheckDate: new Date(
             <Button variant="outline" onClick={() => setShowEditLogModal(false)} disabled={isEditLogSubmitting || isUploading}>
               Cancel
             </Button>
-            <Button className="bg-watney hover:bg-watney/90 text-white" onClick={handleSubmitEditLog} disabled={isEditLogSubmitting || isUploading}>
+            <Button className="bg-medicareLink hover:bg-medicareLink/90 text-white" onClick={handleSubmitEditLog} disabled={isEditLogSubmitting || isUploading}>
               {isEditLogSubmitting ? 'Saving...' : 'Save Changes'}
             </Button>
           </DialogFooter>
@@ -1002,7 +1002,7 @@ nextCheckDate: new Date(
             <div className="flex items-center gap-3">
               <Button
                 onClick={() => previewUrl && handleForceDownload(previewUrl)}
-                className="bg-watney text-white hover:bg-watney/90 shadow-sm"
+                className="bg-medicareLink text-white hover:bg-medicareLink/90 shadow-sm"
                 size="sm"
               >
                 <Download className="mr-2 h-4 w-4" /> Download

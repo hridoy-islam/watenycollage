@@ -7,7 +7,7 @@ interface BlinkingDotsProps {
 
 export function BlinkingDots({
   size = 'large',
-  color = 'bg-watney'
+  color = 'bg-medicareLink'
 }: BlinkingDotsProps) {
   const sizeClasses = {
     small: 'w-1.5 h-1.5',

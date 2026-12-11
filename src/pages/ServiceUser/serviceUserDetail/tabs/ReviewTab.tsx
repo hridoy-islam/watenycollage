@@ -262,14 +262,14 @@ export const ReviewTab: React.FC = () => {
         toast({
           title: 'Success!',
           description: 'Review updated successfully',
-          className: 'bg-watney border-none text-white'
+          className: 'bg-medicareLink border-none text-white'
         });
       } else {
         await axiosInstance.post('/review', payload);
         toast({
           title: 'Success!',
           description: 'Review created successfully',
-          className: 'bg-watney border-none text-white'
+          className: 'bg-medicareLink border-none text-white'
         });
       }
       setShowForm(false);
@@ -301,7 +301,7 @@ export const ReviewTab: React.FC = () => {
       toast({
         title: 'Success!',
         description: 'Review deleted successfully',
-        className: 'bg-watney border-none text-white'
+        className: 'bg-medicareLink border-none text-white'
       });
       fetchReviews();
     } catch (error: any) {
@@ -339,7 +339,7 @@ export const ReviewTab: React.FC = () => {
   if (loading) {
     return (
       <div className="flex min-h-[300px] items-center justify-center">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }

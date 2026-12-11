@@ -445,7 +445,7 @@ export function ReviewStep({
         licenseNumber: defaultValues.licenseNumber,
         carOwner: defaultValues.carOwner,
         travelAreas: defaultValues.travelAreas,
-        solelyForCareSquare: defaultValues.solelyForCareSquare,
+        solelyForMedicareLink: defaultValues.solelyForMedicareLink,
         otherEmployers: defaultValues.otherEmployers,
         professionalBody: defaultValues.professionalBody,
         professionalBodyDetails: defaultValues.professionalBodyDetails
@@ -773,7 +773,7 @@ case 1:
         <div className="rounded-lg border border-gray-300 p-4">
           <div className="mb-4">
             <span className="text-lg font-medium">
-              I understand and accept that if I do not comply with the above obligations or should any information come to light following my employment with Care Square which shows that medical information disclosed by myself was misleading or false, Care Square may terminate my employment.
+              I understand and accept that if I do not comply with the above obligations or should any information come to light following my employment with Medicare Link which shows that medical information disclosed by myself was misleading or false, Medicare Link may terminate my employment.
               <span className="text-red-500">*</span>
             </span>
             <HelperTooltip text="Providing false or misleading medical information may result in termination of employment." />
@@ -922,7 +922,7 @@ case 1:
           <tr className="border-b border-gray-300">
             <td className="w-2/3 px-2 py-4 align-top">
               <span className="text-lg font-medium">
-                I understand and accept that if I do not comply with the above obligations or should any information come to light following my employment with Care Square which shows that medical information disclosed by myself was misleading or false, Care Square may terminate my employment.
+                I understand and accept that if I do not comply with the above obligations or should any information come to light following my employment with Medicare Link which shows that medical information disclosed by myself was misleading or false, Medicare Link may terminate my employment.
                 <span className="text-red-500">*</span>
               </span>
               <HelperTooltip text="Providing false or misleading medical information may result in termination of employment." />
@@ -981,7 +981,7 @@ case 1:
                 {defaultValues?.title} {defaultValues?.firstName}{' '}
                 {defaultValues?.initial} {defaultValues?.lastName}
               </span>
-              , hereby authorize Care Square to contact the mentioned referees to avail my reference as a part of the recruitment process.
+              , hereby authorize Medicare Link to contact the mentioned referees to avail my reference as a part of the recruitment process.
               <span className="text-red-500">*</span>
             </span>
             <HelperTooltip text="This authorizes us to contact your references as part of the recruitment process under GDPR guidelines." />
@@ -1041,7 +1041,7 @@ case 1:
           {
             name: "appliedBefore",
             label: "Have you previously applied for a role with this organisation?",
-            tooltip: "Have you applied to Care Square before for any position?"
+            tooltip: "Have you applied to Medicare Link before for any position?"
           }
         ].map((item, index) => (
           <div key={item.name}>
@@ -1094,7 +1094,7 @@ case 1:
                   name="disciplinaryInvestigationDetails"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-watney">
+                      <FormLabel className="text-medicareLink">
                         Please provide details and outcome <span className="text-red-500">*</span>
                         <HelperTooltip text="Provide specific details about the disciplinary process and its final outcome." />
                       </FormLabel>
@@ -1119,7 +1119,7 @@ case 1:
                   name="abuseInvestigationDetails"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-watney">
+                      <FormLabel className="text-medicareLink">
                         Please provide details and outcome <span className="text-red-500">*</span>
                         <HelperTooltip text="Describe the nature of the investigation and its final results." />
                       </FormLabel>
@@ -1157,7 +1157,7 @@ case 1:
                   {defaultValues?.title} {defaultValues?.firstName}{' '}
                   {defaultValues?.initial} {defaultValues?.lastName}
                 </span>
-                , hereby authorize Care Square to contact the mentioned referees to avail my reference as a part of the recruitment process.
+                , hereby authorize Medicare Link to contact the mentioned referees to avail my reference as a part of the recruitment process.
                 <span className="text-red-500">*</span>
               </span>
               <HelperTooltip text="This authorizes us to contact your references as part of the recruitment process under GDPR guidelines." />
@@ -1224,7 +1224,7 @@ case 1:
             {
               name: "appliedBefore",
               label: "Have you previously applied for a role with this organisation?",
-              tooltip: "Have you applied to Care Square before for any position?"
+              tooltip: "Have you applied to Medicare Link before for any position?"
             }
           ].map((item, index) => (
             <React.Fragment key={item.name}>
@@ -1281,7 +1281,7 @@ case 1:
                       name="disciplinaryInvestigationDetails"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-watney">
+                          <FormLabel className="text-medicareLink">
                             <div>
 
                             Please provide details and outcome <span className="text-red-500">*</span>
@@ -1311,7 +1311,7 @@ case 1:
                       name="abuseInvestigationDetails"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-watney">
+                          <FormLabel className="text-medicareLink">
                             <div>
 
                             Please provide details and outcome <span className="text-red-500">*</span>
@@ -1408,7 +1408,7 @@ case 2:
               name="roaDeclarationDetails"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-watney">
+                  <FormLabel className="text-medicareLink">
                     <div>
 
                     Please specify the type, number and dates of all offences{' '}
@@ -1484,7 +1484,7 @@ case 2:
               name="roaDeclarationDetails"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-watney">
+                  <FormLabel className="text-medicareLink">
                     <div>
 
                     Please specify the type, number and dates of all offences{' '}
@@ -1620,7 +1620,7 @@ case 2:
                             <Button
                               type="button"
                               size="sm"
-                              className="bg-watney text-white hover:bg-watney/90"
+                              className="bg-medicareLink text-white hover:bg-medicareLink/90"
                               onClick={handleSaveSignature}
                               disabled={signatureSaving}
                             >
@@ -1686,7 +1686,7 @@ case 2:
       </div>
       <div className="h-2.5 w-full rounded-full bg-gray-200">
         <div
-          className="h-2.5 rounded-full bg-watney transition-all duration-300"
+          className="h-2.5 rounded-full bg-medicareLink transition-all duration-300"
           style={{ width: `${(currentStep / totalSteps) * 100}%` }}
         ></div>
       </div>
@@ -1720,7 +1720,7 @@ case 2:
                 type="button"
                 variant="outline"
                 onClick={handleBack}
-                className="w-full bg-watney text-lg text-white hover:bg-watney/90 sm:w-auto"
+                className="w-full bg-medicareLink text-lg text-white hover:bg-medicareLink/90 sm:w-auto"
               >
                 Back
               </Button>
@@ -1728,7 +1728,7 @@ case 2:
               {/* Save And Exit */}
               <Button
                 onClick={() => saveAndLogout()}
-                className="w-full bg-watney text-white hover:bg-watney/90 sm:w-auto"
+                className="w-full bg-medicareLink text-white hover:bg-medicareLink/90 sm:w-auto"
               >
                 Save And Exit
               </Button>
@@ -1741,7 +1741,7 @@ case 2:
                   disabled={
                     !termsAccepted || !dataProcessingAccepted || !form.watch('signatureUrl') || loading
                   }
-                  className="w-full bg-watney text-lg text-white hover:bg-watney/90 sm:w-auto"
+                  className="w-full bg-medicareLink text-lg text-white hover:bg-medicareLink/90 sm:w-auto"
                 >
                   {loading ? 'Submitting...' : 'Submit Application'}
                 </Button>
@@ -1749,7 +1749,7 @@ case 2:
                 <Button
                   type="button"
                   onClick={handleNext}
-                  className="w-full bg-watney text-lg text-white hover:bg-watney/90 sm:w-auto"
+                  className="w-full bg-medicareLink text-lg text-white hover:bg-medicareLink/90 sm:w-auto"
                 >
                   Save And Next
                 </Button>

@@ -131,7 +131,7 @@ export default function BankDetailsForm() {
   if (loading) {
     return (
       <div className="flex justify-center py-6">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }
@@ -159,8 +159,8 @@ export default function BankDetailsForm() {
   if (isSubmitted) {
     return (
       <div className="flex min-h-screen items-center justify-center p-6">
-        <Card className="w-full max-w-3xl border-t-4 border-t-watney p-8 text-center shadow-lg">
-          <CardTitle className="mb-4 text-3xl text-watney">
+        <Card className="w-full max-w-3xl border-t-4 border-t-medicareLink p-8 text-center shadow-lg">
+          <CardTitle className="mb-4 text-3xl text-medicareLink">
            Thank you!
           </CardTitle>
           <CardDescription className="text-xl text-black pb-4">
@@ -188,11 +188,11 @@ export default function BankDetailsForm() {
         <Card className="overflow-hidden border-0 shadow-xl">
           <CardHeader className="border-b border-gray-100 bg-white">
             <div className="flex items-center justify-between">
-              <CardTitle className="text-2xl font-bold text-watney">
+              <CardTitle className="text-2xl font-bold text-medicareLink">
                 Bank Account Details
               </CardTitle>
               <Button
-                className="border-none bg-watney text-white hover:bg-watney/90"
+                className="border-none bg-medicareLink text-white hover:bg-medicareLink/90"
                 onClick={() => navigate(-1)}
               >
                 <MoveLeft className="mr-2 h-4 w-4" />
@@ -406,7 +406,7 @@ export default function BankDetailsForm() {
                     type="submit"
                     size="lg"
                     disabled={submitting}
-                    className="w-full min-w-[200px] bg-watney text-white hover:bg-watney/90 md:w-auto"
+                    className="w-full min-w-[200px] bg-medicareLink text-white hover:bg-medicareLink/90 md:w-auto"
                   >
                     {submitting ? 'Saving...' : 'Save Bank Details'}
                   </Button>

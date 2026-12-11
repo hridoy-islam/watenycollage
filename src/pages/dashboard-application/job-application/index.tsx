@@ -110,7 +110,7 @@ export default function JobApplicationPage() {
   if (loading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }
@@ -127,7 +127,7 @@ export default function JobApplicationPage() {
           <Button
             variant="outline"
             onClick={() => navigate('/dashboard/recruitment/jobs')}
-            className="y mt-4 bg-watney text-white hover:bg-watney/90"
+            className="y mt-4 bg-medicareLink text-white hover:bg-medicareLink/90"
           >
             <MoveLeft />
             Back
@@ -136,7 +136,7 @@ export default function JobApplicationPage() {
           <Button
             variant="outline"
             onClick={() => navigate('/dashboard')}
-            className="y mt-4 bg-watney text-white hover:bg-watney/90"
+            className="y mt-4 bg-medicareLink text-white hover:bg-medicareLink/90"
           >
             <MoveLeft />
             Back to Dashboard
@@ -155,7 +155,7 @@ export default function JobApplicationPage() {
         <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">{job.jobTitle}</h1>
 
         {/* Application Deadline */}
-        <div className="mt-2 inline-flex items-center rounded-full bg-watney/10 px-3 py-1 text-xs sm:text-sm text-watney">
+        <div className="mt-2 inline-flex items-center rounded-full bg-medicareLink/10 px-3 py-1 text-xs sm:text-sm text-medicareLink">
           <span>
             Deadline: {moment(job.applicationDeadline).format(DATE_FORMAT)}
           </span>
@@ -168,7 +168,7 @@ export default function JobApplicationPage() {
           <Button
             variant="outline"
             onClick={() => navigate('/dashboard/recruitment/jobs')}
-            className="flex items-center gap-2 bg-watney text-white hover:bg-watney/90 px-4 py-2 text-sm sm:text-base"
+            className="flex items-center gap-2 bg-medicareLink text-white hover:bg-medicareLink/90 px-4 py-2 text-sm sm:text-base"
           >
             <MoveLeft />
             Back
@@ -177,7 +177,7 @@ export default function JobApplicationPage() {
           <Button
             variant="outline"
             onClick={() => navigate('/dashboard')}
-            className="flex items-center gap-2 bg-watney text-white hover:bg-watney/90 px-4 py-2 text-sm sm:text-base"
+            className="flex items-center gap-2 bg-medicareLink text-white hover:bg-medicareLink/90 px-4 py-2 text-sm sm:text-base"
           >
             <MoveLeft />
             Back to Dashboard
@@ -220,7 +220,7 @@ export default function JobApplicationPage() {
               <Button
                 type="submit"
                 disabled={submitting}
-                className="flex items-center justify-center gap-2 bg-watney px-6 py-2 text-white transition-colors duration-200 hover:bg-watney/90"
+                className="flex items-center justify-center gap-2 bg-medicareLink px-6 py-2 text-white transition-colors duration-200 hover:bg-medicareLink/90"
               >
                 {submitting ? <BlinkingDots size="small" color="bg-white" /> : 'Apply Now'}
               </Button>

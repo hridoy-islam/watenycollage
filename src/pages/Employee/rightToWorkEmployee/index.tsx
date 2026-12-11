@@ -172,7 +172,7 @@ function RtwPage() {
       await axiosInstance.patch(`/right-to-work/${rtwId}`, payload);
       toast({
         title: 'RTW information updated successfully!',
-        className: 'bg-watney text-white'
+        className: 'bg-medicareLink text-white'
       });
       fetchData();
     } catch (err: any) {
@@ -217,7 +217,7 @@ function RtwPage() {
               </div>
             </div>
             <Button
-              className="flex flex-row items-center gap-2 bg-watney text-white hover:bg-watney/90"
+              className="flex flex-row items-center gap-2 bg-medicareLink text-white hover:bg-medicareLink/90"
               onClick={() => navigate(-1)}
             >
               <MoveLeft className="h-4 w-4" />
@@ -237,7 +237,7 @@ function RtwPage() {
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             <div>
-              <label className="mb-2 block text-sm font-medium text-gray-700">
+              <label className="mb-2 block text-sm font-medium text-black">
                 Right To Work Start Date
               </label>
               <DatePicker
@@ -254,7 +254,7 @@ function RtwPage() {
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-medium text-gray-700">
+              <label className="mb-2 block text-sm font-medium text-black">
                 Right To Work Expiry Date
               </label>
               <DatePicker
@@ -271,7 +271,7 @@ function RtwPage() {
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-medium text-gray-700">
+              <label className="mb-2 block text-sm font-medium text-black">
                 Status
               </label>
               <Select
@@ -296,7 +296,7 @@ function RtwPage() {
 
           <div className="mt-6 flex flex-row gap-8">
             <div className="w-full md:w-1/3">
-              <label className="mb-2 block text-sm font-medium text-gray-700">
+              <label className="mb-2 block text-sm font-medium text-black">
                 Next Scheduled Check
               </label>
               <div className="flex items-center gap-2">
@@ -330,7 +330,7 @@ function RtwPage() {
           <div className="mt-6 flex justify-end text-white">
             <Button
               onClick={handleSave}
-              className="bg-watney text-white hover:bg-watney/90"
+              className="bg-medicareLink text-white hover:bg-medicareLink/90"
             >
               Save Changes
             </Button>
@@ -346,7 +346,7 @@ function RtwPage() {
             </div>
             <button
               onClick={() => setShowUploadModal(true)}
-              className="flex items-center gap-2 rounded-lg bg-watney px-4 py-2 text-white transition-colors hover:bg-blue-700"
+              className="flex items-center gap-2 rounded-lg bg-medicareLink px-4 py-2 text-white transition-colors hover:bg-blue-700"
             >
               <Upload className="h-4 w-4" />
               Upload

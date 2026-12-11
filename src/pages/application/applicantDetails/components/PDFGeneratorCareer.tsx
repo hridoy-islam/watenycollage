@@ -20,7 +20,7 @@ export default function PDFGenerator({ application, applicationJob }: PDFGenerat
   }
 
   return (
-    <Button onClick={handleGeneratePDF} className="bg-watney text-white hover:bg-watney/90">
+    <Button onClick={handleGeneratePDF} className="bg-medicareLink text-white hover:bg-medicareLink/90">
       <FileDown className="mr-2 h-4 w-4" />
       Export PDF
     </Button>

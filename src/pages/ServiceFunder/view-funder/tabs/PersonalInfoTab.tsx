@@ -46,14 +46,14 @@ const PersonalInfoTab: React.FC<PersonalInfoTabProps> = ({
   ];
 
   const branchOptions = [
-    { value: 'everycare-romford', label: 'Care Square' },
+    { value: 'medicarelink-romford', label: 'Medicare Link' },
     { value: 'staff-hours', label: 'Staff Hours' },
  
   ];
 
   // 🔹 Dynamically compute area options based on branch
   const areaOptions = useMemo(() => {
-    if (formData.branch === 'everycare-romford') {
+    if (formData.branch === 'medicarelink-romford') {
       return [
        { value: 'romford-north', label: 'Romford North' },
     { value: 'romford-south', label: 'Romford South' }

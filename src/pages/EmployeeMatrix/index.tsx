@@ -85,8 +85,8 @@ export default function EmployeeMatrixPage() {
     <Card className="shadow-sm min-h-screen">
       <CardHeader>
         <div className="flex items-center space-x-3">
-          <div className="rounded-lg bg-watney/10 p-2">
-            <Grid3X3 className="h-6 w-6 text-watney" />
+          <div className="rounded-lg bg-medicareLink/10 p-2">
+            <Grid3X3 className="h-6 w-6 text-medicareLink" />
           </div>
           <div>
             <h1 className="text-2xl font-bold text-black">Employee Matrix</h1>

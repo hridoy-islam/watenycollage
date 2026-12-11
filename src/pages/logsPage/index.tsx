@@ -75,12 +75,12 @@ function ApplicantLogsPage() {
       {/* Header Section */}
       <div className="mb-6 flex items-center justify-between">
         <h2 className="text-2xl font-semibold flex items-center gap-2">
-           <Activity className="h-6 w-6 text-watney" />
+           <Activity className="h-6 w-6 text-medicareLink" />
            {studentName ? `${studentName}'s` : 'Applicant'} Activity Logs
         </h2>
         
         <Button
-          className="bg-watney text-white hover:bg-watney/90"
+          className="bg-medicareLink text-white hover:bg-medicareLink/90"
           onClick={() => navigate(-1)}
         >
           <MoveLeft className="mr-2 h-4 w-4" />
@@ -92,7 +92,7 @@ function ApplicantLogsPage() {
       <div className="rounded-lg bg-white p-4 shadow-lg">
         {loadingLogs ? (
           <div className="flex justify-center py-12">
-            <BlinkingDots size="large" color="bg-watney" />
+            <BlinkingDots size="large" color="bg-medicareLink" />
           </div>
         ) : logs.length > 0 ? (
           <>

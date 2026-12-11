@@ -333,7 +333,7 @@ function RightToWorkTab() {
       await fetchRTWData();
       toast({
         title: 'Log document updated successfully!',
-        className: 'bg-watney text-white'
+        className: 'bg-medicareLink text-white'
       });
       setShowEditLogModal(false);
     } catch (err: any) {
@@ -526,7 +526,7 @@ function RightToWorkTab() {
         </p>
         <Button
           onClick={() => handleForceDownload(previewUrl)}
-          className="bg-watney text-white hover:bg-watney/90"
+          className="bg-medicareLink text-white hover:bg-medicareLink/90"
         >
           <Download className="mr-2 h-4 w-4" /> Download to View
         </Button>
@@ -567,7 +567,7 @@ function RightToWorkTab() {
       await fetchRTWData();
       toast({
         title: 'RTW check updated successfully!',
-        className: 'bg-watney text-white'
+        className: 'bg-medicareLink text-white'
       });
       setShowUpdateModal(false);
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -585,7 +585,7 @@ function RightToWorkTab() {
   if (isLoading) {
     return (
       <div className="flex h-64 w-full items-center justify-center">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }
@@ -634,7 +634,7 @@ function RightToWorkTab() {
         <div className="lg:col-span-1">
           <div className="h-auto rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
             <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-black">
-              <Calendar className="h-5 w-5 text-watney" />
+              <Calendar className="h-5 w-5 text-medicareLink" />
               RTW Status
             </h2>
 
@@ -666,7 +666,7 @@ function RightToWorkTab() {
                     'w-full text-white',
                     userData?.noRtwCheck
                       ? 'cursor-not-allowed bg-gray-300 hover:bg-gray-300'
-                      : 'bg-watney hover:bg-watney/90'
+                      : 'bg-medicareLink hover:bg-medicareLink/90'
                   )}
                 >
                   {userData?.noRtwCheck || leaverData.length > 0
@@ -682,7 +682,7 @@ function RightToWorkTab() {
         <div className="lg:col-span-2">
           <div className=" rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
             <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-black">
-              <History className="h-5 w-5 text-watney" />
+              <History className="h-5 w-5 text-medicareLink" />
               History Log
             </h2>
 
@@ -939,7 +939,7 @@ function RightToWorkTab() {
               Cancel
             </Button>
             <Button
-              className="bg-watney text-white hover:bg-watney/90"
+              className="bg-medicareLink text-white hover:bg-medicareLink/90"
               onClick={handleSubmitUpdate}
               disabled={
                 isSubmitting ||
@@ -970,7 +970,7 @@ function RightToWorkTab() {
             <div className="flex items-center gap-3">
               <Button
                 onClick={() => previewUrl && handleForceDownload(previewUrl)}
-                className="bg-watney text-white shadow-sm hover:bg-watney/90"
+                className="bg-medicareLink text-white shadow-sm hover:bg-medicareLink/90"
                 size="sm"
               >
                 <Download className="mr-2 h-4 w-4" /> Download
@@ -1146,7 +1146,7 @@ function RightToWorkTab() {
               Cancel
             </Button>
             <Button
-              className="bg-watney text-white hover:bg-watney/90"
+              className="bg-medicareLink text-white hover:bg-medicareLink/90"
               onClick={handleSubmitEditLog}
               disabled={isEditLogSubmitting || isUploading}
             >

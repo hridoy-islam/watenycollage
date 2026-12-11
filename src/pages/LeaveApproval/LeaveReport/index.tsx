@@ -101,7 +101,7 @@ const generateHolidayYears = (backward = 20, forward = 50) => {
   return years;
 };
 
-const INSTITUTION_NAME = 'Care Square';
+const INSTITUTION_NAME = 'Medicare Link';
 
 const formatLocalDate = (date: Date) => {
   return moment(date).startOf('day').format('DD MMM YYYY');
@@ -505,7 +505,7 @@ const LeaveReportPage: React.FC = () => {
         <div className="flex flex-wrap items-center gap-6">
           {/* react-select Running Year Dropdown */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-semibold text-gray-800">
+            <label className="text-sm font-semibold text-black">
               Holiday Year
             </label>
             <div className="w-[180px]">
@@ -522,7 +522,7 @@ const LeaveReportPage: React.FC = () => {
 
           {/* Date Picker (Range) */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-semibold text-gray-800">
+            <label className="text-sm font-semibold text-black">
               Holiday Duration
             </label>
             <div className="flex h-[38px] items-center rounded-md border border-[#cccccc] bg-white px-3">
@@ -613,7 +613,7 @@ const LeaveReportPage: React.FC = () => {
               <TableRow className="border-none hover:bg-transparent">
                 <TableCell colSpan={7}>
                   <div className="flex justify-center py-4">
-                    <BlinkingDots size="large" color="bg-watney" />
+                    <BlinkingDots size="large" color="bg-medicareLink" />
                   </div>
                 </TableCell>
               </TableRow>

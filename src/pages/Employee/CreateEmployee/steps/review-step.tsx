@@ -597,14 +597,14 @@ export function ReviewStep({
             type="button"
             variant="outline"
             onClick={handleBack}
-            className="bg-watney text-white hover:bg-watney/90 w-full sm:w-auto"
+            className="bg-medicareLink text-white hover:bg-medicareLink/90 w-full sm:w-auto"
           >
             Back
           </Button>
           <Button
             type="submit"
             disabled={!termsAccepted || !dataProcessingAccepted || submitting}
-            className="bg-watney text-white hover:bg-watney/90 w-full sm:w-auto"
+            className="bg-medicareLink text-white hover:bg-medicareLink/90 w-full sm:w-auto"
           >
             {submitting ? 'Creating...' : 'Create Employee'}
           </Button>

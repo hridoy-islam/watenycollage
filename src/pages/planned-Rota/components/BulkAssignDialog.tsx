@@ -273,7 +273,7 @@ export default function BulkAssignDialog({
             {/* 1. Select Department */}
             <div>
               <div className="mb-3 flex items-center gap-2">
-                <Building className="h-5 w-5 text-watney" />
+                <Building className="h-5 w-5 text-medicareLink" />
                 <h3 className="text-sm font-bold ">1. Select Department</h3>
               </div>
               <Select
@@ -297,7 +297,7 @@ export default function BulkAssignDialog({
             </div>
 
             <div className="flex items-center gap-2">
-              <Users className="h-5 w-5 text-watney" />
+              <Users className="h-5 w-5 text-medicareLink" />
               <h3 className="text-sm font-bold ">2. Select Staff</h3>
             </div>
 
@@ -312,7 +312,7 @@ export default function BulkAssignDialog({
                   <button
                     onClick={selectAll}
                     disabled={!departmentId || unselectedUsers.length === 0}
-                    className="text-xs font-bold text-watney hover:text-watney disabled:opacity-50"
+                    className="text-xs font-bold text-medicareLink hover:text-medicareLink disabled:opacity-50"
                   >
                     Select All
                   </button>
@@ -339,7 +339,7 @@ export default function BulkAssignDialog({
                             src={user?.image || '/placeholder.png'}
                             alt={user?.name || 'User'}
                           />
-                          <AvatarFallback className="bg-blue-100 text-[10px] font-bold text-watney">
+                          <AvatarFallback className="bg-blue-100 text-[10px] font-bold text-medicareLink">
                             {getInitials(
                               user?.firstName,
                               user?.lastName,
@@ -357,9 +357,9 @@ export default function BulkAssignDialog({
               </div>
 
               {/* Selected Staff */}
-              <div className="bg-watney/10/20 flex flex-1 flex-col overflow-hidden rounded-lg border border-blue-200 shadow-sm">
-                <div className="bg-watney/10/50 flex items-center justify-between border-b border-blue-100 p-3">
-                  <span className="text-xs font-bold text-watney">
+              <div className="bg-medicareLink/10/20 flex flex-1 flex-col overflow-hidden rounded-lg border border-blue-200 shadow-sm">
+                <div className="bg-medicareLink/10/50 flex items-center justify-between border-b border-blue-100 p-3">
+                  <span className="text-xs font-bold text-medicareLink">
                     Selected ({selectedEmployees.length})
                   </span>
                   <button
@@ -382,7 +382,7 @@ export default function BulkAssignDialog({
                         onClick={() => toggleEmployee(user)}
                         className="group flex cursor-pointer items-center gap-3 rounded-md border border-blue-100 bg-white p-2 shadow-sm transition-colors hover:border-red-200"
                       >
-                        <div className="flex h-4 w-4 flex-shrink-0 items-center justify-center rounded border-watney bg-watney group-hover:border-red-500 group-hover:bg-red-500">
+                        <div className="flex h-4 w-4 flex-shrink-0 items-center justify-center rounded border-medicareLink bg-medicareLink group-hover:border-red-500 group-hover:bg-red-500">
                           <Check className="h-3 w-3 text-white" />
                         </div>
                         <Avatar className="h-7 w-7">
@@ -390,7 +390,7 @@ export default function BulkAssignDialog({
                             src={user?.image || '/placeholder.png'}
                             alt={user?.name || 'User'}
                           />
-                          <AvatarFallback className="bg-blue-100 text-[10px] font-bold text-watney">
+                          <AvatarFallback className="bg-blue-100 text-[10px] font-bold text-medicareLink">
                             {getInitials(
                               user?.firstName,
                               user?.lastName,
@@ -414,7 +414,7 @@ export default function BulkAssignDialog({
             {/* Date Range */}
             <div>
               <div className="mb-4 flex items-center gap-2">
-                <CalendarIcon className="h-5 w-5 text-watney" />
+                <CalendarIcon className="h-5 w-5 text-medicareLink" />
                 <h3 className="text-sm font-bold ">Select Date Range</h3>
               </div>
               <div className="flex gap-4">
@@ -427,7 +427,7 @@ export default function BulkAssignDialog({
                       selected={startDate}
                       onChange={setStartDate}
                       dateFormat="dd-MM-yyyy"
-                      className="flex h-10 w-full rounded-md border border-gray-300 bg-white px-3 py-2 pl-10 text-sm focus:border-transparent focus:outline-none focus:ring-2 focus:ring-watney"
+                      className="flex h-10 w-full rounded-md border border-gray-300 bg-white px-3 py-2 pl-10 text-sm focus:border-transparent focus:outline-none focus:ring-2 focus:ring-medicareLink"
                       placeholderText="Select start date"
                       wrapperClassName="w-full"
                     />
@@ -444,7 +444,7 @@ export default function BulkAssignDialog({
                       onChange={setEndDate}
                       dateFormat="dd-MM-yyyy"
                       // minDate={startDate || undefined}
-                      className="flex h-10 w-full rounded-md border border-gray-300 bg-white px-3 py-2 pl-10 text-sm focus:border-transparent focus:outline-none focus:ring-2 focus:ring-watney"
+                      className="flex h-10 w-full rounded-md border border-gray-300 bg-white px-3 py-2 pl-10 text-sm focus:border-transparent focus:outline-none focus:ring-2 focus:ring-medicareLink"
                       placeholderText="Select end date"
                       wrapperClassName="w-full"
                     />
@@ -457,7 +457,7 @@ export default function BulkAssignDialog({
             {/* Shift Details */}
             <div>
               <div className="mb-4 flex items-center gap-2">
-                <Clock className="h-5 w-5 text-watney" />
+                <Clock className="h-5 w-5 text-medicareLink" />
                 <h3 className="text-sm font-bold ">Shift Details</h3>
               </div>
 

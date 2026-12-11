@@ -671,9 +671,9 @@ export function PostEmployementStep({
       //               <FormLabel className="text-lg">
       //                 I understand and accept that if I do not comply with the
       //                 above obligations or should any information come to light
-      //                 following my employment with Care Square which shows
+      //                 following my employment with Medicare Link which shows
       //                 that medical information disclosed by myself was
-      //                 misleading or false, Care Square may terminate my
+      //                 misleading or false, Medicare Link may terminate my
       //                 employment.
       //               </FormLabel>
       //             </div>
@@ -726,7 +726,7 @@ export function PostEmployementStep({
       //                     {defaultValues?.title} {defaultValues?.firstName}{' '}
       //                     {defaultValues?.initial} {defaultValues?.lastName}
       //                   </span>
-      //                   , hereby authorize Care Square to contact the mentioned referees to avail my reference as a part of the recruitment process.
+      //                   , hereby authorize Medicare Link to contact the mentioned referees to avail my reference as a part of the recruitment process.
       //                   <span className="text-red-500">*</span>
       //                 </span>
       //               </td>
@@ -826,7 +826,7 @@ export function PostEmployementStep({
       //                     name="disciplinaryInvestigationDetails"
       //                     render={({ field }) => (
       //                       <FormItem>
-      //                         <FormLabel className="text-watney">
+      //                         <FormLabel className="text-medicareLink">
       //                           Please provide details and outcome{' '}
       //                           <span className="text-red-500">*</span>
       //                         </FormLabel>
@@ -893,7 +893,7 @@ export function PostEmployementStep({
       //                     name="abuseInvestigationDetails"
       //                     render={({ field }) => (
       //                       <FormItem>
-      //                         <FormLabel className="text-watney">
+      //                         <FormLabel className="text-medicareLink">
       //                           Please provide details and outcome{' '}
       //                           <span className="text-red-500">*</span>
       //                         </FormLabel>
@@ -1489,7 +1489,7 @@ export function PostEmployementStep({
               <Button
                 type="button"
                 variant="outline"
-                className=" bg-watney  text-lg text-white hover:bg-watney/90"
+                className=" bg-medicareLink  text-lg text-white hover:bg-medicareLink/90"
                 onClick={handleBack}
               >
                 Back
@@ -1497,7 +1497,7 @@ export function PostEmployementStep({
 
               <Button
                 onClick={() => saveAndLogout()}
-                className="bg-watney  text-white hover:bg-watney/90"
+                className="bg-medicareLink  text-white hover:bg-medicareLink/90"
               >
                 Save And Exit
               </Button>
@@ -1505,14 +1505,14 @@ export function PostEmployementStep({
               {currentStep === totalSteps ? (
                 <Button
                   type="submit"
-                  className=" bg-watney  text-lg text-white hover:bg-watney/90"
+                  className=" bg-medicareLink  text-lg text-white hover:bg-medicareLink/90"
                 >
                   Save and Next
                 </Button>
               ) : (
                 <Button
                   type="button"
-                  className=" bg-watney  text-lg text-white hover:bg-watney/90"
+                  className=" bg-medicareLink  text-lg text-white hover:bg-medicareLink/90"
                   onClick={handleNextClick} // Use the new handler
                 >
                   Save and Next

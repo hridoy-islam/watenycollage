@@ -34,8 +34,9 @@ const baseStyles = StyleSheet.create({
     maxWidth: '33.33%'
   },
   logo: {
-    width: 100,
-    height: 60
+    width: 150,
+    height: 46,
+    objectFit: 'contain',
   },
   companyName: {
     fontSize: 16,
@@ -328,9 +329,9 @@ const InterviewPDF: React.FC<PDFProps> = ({
           <View style={styles.headerTop}>
             {/* Left: Company Contact Info */}
             <View style={styles.companyInfoLeft}>
-              <Text>Care Square</Text>
-              <Text>11 Birch Rd, Romford RM7 8DR</Text>
-              <Text>Tel: 01708 693 123</Text>
+              <Text>Medicare Link</Text>
+              <Text>65 Cranbrook Road, Ilford, London, IG1 4PG</Text>
+              <Text>Tel: 02030111145</Text>
             </View>
 
             {/* Center: Logo + Company Name */}
@@ -340,8 +341,8 @@ const InterviewPDF: React.FC<PDFProps> = ({
 
             {/* Right: Contact Details */}
             <View style={{ flex: 1, fontSize: 9, textAlign: 'right' }}>
-              <Text>Email: info@caresquare.org.uk</Text>
-              <Text>Website: www.caresquare.org.uk</Text>
+              <Text>Email: info@medicarelink.co.uk</Text>
+              <Text>Website: www.medicarelink.co.uk</Text>
             </View>
           </View>
         </View>

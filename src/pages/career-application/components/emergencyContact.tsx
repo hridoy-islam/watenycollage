@@ -245,20 +245,20 @@ export function EmergencyContact({
           <Button
             type="button"
             variant="outline"
-            className="bg-watney text-white hover:bg-watney/90"
+            className="bg-medicareLink text-white hover:bg-medicareLink/90"
             onClick={handleBack}
           >
             Back
           </Button>
           <Button
               onClick={() => saveAndLogout()}
-              className="bg-watney  text-white hover:bg-watney/90"
+              className="bg-medicareLink  text-white hover:bg-medicareLink/90"
             >
               Save And Exit
             </Button>
           <Button
             type="submit"
-            className="bg-watney text-white hover:bg-watney/90"
+            className="bg-medicareLink text-white hover:bg-medicareLink/90"
           >
            Save And Next
           </Button>

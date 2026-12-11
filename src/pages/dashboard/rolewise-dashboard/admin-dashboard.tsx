@@ -14,7 +14,7 @@ export function AdminDashboard() {
         >
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-2xl font-bold">Recruitment</CardTitle>
-            <Briefcase className="h-8 w-8 text-watney" />
+            <Briefcase className="h-8 w-8 text-medicareLink" />
           </CardHeader>
           <CardContent>
             <p>
@@ -28,7 +28,7 @@ export function AdminDashboard() {
         >
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-2xl font-bold">People Planner</CardTitle>
-            <Users className="h-8 w-8 text-watney" />
+            <Users className="h-8 w-8 text-medicareLink" />
           </CardHeader>
           <CardContent>
             <p>
@@ -42,7 +42,7 @@ export function AdminDashboard() {
         >
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-2xl font-bold">HR</CardTitle>
-            <UserCog className="h-8 w-8 text-watney" />
+            <UserCog className="h-8 w-8 text-medicareLink" />
           </CardHeader>
           <CardContent>
             <p>

@@ -124,9 +124,9 @@ export default function DocumentData({
           href={fileUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center space-x-2 text-sm font-medium text-gray-900 hover:text-watney/90"
+          className="flex items-center space-x-2 text-sm font-medium text-gray-900 hover:text-medicareLink/90"
         >
-          <Button className="bg-watney text-white hover:bg-watney/90">
+          <Button className="bg-medicareLink text-white hover:bg-medicareLink/90">
             View <ExternalLink className="ml-1 h-3 w-3" />
           </Button>
         </a>
@@ -324,7 +324,7 @@ export default function DocumentData({
                     <Button
                       type="button"
                       onClick={() => openUploader(field)}
-                      className="ml-4 flex items-center space-x-1 rounded-lg bg-watney px-4 py-2 text-white hover:bg-watney/90"
+                      className="ml-4 flex items-center space-x-1 rounded-lg bg-medicareLink px-4 py-2 text-white hover:bg-medicareLink/90"
                     >
                       <Upload className="h-4 w-4" />
                       <span>Upload</span>
@@ -343,7 +343,7 @@ export default function DocumentData({
               <Button
                 type="button"
                 onClick={handleSubmit}
-                className="bg-watney text-white hover:bg-watney/90"
+                className="bg-medicareLink text-white hover:bg-medicareLink/90"
               >
                 Save Documents
               </Button>

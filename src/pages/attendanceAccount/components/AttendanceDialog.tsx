@@ -77,7 +77,7 @@ export function AttendanceDialog({
           description: initialData
             ? 'Record updated successfully.'
             : 'You have successfully created an account.',
-          className: 'bg-watney border-none text-white'
+          className: 'bg-medicareLink border-none text-white'
         });
         onSuccess();
         onOpenChange(false);
@@ -151,7 +151,7 @@ export function AttendanceDialog({
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="bg-watney text-white hover:bg-watney/90"
+              className="bg-medicareLink text-white hover:bg-medicareLink/90"
             >
               {initialData ? 'Save Changes' : 'Create Account'}
             </Button>

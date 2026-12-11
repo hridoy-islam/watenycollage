@@ -98,9 +98,9 @@ const applicationDetailsSchema = z
       invalid_type_error: 'Please select if you own a car'
     }),
     travelAreas: z.string().min(1, { message: 'Please specify travel areas' }),
-    solelyForCareSquare: z.boolean({
-      required_error: 'Please select if you will work solely for Care Square',
-      invalid_type_error: 'Please select if you will work solely for Care Square'
+    solelyForMedicareLink: z.boolean({
+      required_error: 'Please select if you will work solely for Medicare Link',
+      invalid_type_error: 'Please select if you will work solely for Medicare Link'
     }),
     otherEmployers: z.string().optional(),
     professionalBody: z.boolean({
@@ -130,7 +130,7 @@ const applicationDetailsSchema = z
       }
     }
 
-    if (data.solelyForCareSquare === false && !data.otherEmployers) {
+    if (data.solelyForMedicareLink === false && !data.otherEmployers) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         message: 'Please provide other employer(s)',
@@ -189,7 +189,7 @@ export function ApplicationDetailsStep({
   licenseNumber: '',
   carOwner: undefined as any,
   travelAreas: '',
-  solelyForCareSquare: undefined as any,
+  solelyForMedicareLink: undefined as any,
   otherEmployers: '',
   professionalBody: undefined as any,
   professionalBodyDetails: ''
@@ -338,7 +338,7 @@ useEffect(() => {
                   name="otherLanguages"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-watney">
+                      <FormLabel className="text-medicareLink">
                         <div>
                           If Yes, specify language(s){' '}
                           <span className="text-red-500">*</span>
@@ -451,7 +451,7 @@ useEffect(() => {
                   name="licenseNumber"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-watney">
+                      <FormLabel className="text-medicareLink">
                         <div>
                           Valid Uk Driving license{' '}
                           <span className="text-red-500">*</span>
@@ -536,18 +536,18 @@ useEffect(() => {
                 )}
               />
 
-              {/* Solely for Care Square */}
+              {/* Solely for Medicare Link */}
               <FormField
                 control={form.control}
-                name="solelyForCareSquare"
+                name="solelyForMedicareLink"
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
                       <div>
-                        Will you be working solely for Care Square?
+                        Will you be working solely for Medicare Link?
                         <span className="text-red-500">*</span>
                       </div>
-                      <HelperTooltip text="Select 'Yes' if you intend to work exclusively for Care Square and not for any other employer. e.g., Yes" />
+                      <HelperTooltip text="Select 'Yes' if you intend to work exclusively for Medicare Link and not for any other employer. e.g., Yes" />
                     </FormLabel>
                     <Select
                       options={yesNoOptions}
@@ -576,13 +576,13 @@ useEffect(() => {
               />
 
               {/* Other Employers */}
-              {form.watch('solelyForCareSquare') === false && (
+              {form.watch('solelyForMedicareLink') === false && (
                 <FormField
                   control={form.control}
                   name="otherEmployers"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-watney">
+                      <FormLabel className="text-medicareLink">
                         <div>
                           Who else do you work for?{' '}
                           <span className="text-red-500">*</span>
@@ -651,7 +651,7 @@ useEffect(() => {
                   name="professionalBodyDetails"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-watney">
+                      <FormLabel className="text-medicareLink">
                         <div>
                           Please provide details{' '}
                           <span className="text-red-500">*</span>
@@ -839,7 +839,7 @@ useEffect(() => {
                   name="referralEmployee"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-watney">
+                      <FormLabel className="text-medicareLink">
                         <div>
                           Referred by (Employee Name)
                           <span className="text-red-500">*</span>
@@ -879,7 +879,7 @@ useEffect(() => {
                       type="button"
                       variant="outline"
                       size={'default'}
-                      className="bg-watney hover:bg-watney/90 "
+                      className="bg-medicareLink hover:bg-medicareLink/90 "
                       onClick={() => {
                         const days = [
                           'monday',
@@ -1021,21 +1021,21 @@ useEffect(() => {
                 type="button"
                 variant="outline"
                 onClick={handleBack}
-                className="w-full bg-watney text-lg text-white hover:bg-watney/90 sm:w-auto"
+                className="w-full bg-medicareLink text-lg text-white hover:bg-medicareLink/90 sm:w-auto"
               >
                 Back
               </Button>
 
               <Button
                 onClick={() => saveAndLogout()}
-                className="w-full bg-watney text-white hover:bg-watney/90 sm:w-auto"
+                className="w-full bg-medicareLink text-white hover:bg-medicareLink/90 sm:w-auto"
               >
                 Save And Exit
               </Button>
 
               <Button
                 type="submit"
-                className="w-full bg-watney text-lg text-white hover:bg-watney/90 sm:w-auto"
+                className="w-full bg-medicareLink text-lg text-white hover:bg-medicareLink/90 sm:w-auto"
               >
                 Save And Next
               </Button>

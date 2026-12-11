@@ -31,8 +31,8 @@ const MOCK_DATA: Record<string, string> = {
   availableFromDate: '15-09-2025',
   applicationDate: '01-09-2025',
   jobTitle: 'Senior Care Assistant',
-  admin: 'Care Square',
-  adminEmail: 'info@caresquare.org.uk',
+  admin: 'Medicare Link',
+  adminEmail: 'info@medicarelink.co.uk',
   userSignature: '/signature.png',
     'signature id="1"': '/officer-signature.png', // 👈 will be rendered as an Image
 
@@ -58,8 +58,9 @@ const styles = StyleSheet.create({
     marginBottom: 5
   },
   logo: {
-    width: 90,
-    height: 50
+    width: 150,
+    height: 46,
+    objectFit: 'contain',
   },
   body: {
     fontSize: 10,

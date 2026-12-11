@@ -220,7 +220,7 @@ const onSubmit = async (data: ServiceUserFormData) => {
     toast({
       title: 'Success!',
       description: 'Service user has been created successfully.',
-      className: 'bg-watney border-none text-white'
+      className: 'bg-medicareLink border-none text-white'
     });
 
     if (assessmentId) {
@@ -301,7 +301,7 @@ const onSubmit = async (data: ServiceUserFormData) => {
                   <Button
                     type="button"
                     onClick={nextStep}
-                    className="hover:bg-watney/90 flex items-center space-x-2 bg-watney text-white"
+                    className="hover:bg-medicareLink/90 flex items-center space-x-2 bg-medicareLink text-white"
                   >
                     <span>Next</span>
                     <ChevronRight className="h-4 w-4" />
@@ -311,7 +311,7 @@ const onSubmit = async (data: ServiceUserFormData) => {
                     type="button"
                     onClick={handleSubmit(onSubmit)}
                     disabled={isSubmitting}
-                    className="flex items-center space-x-2 bg-watney text-white hover:bg-watney/90 disabled:cursor-not-allowed disabled:opacity-50 "
+                    className="flex items-center space-x-2 bg-medicareLink text-white hover:bg-medicareLink/90 disabled:cursor-not-allowed disabled:opacity-50 "
                   >
                     {isSubmitting ? (
                       <>

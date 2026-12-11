@@ -150,7 +150,7 @@ const ShiftBlock = ({
             }
           : undefined
       }
-      className={`group/shift relative mx-auto flex min-h-[44px] w-full min-w-[50px] cursor-pointer flex-col items-center justify-center rounded-md border p-1 shadow-sm transition-all duration-200 hover:scale-105 hover:brightness-105 ${isTheme ? 'border-watney bg-watney text-white' : ''} ${isPending ? 'opacity-80' : ''}`}
+      className={`group/shift relative mx-auto flex min-h-[44px] w-full min-w-[50px] cursor-pointer flex-col items-center justify-center rounded-md border p-1 shadow-sm transition-all duration-200 hover:scale-105 hover:brightness-105 ${isTheme ? 'border-medicareLink bg-medicareLink text-white' : ''} ${isPending ? 'opacity-80' : ''}`}
     >
       <div className="pointer-events-none absolute inset-0 rounded-md bg-white/40 opacity-0 transition-opacity group-hover/shift:opacity-100" />
       {isPending && (
@@ -349,7 +349,7 @@ const handlePublish = async () => {
         <div className="mb-5 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-100">
-              <Send className="h-4 w-4 text-watney" />
+              <Send className="h-4 w-4 text-medicareLink" />
             </div>
             <div>
               <h2 className="text-base font-extrabold text-gray-900">
@@ -388,7 +388,7 @@ const handlePublish = async () => {
               <div className="flex gap-2">
                 <button
                   onClick={selectAll}
-                  className="text-xs font-semibold text-watney hover:underline"
+                  className="text-xs font-semibold text-medicareLink hover:underline"
                 >
                   Select all
                 </button>
@@ -424,7 +424,7 @@ const handlePublish = async () => {
                       </span>
                       <span
                         className={`mt-0.5 flex items-center gap-1 text-[10px] font-semibold ${
-                          isSelected ? 'text-watney' : 'text-amber-500'
+                          isSelected ? 'text-medicareLink' : 'text-amber-500'
                         }`}
                       >
                         <Clock className="h-2.5 w-2.5" />
@@ -458,7 +458,7 @@ const handlePublish = async () => {
                 <Button
                   onClick={handlePublish}
                   disabled={!selectedDates.length || isPublishing}
-                  className="h-9 gap-2 bg-watney text-white hover:bg-blue-700 disabled:opacity-50"
+                  className="h-9 gap-2 bg-medicareLink text-white hover:bg-blue-700 disabled:opacity-50"
                 >
                   {isPublishing ? (
                     <BlinkingDots size="small" color="bg-white" />
@@ -580,7 +580,7 @@ const DraggableRow: React.FC<DraggableRowProps> = ({
                 {getDesignationTitle(user.designationId)}
               </p>
             </div>
-              <div className="flex justify-start font-bold  text-watney  py-0.5 text-[10px]  tracking-wider ">
+              <div className="flex justify-start font-bold  text-medicareLink  py-0.5 text-[10px]  tracking-wider ">
                 Total: {totalLabel}
               </div>
           </div>
@@ -779,7 +779,7 @@ const DraggableChildGroup: React.FC<DraggableChildGroupProps> = ({
             >
               <GripVertical className="h-4 w-4" />
             </div>
-            <span className="text-bold text-watney">└─</span>
+            <span className="text-bold text-medicareLink">└─</span>
             <span className="text-xs font-bold uppercase tracking-widest">
               {childGroup.department.departmentName}
             </span>
@@ -888,7 +888,7 @@ const DraggableHierarchyBlock: React.FC<DraggableHierarchyBlockProps> = ({
       className={`transition-all ${isDragging ? 'opacity-40' : ''}`}
     >
       <tr
-        className={`border-b border-t border-gray-300 transition-colors ${isOver && !isUnassigned ? 'bg-watney' : 'bg-slate-200'}`}
+        className={`border-b border-t border-gray-300 transition-colors ${isOver && !isUnassigned ? 'bg-medicareLink' : 'bg-slate-200'}`}
       >
         <td className="sticky left-0 z-20 border-r border-gray-200 bg-inherit px-4 py-2 shadow-[2px_0_0_0_rgba(0,0,0,0.04)]">
           <div className="flex items-center gap-2">
@@ -1603,10 +1603,10 @@ const handleUpdateRotaSuccess = (updatedRota: any) => {
             {/* Center Date Picker Navigation */}
             <div className="flex items-center gap-2">
               {isCustomRange && !isCustomMode ? (
-                <div className="flex items-center gap-1 rounded-full border border-watney/30 bg-watney/5 p-1">
+                <div className="flex items-center gap-1 rounded-full border border-medicareLink/30 bg-medicareLink/5 p-1">
                   <button
                     onClick={() => setIsCustomMode(true)}
-                    className="flex items-center gap-2 px-3 py-1 text-xs font-semibold text-watney transition-all hover:text-blue-900"
+                    className="flex items-center gap-2 px-3 py-1 text-xs font-semibold text-medicareLink transition-all hover:text-blue-900"
                   >
                     <CalendarRange className="h-3.5 w-3.5 flex-shrink-0" />
                     {/* --- START NEW FIX --- */}
@@ -1618,14 +1618,14 @@ const handleUpdateRotaSuccess = (updatedRota: any) => {
                   <button
                     onClick={clearRange}
                     title="Back to month view"
-                    className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-100 text-watney transition-all hover:bg-red-100 hover:text-red-500"
+                    className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-100 text-medicareLink transition-all hover:bg-red-100 hover:text-red-500"
                   >
                     <X className="h-3 w-3" />
                   </button>
                 </div>
               ) : isCustomMode ? (
                 <div className="rota-range-picker flex items-center gap-2 rounded-full border border-blue-300 bg-white p-1 shadow-sm">
-                  <CalendarRange className="ml-2 h-3.5 w-3.5 flex-shrink-0 text-watney" />
+                  <CalendarRange className="ml-2 h-3.5 w-3.5 flex-shrink-0 text-medicareLink" />
                   <DatePicker
                     selectsRange
                     startDate={rangeStart}
@@ -1639,7 +1639,7 @@ const handleUpdateRotaSuccess = (updatedRota: any) => {
                   <button
                     onClick={handleApply}
                     disabled={!rangeStart || !rangeEnd}
-                    className="flex h-7 items-center gap-1 rounded-full bg-watney px-3 text-[11px] font-bold text-white transition-all hover:bg-watney/90 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="flex h-7 items-center gap-1 rounded-full bg-medicareLink px-3 text-[11px] font-bold text-white transition-all hover:bg-medicareLink/90 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     Apply
                   </button>
@@ -1659,7 +1659,7 @@ const handleUpdateRotaSuccess = (updatedRota: any) => {
                     variant="ghost"
                     onClick={prevMonth}
                     size="icon"
-                    className="h-8 w-8 rounded-full hover:bg-watney hover:text-white"
+                    className="h-8 w-8 rounded-full hover:bg-medicareLink hover:text-white"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </Button>
@@ -1689,13 +1689,13 @@ const handleUpdateRotaSuccess = (updatedRota: any) => {
                     variant="ghost"
                     onClick={nextMonth}
                     size="icon"
-                    className="h-8 w-8 rounded-full hover:bg-watney hover:text-white"
+                    className="h-8 w-8 rounded-full hover:bg-medicareLink hover:text-white"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </Button>
                   <button
                     onClick={() => setIsCustomMode(true)}
-                    className="ml-1 flex h-8 items-center gap-1.5 rounded-full border border-gray-200 bg-white px-3 text-[11px] font-semibold text-gray-500 shadow-sm transition-all hover:border-watney hover:bg-watney/5 hover:text-watney"
+                    className="ml-1 flex h-8 items-center gap-1.5 rounded-full border border-gray-200 bg-white px-3 text-[11px] font-semibold text-gray-500 shadow-sm transition-all hover:border-medicareLink hover:bg-medicareLink/5 hover:text-medicareLink"
                   >
                     <CalendarRange className="h-3 w-3" />
                     Custom
@@ -1765,8 +1765,8 @@ const handleUpdateRotaSuccess = (updatedRota: any) => {
       onClick={handlePreviousDay}
       className={`rounded-full px-3 py-1 text-xs font-semibold transition-all ${
         isPreviousActive
-          ? 'bg-watney text-white'
-          : 'text-gray-600 hover:bg-watney/10 hover:text-watney'
+          ? 'bg-medicareLink text-white'
+          : 'text-gray-600 hover:bg-medicareLink/10 hover:text-medicareLink'
       }`}
     >
       Previous
@@ -1775,8 +1775,8 @@ const handleUpdateRotaSuccess = (updatedRota: any) => {
       onClick={handleToday}
       className={`rounded-full px-3 py-1 text-xs font-semibold transition-all ${
         isTodayActive
-          ? 'bg-watney text-white'
-          : 'text-gray-600 hover:bg-watney/10 hover:text-watney'
+          ? 'bg-medicareLink text-white'
+          : 'text-gray-600 hover:bg-medicareLink/10 hover:text-medicareLink'
       }`}
     >
       Today
@@ -1785,8 +1785,8 @@ const handleUpdateRotaSuccess = (updatedRota: any) => {
       onClick={handleTomorrow}
       className={`rounded-full px-3 py-1 text-xs font-semibold transition-all ${
         isTomorrowActive
-          ? 'bg-watney text-white'
-          : 'text-gray-600 hover:bg-watney/10 hover:text-watney'
+          ? 'bg-medicareLink text-white'
+          : 'text-gray-600 hover:bg-medicareLink/10 hover:text-medicareLink'
       }`}
     >
       Tomorrow
@@ -1841,7 +1841,7 @@ const handleUpdateRotaSuccess = (updatedRota: any) => {
         {isLoading ? (
           <div className="flex h-[60vh] flex-1 items-center justify-center">
             <div className="flex h-[60vh] justify-center py-6">
-              <BlinkingDots size="large" color="bg-watney" />
+              <BlinkingDots size="large" color="bg-medicareLink" />
             </div>
           </div>
         ) : (
@@ -1885,11 +1885,11 @@ const handleUpdateRotaSuccess = (updatedRota: any) => {
                           key={day.format('D')}
                           className={`min-w-[52px] border-b border-r border-gray-200 py-2 text-center ${
                             isToday
-                              ? 'bg-watney/50 text-white'
+                              ? 'bg-medicareLink/50 text-white'
                               : isPendingCol
                                 ? 'bg-amber-100'
                                 : isWeekend
-                                  ? 'bg-watney/5'
+                                  ? 'bg-medicareLink/5'
                                   : 'bg-gray-50'
                           }`}
                         >
@@ -1898,7 +1898,7 @@ const handleUpdateRotaSuccess = (updatedRota: any) => {
                               {day.format('ddd')}
                             </div>
                             <div
-                              className={`text-sm font-black ${isToday ? 'mx-auto flex h-6 w-6 items-center justify-center rounded-full bg-watney text-white' : 'text-black'}`}
+                              className={`text-sm font-black ${isToday ? 'mx-auto flex h-6 w-6 items-center justify-center rounded-full bg-medicareLink text-white' : 'text-black'}`}
                             >
                               {day.format('D')}
                             </div>

@@ -76,7 +76,7 @@ const selectStyles = {
     fontSize: '13px',
     padding: '8px 10px',
     backgroundColor: state.isSelected
-      ? 'hsl(var(--watney))'
+      ? 'hsl(var(--medicareLink))'
       : state.isFocused
       ? '#F3F4F6'
       : 'white'
@@ -239,7 +239,7 @@ function BankHolidayPage() {
 
             {/* Year Filter */}
             <div className="flex items-center gap-2">
-              <Label htmlFor="yearFilter" className="text-sm font-medium text-gray-700">
+              <Label htmlFor="yearFilter" className="text-sm font-medium text-black">
                 Year
               </Label>
               <div className="w-32">
@@ -272,7 +272,7 @@ function BankHolidayPage() {
             <DialogTrigger asChild>
               <Button
                 onClick={resetForm}
-                className="bg-watney text-white hover:bg-watney/90"
+                className="bg-medicareLink text-white hover:bg-medicareLink/90"
               >
                 <Plus className="mr-2 h-4 w-4" />
                 Add Holiday
@@ -298,7 +298,7 @@ function BankHolidayPage() {
                       customInput={
                         <button
                           type="button"
-                          className="flex w-full items-center justify-start rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 shadow-sm hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-watney"
+                          className="flex w-full items-center justify-start rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 shadow-sm hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-medicareLink"
                         >
                           <CalendarIcon className="mr-2 h-4 w-4" />
                           {date ? (
@@ -351,7 +351,7 @@ function BankHolidayPage() {
                 <Button
                   onClick={handleSaveHoliday}
                   disabled={isLoading || !date || !title.trim()}
-                  className="bg-watney text-white hover:bg-watney/90"
+                  className="bg-medicareLink text-white hover:bg-medicareLink/90"
                 >
                   {isLoading ? (
                     <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
@@ -381,7 +381,7 @@ function BankHolidayPage() {
               {isLoadingHolidays ? (
                 <TableRow>
                   <TableCell colSpan={4} className="h-24 text-center">
-                    <BlinkingDots size="medium" color="bg-watney" />
+                    <BlinkingDots size="medium" color="bg-medicareLink" />
                   </TableCell>
                 </TableRow>
               ) : holidays.length === 0 ? (
@@ -407,7 +407,7 @@ function BankHolidayPage() {
                             size="icon"
                             onClick={() => handleEditClick(holiday)}
                             title="Edit holiday"
-                            className="bg-watney text-white hover:bg-watney/90"
+                            className="bg-medicareLink text-white hover:bg-medicareLink/90"
                           >
                             <Edit className="h-4 w-4" />
                           </Button>

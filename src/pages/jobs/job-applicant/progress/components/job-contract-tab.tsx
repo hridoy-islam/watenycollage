@@ -138,7 +138,7 @@ export function JobContractTab({ userId }: Props) {
   if (loading) {
     return (
       <div className="flex justify-center py-10">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }
@@ -181,7 +181,7 @@ export function JobContractTab({ userId }: Props) {
             fileName={`job-contract-${(data.userId as any)?.name}.pdf`}
           >
             {({ loading: pdfLoading }) => (
-              <Button size="lg" className="bg-watney text-white hover:bg-watney/90" disabled={pdfLoading}>
+              <Button size="lg" className="bg-medicareLink text-white hover:bg-medicareLink/90" disabled={pdfLoading}>
                 <Download className="mr-1 h-3 w-3" /> Download PDF
               </Button>
             )}

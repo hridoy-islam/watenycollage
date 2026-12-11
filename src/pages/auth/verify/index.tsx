@@ -139,7 +139,7 @@ export default function VerifyPage({ user }) {
           {/* Logout Button */}
           <Button
             onClick={handleLogout}
-            className="absolute right-4 top-4 flex cursor-pointer items-center space-x-2 rounded-md bg-watney p-2 text-white hover:bg-watney/90"
+            className="absolute right-4 top-4 flex cursor-pointer items-center space-x-2 rounded-md bg-medicareLink p-2 text-white hover:bg-medicareLink/90"
           >
             <LogOut className="h-4 w-4" />
             <span className="font-semibold">Log out</span>
@@ -187,7 +187,7 @@ export default function VerifyPage({ user }) {
                   otp.some((digit) => digit === '') || isVerifying
                 }
                 onClick={handleOtpSubmit}
-                className="mt-4 w-[200px] bg-watney text-white hover:bg-watney/90 flex items-center justify-center"
+                className="mt-4 w-[200px] bg-medicareLink text-white hover:bg-medicareLink/90 flex items-center justify-center"
               >
                 {isVerifying ? (
                   <>

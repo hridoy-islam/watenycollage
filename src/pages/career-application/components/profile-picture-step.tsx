@@ -93,7 +93,7 @@ const isValidImageUrl = (url) => {
 
         <Button
           variant="default"
-                  className="bg-watney  text-lg text-white hover:bg-watney/90"
+                  className="bg-medicareLink  text-lg text-white hover:bg-medicareLink/90"
           onClick={() => setUploadOpen(true)}
         >
           Upload Image
@@ -137,7 +137,7 @@ const isValidImageUrl = (url) => {
 
       <Button
         onClick={handleNext}
-                  className="bg-watney  text-white hover:bg-watney/90"
+                  className="bg-medicareLink  text-white hover:bg-medicareLink/90"
         disabled={!isValidImageUrl(profilePictureUrl)}
       >
         Save And Next

@@ -133,7 +133,7 @@ export function RefereeConfirmationTab({ application }: RefereeConfirmationTabPr
   if (loading) {
     return (
       <div className="flex justify-center py-6">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     )
   }
@@ -230,7 +230,7 @@ function ReferenceCard({
 }) {
   return (
     <Card className="w-full overflow-hidden">
-      <div className="flex items-center justify-between px-4 py-2 text-white bg-watney">
+      <div className="flex items-center justify-between px-4 py-2 text-white bg-medicareLink">
         <div className="flex items-center gap-2">
           {icon}
           <span className="text-lg font-medium">{title}</span>
@@ -250,7 +250,7 @@ function ReferenceCard({
                 variant="secondary"
                 size="sm"
                 disabled={loading}
-                className="flex items-center gap-2 bg-white text-watney hover:bg-gray-100"
+                className="flex items-center gap-2 bg-white text-medicareLink hover:bg-gray-100"
               >
                 <Download className="h-4 w-4" />
                 {loading ? "Generating..." : "Download PDF"}
@@ -299,7 +299,7 @@ function ReferenceCard({
             <CardContent>
               {!isSubmitted ? (
                 <div className="py-6 text-center">
-                  <div className="mb-4 text-watney">
+                  <div className="mb-4 text-medicareLink">
                     <Briefcase className="mx-auto h-12 w-12" />
                   </div>
                   <p className="mt-2 text-sm text-muted-foreground">

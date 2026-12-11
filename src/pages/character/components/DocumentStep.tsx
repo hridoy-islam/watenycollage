@@ -176,7 +176,7 @@ export function DocumentStep({
               {/* View button */}
               <Button
                 onClick={() => window.open(fileUrl, '_blank')}
-                className=" bg-watney text-white hover:bg-watney/90 flex items-center gap-1"
+                className=" bg-medicareLink text-white hover:bg-medicareLink/90 flex items-center gap-1"
               >
                 <Eye className="h-5 w-5" />
                 View Document
@@ -339,7 +339,7 @@ export function DocumentStep({
 
                 <Dialog open={isDialogOpen} onOpenChange={handleDialogOpenChange}>
                   <DialogTrigger asChild>
-                    <Button className=" bg-watney text-lg text-white hover:bg-watney/90 flex items-center gap-2 mb-6">
+                    <Button className=" bg-medicareLink text-lg text-white hover:bg-medicareLink/90 flex items-center gap-2 mb-6">
                       <Plus className="h-5 w-5" />
                       Add Document
                     </Button>
@@ -389,7 +389,7 @@ export function DocumentStep({
                               ? 'border-blue-300 bg-blue-50'
                               : uploadedFileUrl
                                 ? 'border-green-300 bg-green-50'
-                                : 'border-gray-300 bg-gray-50 hover:border-watney hover:bg-watney/5'
+                                : 'border-gray-300 bg-gray-50 hover:border-medicareLink hover:bg-medicareLink/5'
                               }`}
                           >
                             {isUploading ? (
@@ -478,7 +478,7 @@ export function DocumentStep({
                       <Button
                         onClick={handleSubmitDocument}
                         disabled={!uploadedFileUrl || isUploading}
-                        className="bg-watney hover:bg-watney/90 text-white"
+                        className="bg-medicareLink hover:bg-medicareLink/90 text-white"
                       >
                         Submit Document
                       </Button>
@@ -494,7 +494,7 @@ export function DocumentStep({
                       if (!isUploaded) return null;
 
                       return (
-                        <div key={id} className="flex items-start gap-3 py-2 border-b border-gray-100 last:border-b-0 hover:bg-watney/10 px-3">
+                        <div key={id} className="flex items-start gap-3 py-2 border-b border-gray-100 last:border-b-0 hover:bg-medicareLink/10 px-3">
                           {/* Icon */}
                           <FileText className="h-6 w-6 text-gray-500 mt-3" />
 
@@ -525,7 +525,7 @@ export function DocumentStep({
                     <p className="text-gray-600 mb-4">Get started by uploading your first document</p>
                     <Dialog open={isDialogOpen} onOpenChange={handleDialogOpenChange}>
                       <DialogTrigger asChild>
-                        <Button className=" bg-watney text-lg text-white hover:bg-watney/90 flex items-center gap-2">
+                        <Button className=" bg-medicareLink text-lg text-white hover:bg-medicareLink/90 flex items-center gap-2">
                           <Plus className="h-5 w-5" />
                           Upload First Document
                         </Button>
@@ -576,20 +576,20 @@ export function DocumentStep({
             <Button
               variant="outline"
               onClick={handleBack}
-              className=" w-full justify-center bg-watney text-lg text-white hover:bg-watney/90 sm:w-auto"
+              className=" w-full justify-center bg-medicareLink text-lg text-white hover:bg-medicareLink/90 sm:w-auto"
             >
               Back
             </Button>
             <Button
               onClick={() => saveAndLogout()}
-              className="bg-watney  text-white hover:bg-watney/90"
+              className="bg-medicareLink  text-white hover:bg-medicareLink/90"
             >
               Save And Exit
             </Button>
             <Button
               onClick={handleSubmit}
               disabled={!allDocumentsUploaded}
-              className="w-full justify-center bg-watney text-lg text-white hover:bg-watney/90 sm:w-auto"
+              className="w-full justify-center bg-medicareLink text-lg text-white hover:bg-medicareLink/90 sm:w-auto"
             >
               Save And Next
             </Button>

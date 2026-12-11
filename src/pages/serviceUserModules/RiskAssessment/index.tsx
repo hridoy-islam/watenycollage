@@ -32,7 +32,7 @@ export default function RiskAssessmentPage() {
             Back
           </Button>
           <Link to="create">
-            <Button className="flex items-center gap-2 bg-watney text-white hover:bg-watney/90">
+            <Button className="flex items-center gap-2 bg-medicareLink text-white hover:bg-medicareLink/90">
               <Plus className="h-4 w-4" />
               New Risk Assessment
             </Button>

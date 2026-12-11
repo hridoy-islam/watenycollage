@@ -99,8 +99,9 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start'
   },
   logo: {
-    width: 50,
-    height: 50,
+    width: 150,
+    height: 46,
+    objectFit: 'contain',
     marginBottom: 10
   },
   title: {
@@ -342,7 +343,7 @@ function ApplicantMailPage() {
 
         toast({
           title: 'Email Sent successfully',
-          className: 'bg-watney border-none text-white'
+          className: 'bg-medicareLink border-none text-white'
         });
         setEmailLogs((prev) => [newLog, ...prev]);
 
@@ -393,8 +394,8 @@ function ApplicantMailPage() {
         value = moment(value).format(DATE_FORMAT);
       }
       // Admin overrides
-      if (variable === 'admin') value = 'Care Square';
-      if (variable === 'adminEmail') value = 'info@caresquare.org.uk';
+      if (variable === 'admin') value = 'Medicare Link';
+      if (variable === 'adminEmail') value = 'info@medicarelink.co.uk';
 
       replacedText = replacedText.replace(
         new RegExp(`\\[${variable}\\]`, 'g'),
@@ -503,7 +504,7 @@ function ApplicantMailPage() {
 
       toast({
         title: 'PDF downloaded successfully',
-        className: 'bg-watney border-none text-white'
+        className: 'bg-medicareLink border-none text-white'
       });
 
       setPdfOpen(false);
@@ -530,7 +531,7 @@ function ApplicantMailPage() {
         <h2 className="text-2xl font-semibold">{studentName}'s Email Logs</h2>
         <div className="flex flex-row items-center gap-4">
           <Button
-            className="border-none bg-watney text-white hover:bg-watney/90"
+            className="border-none bg-medicareLink text-white hover:bg-medicareLink/90"
          
             onClick={() => navigate(-1)}
           >
@@ -540,7 +541,7 @@ function ApplicantMailPage() {
           <Button
             onClick={() => setOpen(true)}
            
-            className="bg-watney text-white hover:bg-watney/90"
+            className="bg-medicareLink text-white hover:bg-medicareLink/90"
           >
             <Plus className="mr-2 h-4 w-4" />
             Send Email
@@ -548,7 +549,7 @@ function ApplicantMailPage() {
           <Button
             onClick={() => setPdfOpen(true)}
           
-            className="bg-watney text-white hover:bg-watney/90"
+            className="bg-medicareLink text-white hover:bg-medicareLink/90"
           >
             <Download className="mr-2 h-4 w-4" />
             Download PDF
@@ -559,7 +560,7 @@ function ApplicantMailPage() {
       <div className="rounded-lg bg-white p-4 shadow-lg">
         {loadingLogs ? (
           <div className="flex justify-center py-6">
-            <BlinkingDots size="large" color="bg-watney" />
+            <BlinkingDots size="large" color="bg-medicareLink" />
           </div>
         ) : emailLogs.length > 0 ? (
           <>
@@ -646,7 +647,7 @@ function ApplicantMailPage() {
                 type="text"
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
-                className="w-full rounded border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-watney"
+                className="w-full rounded border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-medicareLink"
               />
               {errors.subject && (
                 <p className="mt-1 text-sm text-red-500">{errors.subject}</p>
@@ -673,7 +674,7 @@ function ApplicantMailPage() {
                   checked={jobOfferChecked}
                   disabled={studentData?.jobOfferMailSent || updatingUser}
                   onChange={(e) => setJobOfferChecked(e.target.checked)}
-                  className="h-4 w-4 rounded border-gray-300 text-watney focus:ring-watney"
+                  className="h-4 w-4 rounded border-gray-300 text-medicareLink focus:ring-medicareLink"
                 />
                 <span className={`text-sm ${studentData?.jobOfferMailSent ? 'text-green-600 font-semibold' : ''}`}>
                   Job Offer Letter {studentData?.jobOfferMailSent ? '(Already Sent)' : ''}
@@ -685,7 +686,7 @@ function ApplicantMailPage() {
                   checked={interviewChecked}
                   disabled={studentData?.interviewMailSent || updatingUser}
                   onChange={(e) => setInterviewChecked(e.target.checked)}
-                  className="h-4 w-4 rounded border-gray-300 text-watney focus:ring-watney"
+                  className="h-4 w-4 rounded border-gray-300 text-medicareLink focus:ring-medicareLink"
                 />
                 <span className={`text-sm ${studentData?.interviewMailSent ? 'text-green-600 font-semibold' : ''}`}>
                   Interview Mail {studentData?.interviewMailSent ? '(Already Sent)' : ''}
@@ -712,7 +713,7 @@ function ApplicantMailPage() {
             </Button>
             <Button
               onClick={handleSendEmail}
-              className="bg-watney text-white hover:bg-watney/90"
+              className="bg-medicareLink text-white hover:bg-medicareLink/90"
               disabled={sending}
             >
               {sending ? 'Sending...' : 'Send Email'}
@@ -779,7 +780,7 @@ function ApplicantMailPage() {
             </Button>
             <Button
               onClick={handleDownloadPdf}
-              className="bg-watney text-white hover:bg-watney/90"
+              className="bg-medicareLink text-white hover:bg-medicareLink/90"
               disabled={generatingPdf || !selectedPdfDraft}
             >
               {generatingPdf ? 'Generating...' : 'Download PDF'}

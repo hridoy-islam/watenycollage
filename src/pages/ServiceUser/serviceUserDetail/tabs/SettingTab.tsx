@@ -53,7 +53,7 @@ const SettingTab = () => {
 
         <Button
           onClick={() => setOpen(true)}
-          className="flex items-center gap-2 bg-watney hover:bg-watney/90"
+          className="flex items-center gap-2 bg-medicareLink hover:bg-medicareLink/90"
         >
           <KeyRound className="h-4 w-4" />
           Reset Password
@@ -118,7 +118,7 @@ const SettingTab = () => {
               <Button
                 onClick={handleResetPassword}
                 disabled={!isValid || loading}
-                className="flex items-center gap-2 bg-watney hover:bg-watney/90"
+                className="flex items-center gap-2 bg-medicareLink hover:bg-medicareLink/90"
               >
                 {loading ? (
                   <Loader2 className="h-4 w-4 animate-spin" />

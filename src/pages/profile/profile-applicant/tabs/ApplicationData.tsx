@@ -65,7 +65,7 @@ const ApplicationData: React.FC<ApplicationDataProps> = ({
     children: React.ReactNode
   ) => (
     <div>
-      <label className="block text-sm font-medium text-gray-700">
+      <label className="block text-sm font-medium text-black">
         {label}
         {isRequired && <span className="text-red-500"> *</span>}
       </label>
@@ -311,12 +311,12 @@ const ApplicationData: React.FC<ApplicationDataProps> = ({
             localData.travelAreas || '-'
           ))}
 
-          {/* Solely for Care Square */}
-          {renderField('Will you be working solely for Care Square?', true, isEditing ? (
+          {/* Solely for Medicare Link */}
+          {renderField('Will you be working solely for Medicare Link?', true, isEditing ? (
             <Select
               options={yesNoOptions}
-              value={yesNoOptions.find(opt => opt.value === localData.solelyForCareSquare) || null}
-              onChange={(opt) => handleInputChange('solelyForCareSquare', opt?.value ?? null)}
+              value={yesNoOptions.find(opt => opt.value === localData.solelyForMedicareLink) || null}
+              onChange={(opt) => handleInputChange('solelyForMedicareLink', opt?.value ?? null)}
               isClearable
               className="react-select-container"
               classNamePrefix="react-select"
@@ -348,15 +348,15 @@ const ApplicationData: React.FC<ApplicationDataProps> = ({
                           }}
             />
           ) : (
-            localData.solelyForCareSquare !== null
-              ? localData.solelyForCareSquare
+            localData.solelyForMedicareLink !== null
+              ? localData.solelyForMedicareLink
                 ? 'Yes'
                 : 'No'
               : '-'
           ))}
 
           {/* Other Employers */}
-          {localData.solelyForCareSquare === false && (
+          {localData.solelyForMedicareLink === false && (
             renderField('Who else do you work for?', true, isEditing ? (
               <Textarea
                 value={localData.otherEmployers || ''}
@@ -702,7 +702,7 @@ const ApplicationData: React.FC<ApplicationDataProps> = ({
 
         {/* Weekly Availability */}
         <div>
-          <label className="mb-2 block text-sm font-medium text-gray-700">
+          <label className="mb-2 block text-sm font-medium text-black">
             Availability (Select all that apply)
             <span className="text-red-500"> *</span>
           </label>

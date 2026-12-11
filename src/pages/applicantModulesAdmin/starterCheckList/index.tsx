@@ -123,7 +123,7 @@ export default function AdminStarterChecklist() {
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }
@@ -167,7 +167,7 @@ export default function AdminStarterChecklist() {
         <CardHeader className="border-b border-gray-200 pb-6">
           <div className="flex items-center justify-between">
             <div>
-              <CardTitle className="text-2xl font-bold text-watney">
+              <CardTitle className="text-2xl font-bold text-medicareLink">
                 Starter Checklist Details
               </CardTitle>
               <CardDescription>
@@ -249,7 +249,7 @@ export default function AdminStarterChecklist() {
             </p>
 
             {checklist.hasStudentLoan === 'yes' && (
-              <div className="mt-3 ml-4 border-l-2 border-watney/20 pl-4">
+              <div className="mt-3 ml-4 border-l-2 border-medicareLink/20 pl-4">
                 <p className="font-medium text-gray-900">Selected Plans:</p>
                 <ul className="mt-2 space-y-1 text-sm">
                   {checklist.plan1 && <li>• Plan 1 (UK/England/Wales, started before 1 Sept 2012)</li>}

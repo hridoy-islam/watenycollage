@@ -122,7 +122,7 @@ const EducationData = ({
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                 {/* Institution */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">
+                  <label className="block text-sm font-medium text-black">
                     Institution
                   </label>
                   {isEditing ? (
@@ -146,7 +146,7 @@ const EducationData = ({
 
                 {/* Qualification */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">
+                  <label className="block text-sm font-medium text-black">
                     Qualification
                   </label>
                   {isEditing ? (
@@ -170,7 +170,7 @@ const EducationData = ({
 
                 {/* Award Date */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">
+                  <label className="block text-sm font-medium text-black">
                     Award Date
                   </label>
                   {isEditing ? (
@@ -198,7 +198,7 @@ const EducationData = ({
 
                 {/* Grade */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">
+                  <label className="block text-sm font-medium text-black">
                     Grade
                   </label>
                   {isEditing ? (
@@ -222,7 +222,7 @@ const EducationData = ({
 
                 {/* Certificate Upload */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">
+                  <label className="block text-sm font-medium text-black">
                     Certificate
                   </label>
                   {isEditing ? (
@@ -235,7 +235,7 @@ const EducationData = ({
                             field: `educationData.${index}.certificate`
                           })
                         }
-                        className="mt-1 rounded-md bg-watney px-4 py-2 text-sm font-medium text-white hover:bg-watney/90 focus:outline-none"
+                        className="mt-1 rounded-md bg-medicareLink px-4 py-2 text-sm font-medium text-white hover:bg-medicareLink/90 focus:outline-none"
                       >
                         Upload Certificate
                       </button>
@@ -288,7 +288,7 @@ const EducationData = ({
             <button
               type="button"
               onClick={handleAddEducation}
-              className="focus:watney/90 rounded-md bg-watney px-4 py-2 text-sm font-medium text-white hover:bg-watney/90 focus:outline-none focus:ring-2"
+              className="focus:bg-medicareLink/90 rounded-md bg-medicareLink px-4 py-2 text-sm font-medium text-white hover:bg-medicareLink/90 focus:outline-none focus:ring-2"
             >
               + Add Education
             </button>

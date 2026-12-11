@@ -147,7 +147,7 @@ export default function JobApplication() {
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {/* Login Section - Left Side */}
         <Card className="border border-gray-200 shadow-md">
-          <CardHeader className="bg-watney text-white">
+          <CardHeader className="bg-medicareLink text-white">
             <CardTitle>Login</CardTitle>
           </CardHeader>
           <CardContent className="pt-6">
@@ -157,13 +157,13 @@ export default function JobApplication() {
 
         {/* Register Section - Right Side */}
         <Card className="border border-gray-200 shadow-md">
-          <CardHeader className="bg-watney text-white">
+          <CardHeader className="bg-medicareLink text-white">
             <CardTitle>Create a new user</CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col items-center justify-center p-6">
             <div className="mb-8 mt-4 text-center">
               <Button
-                className="w-full bg-watney text-white hover:bg-watney/90"
+                className="w-full bg-medicareLink text-white hover:bg-medicareLink/90"
                 onClick={() => setShowRegisterDialog(true)}
               >
                 New User

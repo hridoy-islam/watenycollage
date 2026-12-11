@@ -618,7 +618,7 @@ const UnscheduleAttendancePage = () => {
   };
 
   const renderBreakForm = () => (
-    <div className="flex flex-col gap-3 rounded-md border border-watney bg-blue-50/20 p-3 shadow-sm">
+    <div className="flex flex-col gap-3 rounded-md border border-medicareLink bg-blue-50/20 p-3 shadow-sm">
       <div className="grid grid-cols-2 gap-3">
         <div>
           <label className="mb-1 block text-xs font-medium text-black">
@@ -638,7 +638,7 @@ const UnscheduleAttendancePage = () => {
                 )
               }
               dateFormat="dd-MM-yyyy"
-              className="flex h-8 w-full rounded-md border border-gray-300 px-2 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-watney"
+              className="flex h-8 w-full rounded-md border border-gray-300 px-2 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-medicareLink"
               portalId="root"
             />
           </div>
@@ -678,7 +678,7 @@ const UnscheduleAttendancePage = () => {
                 )
               }
               dateFormat="dd-MM-yyyy"
-              className="flex h-8 w-full rounded-md border border-gray-300 px-2 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-watney"
+              className="flex h-8 w-full rounded-md border border-gray-300 px-2 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-medicareLink"
               portalId="root"
             />
           </div>
@@ -776,7 +776,7 @@ const UnscheduleAttendancePage = () => {
                   }}
                   isClearable={true}
                   dateFormat="dd-MM-yyyy"
-                  className="flex h-10 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-watney"
+                  className="flex h-10 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-medicareLink"
                   placeholderText="Select range"
                   wrapperClassName="w-full"
                   showMonthDropdown
@@ -903,7 +903,7 @@ const UnscheduleAttendancePage = () => {
           {historyRecord && (
             <div className="space-y-6">
               {/* Context / Details */}
-              <div className="rounded-lg border border-gray-200 bg-watney/5 p-4 text-sm">
+              <div className="rounded-lg border border-gray-200 bg-medicareLink/5 p-4 text-sm">
                 <div className="grid grid-cols-2 gap-2">
                   <span className="font-medium ">Employee:</span>
                   <span className="font-semibold text-black">
@@ -959,7 +959,7 @@ const UnscheduleAttendancePage = () => {
                       .map((item: any, index: number) => (
                         <div key={index} className="flex gap-3">
                           <div className="flex flex-col items-center">
-                            <div className="mt-1.5 h-2 w-2 rounded-full bg-watney" />
+                            <div className="mt-1.5 h-2 w-2 rounded-full bg-medicareLink" />
                           </div>
                           <div className="pb-2">
                             <p className="text-sm font-medium text-black">
@@ -1009,7 +1009,7 @@ const UnscheduleAttendancePage = () => {
 
             {/* Context / Details */}
             <div className="space-y-6">
-              <div className="rounded-lg border border-gray-200 bg-watney/5 p-4 text-sm">
+              <div className="rounded-lg border border-gray-200 bg-medicareLink/5 p-4 text-sm">
                 <div className="grid grid-cols-2 gap-2">
                   <span className="font-medium ">Employee:</span>
                   <span className="font-semibold text-black">
@@ -1252,7 +1252,7 @@ const TableSection = ({
   if (loading) {
     return (
       <div className="flex items-center justify-center py-16">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }
@@ -1273,7 +1273,7 @@ const TableSection = ({
   }
 
   const datePickerClass =
-    'flex h-8 w-24 rounded-md border border-gray-300 px-2 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-watney';
+    'flex h-8 w-24 rounded-md border border-gray-300 px-2 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-medicareLink';
 
   return (
     <div className="space-y-2">

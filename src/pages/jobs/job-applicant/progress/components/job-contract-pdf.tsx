@@ -21,8 +21,9 @@ const styles = StyleSheet.create({
     marginBottom: 5
   },
   logo: {
-    width: 90,
-    height: 50
+    width: 150,
+    height: 46,
+    objectFit: 'contain'
   },
   body: {
     fontSize: 10,

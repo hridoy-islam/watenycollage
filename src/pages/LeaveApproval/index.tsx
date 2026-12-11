@@ -536,12 +536,12 @@ const LeaveApprovalPage: React.FC<LeaveApprovalPageProps> = ({
 
   const UploadSection = () => (
     <div className="space-y-2 mt-4">
-      <Label className="text-sm font-semibold text-gray-700">Attachments</Label>
+      <Label className="text-sm font-semibold text-black">Attachments</Label>
       <div
         className={cn(
           'relative flex flex-col items-center justify-center rounded-xl h-28 border-2 border-dashed p-8 transition-all',
           isUploading
-            ? 'border-watney bg-watney/5'
+            ? 'border-medicareLink bg-medicareLink/5'
             : formErrors.uploadedFiles
             ? 'border-red-500 bg-red-50 hover:bg-red-100/50'
             : 'border-gray-300 bg-gray-50 hover:border-gray-400 hover:bg-gray-100/80'
@@ -557,8 +557,8 @@ const LeaveApprovalPage: React.FC<LeaveApprovalPageProps> = ({
         />
         {isUploading ? (
           <div className="flex flex-col items-center gap-2">
-            <div className="h-6 w-6 animate-spin rounded-full border-2 border-watney border-t-transparent"></div>
-            <p className="text-sm font-medium text-watney">Uploading files...</p>
+            <div className="h-6 w-6 animate-spin rounded-full border-2 border-medicareLink border-t-transparent"></div>
+            <p className="text-sm font-medium text-medicareLink">Uploading files...</p>
           </div>
         ) : (
           <div className="pointer-events-none flex flex-col items-center gap-2 text-center">
@@ -601,7 +601,7 @@ const LeaveApprovalPage: React.FC<LeaveApprovalPageProps> = ({
                 className="flex items-center justify-between rounded-md border border-gray-200 bg-white px-3 py-2 text-sm shadow-sm"
               >
                 <div className="flex items-center gap-2 overflow-hidden">
-                  <FileText className="h-4 w-4 flex-shrink-0 text-watney" />
+                  <FileText className="h-4 w-4 flex-shrink-0 text-medicareLink" />
                   <span className="truncate font-medium text-gray-700" title={file.name}>
                     {file.name}
                   </span>
@@ -1160,7 +1160,7 @@ const LeaveApprovalPage: React.FC<LeaveApprovalPageProps> = ({
         <div className="px-3 pb-2 text-[13px]">
           {loading ? (
             <div className="flex justify-center py-4">
-              <BlinkingDots size="small" color="bg-watney" />
+              <BlinkingDots size="small" color="bg-medicareLink" />
             </div>
           ) : allowance ? (
             <div className="flex flex-col">
@@ -1207,7 +1207,7 @@ const LeaveApprovalPage: React.FC<LeaveApprovalPageProps> = ({
                             Staff: {selectedLeave.userId?.firstName} {selectedLeave.userId?.lastName}
                           </span>
                           {selectedLeave?.holidayType && (
-                            <span className="rounded-full bg-watney px-3 py-1 text-sm font-medium text-white">
+                            <span className="rounded-full bg-medicareLink px-3 py-1 text-sm font-medium text-white">
                               {leaveTypeLabel(selectedLeave.holidayType)}
                             </span>
                           )}
@@ -1226,7 +1226,7 @@ const LeaveApprovalPage: React.FC<LeaveApprovalPageProps> = ({
                             onChange={(date) => handleApprovalDateChange('startDate', date)}
                             dateFormat="dd-MM-yyyy"
                             placeholderText="Select start date"
-                            className={`h-10 w-full rounded-md border px-3 text-sm focus:border-watney focus:outline-none focus:ring-1 focus:ring-watney ${
+                            className={`h-10 w-full rounded-md border px-3 text-sm focus:border-medicareLink focus:outline-none focus:ring-1 focus:ring-medicareLink ${
                               form.formState.errors.startDate
                                 ? 'border-red-500'
                                 : 'border-gray-300'
@@ -1253,7 +1253,7 @@ const LeaveApprovalPage: React.FC<LeaveApprovalPageProps> = ({
                             onChange={(date) => handleApprovalDateChange('endDate', date)}
                             dateFormat="dd-MM-yyyy"
                             placeholderText="Select end date"
-                            className={`h-10 w-full rounded-md border px-3 text-sm focus:border-watney focus:outline-none focus:ring-1 focus:ring-watney ${
+                            className={`h-10 w-full rounded-md border px-3 text-sm focus:border-medicareLink focus:outline-none focus:ring-1 focus:ring-medicareLink ${
                               form.formState.errors.endDate ? 'border-red-500' : 'border-gray-300'
                             }`}
                             wrapperClassName="w-full"
@@ -1286,7 +1286,7 @@ const LeaveApprovalPage: React.FC<LeaveApprovalPageProps> = ({
                               {...field}
                               id="reason"
                               placeholder="Employee's reason for leave..."
-                              className="min-h-[80px] border-watney/20 bg-watney/5 focus-visible:ring-watney/20"
+                              className="min-h-[80px] border-medicareLink/20 bg-medicareLink/5 focus-visible:ring-medicareLink/20"
                             />
                           )}
                         />
@@ -1295,7 +1295,7 @@ const LeaveApprovalPage: React.FC<LeaveApprovalPageProps> = ({
                       {/* Daily Duration Breakdown - every leave type is measured in hours */}
                       {editLeaveDays.length > 0 && (
                         <div className="mb-6 space-y-3 border-b border-gray-100 pb-6">
-                          <Label className="block w-full text-sm font-semibold text-gray-700">
+                          <Label className="block w-full text-sm font-semibold text-black">
                             Daily Duration Breakdown
                             <span className="ml-2 text-xs font-normal text-gray-500">
                               {selectedLeave.isBankHoliday
@@ -1584,7 +1584,7 @@ const LeaveApprovalPage: React.FC<LeaveApprovalPageProps> = ({
                             {[...selectedLeave.history].reverse().map((log: any, idx: number) => (
                               <div
                                 key={idx}
-                                className="flex flex-col border-l-2 border-watney/30 pl-3 text-sm"
+                                className="flex flex-col border-l-2 border-medicareLink/30 pl-3 text-sm"
                               >
                                 <span className="font-medium text-gray-800">
                                   {log.message}{' '}
@@ -1869,7 +1869,7 @@ const LeaveApprovalPage: React.FC<LeaveApprovalPageProps> = ({
           <CardHeader className="pb-4">
             <CardTitle className="flex items-center justify-between gap-2 text-2xl">
               <div className="flex flex-row items-center gap-2">
-                <Users className="h-5 w-5 text-watney" />
+                <Users className="h-5 w-5 text-medicareLink" />
                 {isManagerScope ? 'My Staff Leave Requests' : 'Leave Requests'}
               </div>
               <div className="flex gap-2">
@@ -1889,7 +1889,7 @@ const LeaveApprovalPage: React.FC<LeaveApprovalPageProps> = ({
                   <SheetContent className="overflow-y-auto sm:max-w-[640px] max-h-screen">
                     <SheetHeader className="mb-4">
                       <SheetTitle className="flex items-center gap-2">
-                        <CheckCircle className="h-5 w-5 text-watney" />
+                        <CheckCircle className="h-5 w-5 text-medicareLink" />
                         Submit Leave Request
                       </SheetTitle>
                     </SheetHeader>
@@ -1959,7 +1959,7 @@ const LeaveApprovalPage: React.FC<LeaveApprovalPageProps> = ({
                   }}
                   dateFormat="dd-MM-yyyy"
                   placeholderText="Select date range"
-                  className="h-10 w-full rounded-md border border-gray-200 px-3 text-sm focus:border-watney focus:outline-none focus:ring-1 focus:ring-watney"
+                  className="h-10 w-full rounded-md border border-gray-200 px-3 text-sm focus:border-medicareLink focus:outline-none focus:ring-1 focus:ring-medicareLink"
                   wrapperClassName="w-full"
                   isClearable
                 />
@@ -1978,7 +1978,7 @@ const LeaveApprovalPage: React.FC<LeaveApprovalPageProps> = ({
             {/* TABLE */}
             {loading ? (
               <div className="flex justify-center py-12">
-                <BlinkingDots size="large" color="bg-watney" />
+                <BlinkingDots size="large" color="bg-medicareLink" />
               </div>
             ) : (
               <>

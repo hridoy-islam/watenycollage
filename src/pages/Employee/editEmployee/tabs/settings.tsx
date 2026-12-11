@@ -617,7 +617,7 @@ const SettingsTab: React.FC<SettingsTabProps> = ({
             <div className="overflow-hidden rounded-lg border border-gray-200">
               {/* Pattern summary */}
               <div className="flex items-center gap-3 border-b border-gray-200 px-4 py-3">
-                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-watney text-white">
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-medicareLink text-white">
                   <CalendarClock className="h-4 w-4" />
                 </span>
                 <div className="min-w-0 flex-1">
@@ -674,7 +674,7 @@ const SettingsTab: React.FC<SettingsTabProps> = ({
                       }`}
                     >
                       {working && (
-                        <span className="absolute inset-x-0 top-0 h-1 bg-watney" />
+                        <span className="absolute inset-x-0 top-0 h-1 bg-medicareLink" />
                       )}
                       <p className="text-[11px] font-semibold uppercase tracking-wider text-black">
                         {day.slice(0, 3)}
@@ -731,7 +731,7 @@ const SettingsTab: React.FC<SettingsTabProps> = ({
               <button
                 type="button"
                 onClick={applyMondayToAll}
-                className="text-xs font-medium text-watney hover:underline"
+                className="text-xs font-medium text-medicareLink hover:underline"
               >
                 Copy Monday to all working days
               </button>
@@ -850,7 +850,7 @@ const SettingsTab: React.FC<SettingsTabProps> = ({
                         <button
                           type="button"
                           onClick={() => addPatternSlot(d.day)}
-                          className="inline-flex items-center gap-1 text-xs font-medium text-watney hover:underline"
+                          className="inline-flex items-center gap-1 text-xs font-medium text-medicareLink hover:underline"
                         >
                           <Plus className="h-3 w-3" />
                           Add time slot

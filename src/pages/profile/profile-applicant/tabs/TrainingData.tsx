@@ -120,7 +120,7 @@ const TrainingData = ({
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                 {/* Training Name */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">
+                  <label className="block text-sm font-medium text-black">
                     Training Name
                   </label>
                   {isEditing ? (
@@ -144,7 +144,7 @@ const TrainingData = ({
 
                 {/* Awarding Body */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">
+                  <label className="block text-sm font-medium text-black">
                     Awarding Body
                   </label>
                   {isEditing ? (
@@ -168,7 +168,7 @@ const TrainingData = ({
 
                 {/* Completion Date */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">
+                  <label className="block text-sm font-medium text-black">
                     Completion Date
                   </label>
                   {isEditing ? (
@@ -196,7 +196,7 @@ const TrainingData = ({
 
                 {/* Certificate Upload */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">
+                  <label className="block text-sm font-medium text-black">
                     Certificate
                   </label>
                   {isEditing ? (
@@ -209,7 +209,7 @@ const TrainingData = ({
                             field: `trainingData.${index}.certificate`
                           })
                         }
-                        className="mt-1 rounded-md bg-watney px-4 py-2 text-sm font-medium text-white hover:bg-watney/90 focus:outline-none"
+                        className="mt-1 rounded-md bg-medicareLink px-4 py-2 text-sm font-medium text-white hover:bg-medicareLink/90 focus:outline-none"
                       >
                         Upload Certificate
                       </button>
@@ -262,7 +262,7 @@ const TrainingData = ({
             <button
               type="button"
               onClick={handleAddTraining}
-              className="rounded-md bg-watney px-4 py-2 text-sm font-medium text-white hover:bg-watney/90 focus:outline-none focus:ring-2 focus:ring-watney/50"
+              className="rounded-md bg-medicareLink px-4 py-2 text-sm font-medium text-white hover:bg-medicareLink/90 focus:outline-none focus:ring-2 focus:ring-medicareLink/50"
             >
               + Add Training
             </button>

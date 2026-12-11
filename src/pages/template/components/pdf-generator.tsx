@@ -32,8 +32,8 @@ const MOCK_DATA: Record<string, string> = {
   emergencyEmail: 'emergency.contact@example.com',
   emergencyFullName: 'John Smith',
   emergencyRelationship: 'Brother',
-  admin: 'Care Square',
-  adminEmail: 'info@caresquare.org.uk',
+  admin: 'Medicare Link',
+  adminEmail: 'info@medicarelink.co.uk',
   applicationStatus: 'applied',
   applicationDate: '2025-05-15',
   'signature id="1"': '/demosign.png', // 👈 will be rendered as an Image
@@ -60,8 +60,9 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start'
   },
   logo: {
-    width: 50,
-    height: 50,
+    width: 150,
+    height: 46,
+    objectFit: 'contain',
     marginLeft: 20
   },
   subject: {

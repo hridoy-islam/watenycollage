@@ -1129,7 +1129,7 @@ export default function EditEmergencyContractPage() {
   if (isLoading) {
     return (
       <div className="flex justify-center py-12">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }

@@ -268,7 +268,7 @@ const ImmigrationExpiryPage = () => {
       toast({
         title: 'Success',
         description: 'Immigration status updated successfully',
-        className: 'bg-watney text-white'
+        className: 'bg-medicareLink text-white'
       });
 
       setSelectedEmployee(null);
@@ -305,7 +305,7 @@ const ImmigrationExpiryPage = () => {
               variant="outline"
               size="sm"
               onClick={() => navigate(-1)}
-              className="bg-watney hover:bg-watney/90 flex items-center space-x-2 border-none text-white"
+              className="bg-medicareLink hover:bg-medicareLink/90 flex items-center space-x-2 border-none text-white"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Back</span>
@@ -315,7 +315,7 @@ const ImmigrationExpiryPage = () => {
           {/* Data Table */}
           {loading ? (
             <div className="flex justify-center py-12">
-              <BlinkingDots size="large" color="bg-watney" />
+              <BlinkingDots size="large" color="bg-medicareLink" />
             </div>
           ) : (
             <div className="overflow-x-auto">
@@ -363,7 +363,7 @@ const ImmigrationExpiryPage = () => {
                               <Button
                                 size="sm"
                                 // onClick={(e) => handleUpdateClick(e, emp, status)}
-                                className="bg-watney hover:bg-watney/90 text-white"
+                                className="bg-medicareLink hover:bg-medicareLink/90 text-white"
                               >
                                 Update
                               </Button>
@@ -389,7 +389,7 @@ const ImmigrationExpiryPage = () => {
           <DialogHeader>
             <DialogTitle>
               Update Immigration Status for{' '}
-              <span className="text-watney">
+              <span className="text-medicareLink">
                 {selectedEmployee?.firstName} {selectedEmployee?.lastName}
               </span>
             </DialogTitle>
@@ -425,7 +425,7 @@ const ImmigrationExpiryPage = () => {
                 showMonthDropdown
                 dropdownMode="select"
                 // minDate={new Date()} // Check date cannot be in the past
-                className="focus:ring-watney w-full rounded-md border border-gray-300 p-2.5 outline-none focus:border-transparent focus:ring-2"
+                className="focus:ring-medicareLink w-full rounded-md border border-gray-300 p-2.5 outline-none focus:border-transparent focus:ring-2"
                 preventOpenOnFocus
               />
             </div>
@@ -517,7 +517,7 @@ const ImmigrationExpiryPage = () => {
                 !newCheckDate ||
                 !uploadedFileUrl
               }
-              className="bg-watney hover:bg-watney/90 text-white"
+              className="bg-medicareLink hover:bg-medicareLink/90 text-white"
             >
               {isSubmitting ? 'Updating...' : 'Save Changes'}
             </Button>

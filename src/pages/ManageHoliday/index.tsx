@@ -209,7 +209,7 @@ const ManageHolidayPage = () => {
         </h2>
 
         <div className="flex items-center gap-4">
-          <label className="text-sm font-semibold text-gray-700">
+          <label className="text-sm font-semibold text-black">
             Select Year
           </label>
           <div className="w-[180px]">
@@ -234,7 +234,7 @@ const ManageHolidayPage = () => {
         <CardContent className="p-0">
           {isLoading ? (
             <div className="flex h-64 items-center justify-center">
-              <BlinkingDots size='large' color="bg-watney"/>
+              <BlinkingDots size='large' color="bg-medicareLink"/>
             </div>
           ) : (
             <>

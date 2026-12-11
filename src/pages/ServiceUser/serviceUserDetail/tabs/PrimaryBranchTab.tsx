@@ -160,7 +160,7 @@ const PrimaryBranchTab: React.FC<PrimaryBranchProps> = ({
         <Button
           type="button"
           onClick={addNewBranch}
-          className="rounded bg-watney px-4 py-2 text-white hover:bg-watney/90"
+          className="rounded bg-medicareLink px-4 py-2 text-white hover:bg-medicareLink/90"
         >
           Add More
         </Button>

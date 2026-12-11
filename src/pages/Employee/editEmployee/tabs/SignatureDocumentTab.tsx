@@ -167,7 +167,7 @@ function SignatureDocumentTab() {
   if (isLoading) {
     return (
       <div className="flex h-64 w-full items-center justify-center">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }
@@ -176,17 +176,17 @@ function SignatureDocumentTab() {
     <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
       <div className="mb-6 flex items-center justify-between">
         <h2 className="flex items-center gap-2 text-xl font-semibold text-black">
-          <FileSignature className="h-6 w-6 text-watney" />
+          <FileSignature className="h-6 w-6 text-medicareLink" />
           Document Requests
         </h2>
       </div>
 
       {isProcessingSignature && (
         <div className="mb-6 flex items-center justify-center gap-3 rounded-md border border-blue-200 bg-blue-50 p-4 text-blue-800">
-          <Loader2 className="h-5 w-5 animate-spin text-watney" />
+          <Loader2 className="h-5 w-5 animate-spin text-medicareLink" />
           <div>
             <p className="font-medium">Finalizing your signature...</p>
-            <p className="text-sm text-watney/80">
+            <p className="text-sm text-medicareLink/80">
               Waiting for DocuSign to seal the document. This usually takes about 15–30 seconds.
             </p>
           </div>
@@ -281,7 +281,7 @@ function SignatureDocumentTab() {
                             href={doc.document}
                             target="_blank"
                             rel="noreferrer"
-                            className="mt-1 flex items-center gap-1 text-xs text-watney hover:underline"
+                            className="mt-1 flex items-center gap-1 text-xs text-medicareLink hover:underline"
                           >
                             <Eye className="h-3 w-3" /> View Original
                           </a>
@@ -326,7 +326,7 @@ function SignatureDocumentTab() {
                             onClick={() => handleSignDocument(doc._id)}
                             disabled={signingDocId === doc._id}
                             size="sm"
-                            className="bg-watney text-white hover:bg-watney/90"
+                            className="bg-medicareLink text-white hover:bg-medicareLink/90"
                           >
                             {signingDocId === doc._id ? (
                               <span className="flex items-center gap-2">

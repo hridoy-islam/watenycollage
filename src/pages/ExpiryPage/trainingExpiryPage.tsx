@@ -118,7 +118,7 @@ const TrainingExpiryPage = () => {
               variant="outline"
               size="sm"
               onClick={() => navigate(-1)}
-              className="bg-watney hover:bg-watney/90 flex items-center space-x-2 border-none text-white"
+              className="bg-medicareLink hover:bg-medicareLink/90 flex items-center space-x-2 border-none text-white"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Back</span>
@@ -131,7 +131,7 @@ const TrainingExpiryPage = () => {
           {/* Data Table */}
           {loading ? (
             <div className="flex justify-center py-12">
-              <BlinkingDots size="large" color="bg-watney" />
+              <BlinkingDots size="large" color="bg-medicareLink" />
             </div>
           ) : (
             <div className="overflow-x-auto">
@@ -191,7 +191,7 @@ const TrainingExpiryPage = () => {
                                 e.stopPropagation();
                                 handleNavigateToEmployee(record.employeeId._id);
                               }}
-                              className="bg-watney hover:bg-watney/90 text-white"
+                              className="bg-medicareLink hover:bg-medicareLink/90 text-white"
                             >
                               Update
                             </Button>

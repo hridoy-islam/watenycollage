@@ -91,7 +91,7 @@ export default function CreateEmployee() {
       await axiosInstance.post('/auth/signup', payload);
       toast({
         title: 'Employee Created Successfully',
-        className: 'bg-watney border-none text-white'
+        className: 'bg-medicareLink border-none text-white'
       });
       navigate('/dashboard/hr/employee');
     } catch (error: any) {
@@ -160,7 +160,7 @@ export default function CreateEmployee() {
         </div>
         <Button
           variant="outline"
-          className="border-none bg-watney text-white hover:bg-watney/90"
+          className="border-none bg-medicareLink text-white hover:bg-medicareLink/90"
           onClick={() => navigate(-1)}
           disabled={submitting}
         >

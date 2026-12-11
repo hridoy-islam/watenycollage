@@ -1117,22 +1117,22 @@ export default function CreateEmergencyContractPage() {
                   key={type}
                   type="button"
                   onClick={() => handleTypeSelect(type)}
-                  className="group flex cursor-pointer flex-col items-center gap-6 rounded-xl border-2 border-gray-200 p-8 transition-all hover:border-watney hover:bg-watney/5 hover:shadow-lg"
+                  className="group flex cursor-pointer flex-col items-center gap-6 rounded-xl border-2 border-gray-200 p-8 transition-all hover:border-medicareLink hover:bg-medicareLink/5 hover:shadow-lg"
                 >
-                  <div className="flex h-20 w-20 items-center justify-center rounded-full bg-gray-50 transition-colors group-hover:bg-watney/10">
-                    <div className="text-gray-600 transition-colors group-hover:text-watney">
+                  <div className="flex h-20 w-20 items-center justify-center rounded-full bg-gray-50 transition-colors group-hover:bg-medicareLink/10">
+                    <div className="text-gray-600 transition-colors group-hover:text-medicareLink">
                       {meta.icon}
                     </div>
                   </div>
                   <div className="text-center">
-                    <span className="text-lg font-semibold text-black transition-colors group-hover:text-watney">
+                    <span className="text-lg font-semibold text-black transition-colors group-hover:text-medicareLink">
                       {meta.label}
                     </span>
                     <p className="mt-2 text-sm text-black">
                       {meta.description}
                     </p>
                   </div>
-                  <ChevronRight className="h-5 w-5 text-black transition-all group-hover:translate-x-1 group-hover:text-watney" />
+                  <ChevronRight className="h-5 w-5 text-black transition-all group-hover:translate-x-1 group-hover:text-medicareLink" />
                 </button>
               ))}
             </div>

@@ -51,7 +51,7 @@ const navigate = useNavigate()
       variant="outline"
       
       onClick={() => navigate(-1)} // Goes back to previous page
-      className="flex items-center gap-2 bg-watney hover:bg-watney/90 text-white"
+      className="flex items-center gap-2 bg-medicareLink hover:bg-medicareLink/90 text-white"
     >
       <MoveLeft className="w-4 h-4"/>
       back
@@ -79,7 +79,7 @@ const navigate = useNavigate()
       <Button
         size="sm"
         onClick={handleEdit}
-        className="bg-watney hover:bg-watney/90 text-white"
+        className="bg-medicareLink hover:bg-medicareLink/90 text-white"
       >
         Review Support Plan
       </Button>
@@ -88,7 +88,7 @@ const navigate = useNavigate()
       <Button
         size="sm"
         onClick={handleSave}
-        className="bg-watney hover:bg-watney/90 text-white"
+        className="bg-medicareLink hover:bg-medicareLink/90 text-white"
       >
         Save Changes
       </Button>

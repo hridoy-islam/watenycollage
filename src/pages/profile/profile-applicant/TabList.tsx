@@ -19,13 +19,13 @@ const TabItem: React.FC<TabItemProps> = ({ id, label, icon, isActive, onClick })
       type="button"
       onClick={() => onClick(id)}
       className={`w-full flex items-center px-4 py-3 text-left text-md ${isActive
-          ? 'bg-indigo-50 text-watney border-l-4 border-watney/60 font-medium'
+          ? 'bg-indigo-50 text-medicareLink border-l-4 border-medicareLink/60 font-medium'
           : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
         } transition-all duration-200`}
     >
       <span className="mr-3">{icon}</span>
       <span className="flex-1">{label}</span>
-      <ChevronRight size={16} className={`ml-2 transition-transform duration-200 ${isActive ? 'text-watney rotate-90' : ''}`} />
+      <ChevronRight size={16} className={`ml-2 transition-transform duration-200 ${isActive ? 'text-medicareLink rotate-90' : ''}`} />
     </button>
   );
 };

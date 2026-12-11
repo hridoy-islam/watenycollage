@@ -176,7 +176,7 @@ const TravelRateDetailTab: React.FC<TravelRateDetailTabProps> = ({
           type="button"
           onClick={addNewTravelDetail}
           disabled={isAdding}
-          className="rounded bg-watney px-4 py-2 text-white hover:bg-watney/90 disabled:opacity-50"
+          className="rounded bg-medicareLink px-4 py-2 text-white hover:bg-medicareLink/90 disabled:opacity-50"
         >
           Add Travel Detail
         </Button>

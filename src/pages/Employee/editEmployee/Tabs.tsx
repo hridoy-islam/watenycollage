@@ -31,7 +31,7 @@ export const Tabs: React.FC<TabsProps> = ({ tabs, activeTab, onChange }) => {
                 group flex w-full items-center justify-between rounded-lg border-2 border-gray-300  px-4 py-1 text-sm font-medium transition-all duration-200 ease-in-out
                 ${
                   isActive
-                    ? 'border-watney bg-white text-watney ring-2 ring-watney shadow-sm'
+                    ? 'border-medicareLink bg-white text-medicareLink ring-2 ring-medicareLink shadow-sm'
                     : 'border-gray-200 bg-white  hover:border-gray-300 hover:bg-gray-50'
                 }
               `}
@@ -50,7 +50,7 @@ export const Tabs: React.FC<TabsProps> = ({ tabs, activeTab, onChange }) => {
                 {/* Chevron Icon */}
                 <ChevronRight 
                   className={`h-4 w-4 transition-colors ${
-                    isActive ? 'text-watney' : 'text-black group-hover:text-black'
+                    isActive ? 'text-medicareLink' : 'text-black group-hover:text-black'
                   }`} 
                 />
               </div>

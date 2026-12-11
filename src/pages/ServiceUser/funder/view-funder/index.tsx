@@ -38,7 +38,7 @@ const ServiceUserFunderDetailPage = () => {
     return (
       <div className="flex h-screen items-center justify-center bg-gray-50">
        <div className="flex justify-center py-6">
-                 <BlinkingDots size="large" color="bg-watney" />
+                 <BlinkingDots size="large" color="bg-medicareLink" />
                </div>
       </div>
     );
@@ -179,7 +179,7 @@ const ServiceUserFunderDetailPage = () => {
           </div>
           <Button
             variant="outline"
-            className="border-theme bg-watney text-white  hover:bg-watney/90"
+            className="border-theme bg-medicareLink text-white  hover:bg-medicareLink/90"
             onClick={() => window.history.back()}
           >
             <MoveLeft className="mr-2 h-4 w-4" />

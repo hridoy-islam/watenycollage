@@ -445,10 +445,10 @@ export default function LeaveCalendarPage() {
           {/* Date Range Navigation */}
           <div className="flex items-center gap-2">
             {isCustomRange && !isCustomMode ? (
-              <div className="flex items-center gap-1 rounded-md border border-watney/20 bg-watney/5 p-1 px-2">
+              <div className="flex items-center gap-1 rounded-md border border-medicareLink/20 bg-medicareLink/5 p-1 px-2">
                 <button
                   onClick={() => setIsCustomMode(true)}
-                  className="flex items-center gap-2 px-2 py-1 text-xs font-semibold text-watney hover:text-blue-900"
+                  className="flex items-center gap-2 px-2 py-1 text-xs font-semibold text-medicareLink hover:text-blue-900"
                 >
                   <CalendarRange className="h-4 w-4" />
                   {getSafeMomentFromDate(appliedStart).isSame(getSafeMomentFromDate(appliedEnd), 'day')
@@ -507,7 +507,7 @@ export default function LeaveCalendarPage() {
                   <button
                     ref={pickerAnchorRef}
                     onClick={() => setPickerOpen((o) => !o)}
-                    className="flex w-[140px] items-center justify-center gap-2 text-[13px] font-bold uppercase text-slate-700 hover:text-watney"
+                    className="flex w-[140px] items-center justify-center gap-2 text-[13px] font-bold uppercase text-slate-700 hover:text-medicareLink"
                   >
                     <CalendarDays className="h-4 w-4 text-slate-400" />
                     {currentDate.format('MMM YYYY')}
@@ -573,7 +573,7 @@ export default function LeaveCalendarPage() {
       {/* Main Calendar View */}
       {isLoading ? (
         <div className="flex h-[60vh] flex-1 items-center justify-center">
-          <BlinkingDots size="large" color="bg-watney" />
+          <BlinkingDots size="large" color="bg-medicareLink" />
         </div>
       ) : (
         <div
@@ -609,7 +609,7 @@ export default function LeaveCalendarPage() {
                         key={day.format('D')}
                         className={`w-[200px] min-w-[200px] max-w-[200px] border-x border-b border-slate-200 py-2.5 text-center ${
                           isToday
-                            ? 'bg-watney/5'
+                            ? 'bg-medicareLink/5'
                             : isWeekend
                               ? 'bg-slate-50/70'
                               : 'bg-white'
@@ -617,14 +617,14 @@ export default function LeaveCalendarPage() {
                       >
                         <div className="flex flex-col items-center gap-1">
                           <div
-                            className={`text-[10px] font-bold uppercase ${isToday ? 'text-watney' : 'text-slate-800'}`}
+                            className={`text-[10px] font-bold uppercase ${isToday ? 'text-medicareLink' : 'text-slate-800'}`}
                           >
                             {day.format('ddd')}
                           </div>
                           <div
                             className={`text-[13px] font-black ${
                               isToday
-                                ? 'flex h-6 w-6 items-center justify-center rounded-full bg-watney text-white shadow-sm'
+                                ? 'flex h-6 w-6 items-center justify-center rounded-full bg-medicareLink text-white shadow-sm'
                                 : 'text-slate-700'
                             }`}
                           >

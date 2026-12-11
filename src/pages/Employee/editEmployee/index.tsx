@@ -124,7 +124,7 @@ const EditEmployee = () => {
     return (
       <div className="flex h-screen items-center justify-center">
         <div className="flex justify-center py-6">
-          <BlinkingDots size="large" color="bg-watney" />
+          <BlinkingDots size="large" color="bg-medicareLink" />
         </div>
       </div>
     );
@@ -579,7 +579,7 @@ const EditEmployee = () => {
         <div className="flex items-center gap-2">
           <Button
             variant="outline"
-            className="border-none bg-watney text-white hover:bg-watney/90"
+            className="border-none bg-medicareLink text-white hover:bg-medicareLink/90"
             onClick={() => navigate(-1)}
           >
             <MoveLeft className="mr-2 h-4 w-4" />

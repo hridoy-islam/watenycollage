@@ -104,7 +104,7 @@ const EmployeeRequiredDocumentPage = () => {
         <div className="">
           {loading ? (
             <div className="flex h-64 items-center justify-center">
-              <BlinkingDots size="large" color="bg-watney" />
+              <BlinkingDots size="large" color="bg-medicareLink" />
             </div>
           ) : (
             <div className="">
@@ -164,7 +164,7 @@ const EmployeeRequiredDocumentPage = () => {
                               e.stopPropagation();
                               handleEmployeeClick(emp._id);
                             }}
-                            className="bg-watney text-white hover:bg-watney/90"
+                            className="bg-medicareLink text-white hover:bg-medicareLink/90"
                           >
                             Update
                           </Button>

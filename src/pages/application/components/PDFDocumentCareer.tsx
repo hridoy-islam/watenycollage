@@ -53,8 +53,9 @@ const styles = StyleSheet.create({
   },
 
   logo: {
-    width: 50,
-    height: 60,
+    width: 150,
+    height: 46,
+    objectFit: 'contain',
     marginBottom: 20,
     paddingBottom: 10
   },
@@ -908,9 +909,9 @@ const ApplicationFormPDF: React.FC<ApplicationFormPDFProps> = ({
               and accurate and that none of the information requested or other
               material information has been omitted. I accept that if it is
               discovered that I have supplied false, inaccurate or misleading
-              information, Care Square reserves the right to cancel my
+              information, Medicare Link reserves the right to cancel my
               application, withdraw its offer of a place or terminate attendance
-              at the College and I shall have no claim against Care Square in
+              at the College and I shall have no claim against Medicare Link in
               relation thereto.
             </Text>
           </View>
@@ -921,7 +922,7 @@ const ApplicationFormPDF: React.FC<ApplicationFormPDFProps> = ({
           <CheckboxView checked={data.dataProcessingAccepted} />
           <View style={{ marginLeft: 6, flex: 1 }}>
             <Text>
-              I consent to Care Square processing my personal data for purposes
+              I consent to Medicare Link processing my personal data for purposes
               related to my application, studies, health and safety, and
               compliance with College policies. This includes academic
               performance, learning support, disciplinary matters, CCTV usage, ID
@@ -968,11 +969,11 @@ const ApplicationFormPDF: React.FC<ApplicationFormPDFProps> = ({
             to the following address
           </Text>
           <Text style={{ fontWeight: 'bold', marginTop: 5 }}>
-            Care Square
+            Medicare Link
           </Text>
-          <Text>11 Birch Rd, Romford RM7 8DR</Text>
-          <Text>Email: info@caresquare.org.uk</Text>
-          <Text>Phone: 01708 693 123</Text>
+          <Text>65 Cranbrook Road, Ilford, London, IG1 4PG</Text>
+          <Text>Email: info@medicarelink.co.uk</Text>
+          <Text>Phone: 02030111145</Text>
         </View>
 
         {/* Repeated on every page; react-pdf fills in the real numbers */}

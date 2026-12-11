@@ -161,24 +161,24 @@ const Checkbox = ({ label, checked }: { label: string; checked: boolean }) => (
 const HeaderComponent = () => (
   <View style={styles.headerContainer}>
     <View style={styles.headerLeft}>
-      <Text>Care Square</Text>
-      <Text>11 Birch Rd, Romford RM7 8DR</Text>
-      <Text>Tel: 01708 693 123</Text>
+      <Text>Medicare Link</Text>
+      <Text>65 Cranbrook Road, Ilford, London, IG1 4PG</Text>
+      <Text>Tel: 02030111145</Text>
     </View>
 
     <View style={styles.headerCenter}>
       <Image
         src="/logo.png"
-        style={{ width: 80, height: 'auto' }}
+        style={{ width: 150, height: 46, objectFit: 'contain' }}
       />
     </View>
 
     <View style={styles.headerRight}>
       <Text>
-        Email: <Text style={styles.linkText}>info@caresquare.org.uk</Text>
+        Email: <Text style={styles.linkText}>info@medicarelink.co.uk</Text>
       </Text>
       <Text>
-        Website: <Text style={styles.linkText}>www.caresquare.org.uk</Text>
+        Website: <Text style={styles.linkText}>www.medicarelink.co.uk</Text>
       </Text>
     </View>
   </View>

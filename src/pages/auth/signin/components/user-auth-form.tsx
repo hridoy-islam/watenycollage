@@ -171,7 +171,7 @@ export default function UserAuthForm() {
 
           <Button
             disabled={loading}
-            className="ml-auto w-full bg-watney text-white hover:bg-watney/90"
+            className="ml-auto w-full bg-medicareLink text-white hover:bg-medicareLink/90"
             type="submit"
           >
             Login

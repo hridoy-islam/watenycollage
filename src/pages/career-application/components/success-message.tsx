@@ -12,7 +12,7 @@ export function SuccessMessage() {
         <p className="text-muted-foreground">
           Thank you for submitting your application. We will review your information and get back to you soon.
         </p>
-        <Button asChild className="bg-watney text-white hover:bg-watney/90">
+        <Button asChild className="bg-medicareLink text-white hover:bg-medicareLink/90">
           <Link to="/">Done</Link>
         </Button>
       </CardContent>

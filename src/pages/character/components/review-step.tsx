@@ -417,7 +417,7 @@ export function ReviewStep({
           licenseNumber: defaultValues.licenseNumber,
           carOwner: defaultValues.carOwner,
           travelAreas: defaultValues.travelAreas,
-          solelyForCareSquare: defaultValues.solelyForCareSquare,
+          solelyForMedicareLink: defaultValues.solelyForMedicareLink,
           otherEmployers: defaultValues.otherEmployers,
           professionalBody: defaultValues.professionalBody,
           professionalBodyDetails: defaultValues.professionalBodyDetails,
@@ -872,9 +872,9 @@ export function ReviewStep({
                     <span className="text-lg font-medium">
                       I understand and accept that if I do not comply with the
                       above obligations or should any information come to light
-                      following my employment with Care Square which shows
+                      following my employment with Medicare Link which shows
                       that medical information disclosed by myself was
-                      misleading or false, Care Square may terminate my
+                      misleading or false, Medicare Link may terminate my
                       employment.
                       <span className="text-red-500">*</span>
                     </span>
@@ -931,7 +931,7 @@ export function ReviewStep({
                         {defaultValues?.title} {defaultValues?.firstName}{' '}
                         {defaultValues?.initial} {defaultValues?.lastName}
                       </span>
-                      , hereby authorize Care Square to contact the
+                      , hereby authorize Medicare Link to contact the
                       mentioned referees to avail my reference as a part of the
                       recruitment process.
                       <span className="text-red-500">*</span>
@@ -1082,7 +1082,7 @@ export function ReviewStep({
                         name="disciplinaryInvestigationDetails"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className='text-watney'>
+                            <FormLabel className='text-medicareLink'>
                               Please provide details and outcome{' '}
                               <span className="text-red-500">*</span>
                             </FormLabel>
@@ -1157,7 +1157,7 @@ export function ReviewStep({
                         name="abuseInvestigationDetails"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className='text-watney'>
+                            <FormLabel className='text-medicareLink'>
                               Please provide details and outcome{' '}
                               <span className="text-red-500">*</span>
                             </FormLabel>
@@ -1295,7 +1295,7 @@ export function ReviewStep({
                 name="roaDeclarationDetails"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className='text-watney'>
+                    <FormLabel className='text-medicareLink'>
                       Please specify the type, number and dates of all offences{' '}
                       <span className="text-red-500">*</span>
                     </FormLabel>
@@ -1415,7 +1415,7 @@ export function ReviewStep({
                     <Button
                       variant="outline"
                       onClick={() => setIsDialogOpen(false)}
-                      className=" text-lg bg-watney text-white hover:bg-watney/90"
+                      className=" text-lg bg-medicareLink text-white hover:bg-medicareLink/90"
                     >
                       Close
                     </Button>
@@ -1443,7 +1443,7 @@ export function ReviewStep({
       </div>
       <div className="h-2.5 w-full rounded-full bg-gray-200">
         <div
-          className="h-2.5 rounded-full bg-watney transition-all duration-300"
+          className="h-2.5 rounded-full bg-medicareLink transition-all duration-300"
           style={{ width: `${(currentStep / totalSteps) * 100}%` }}
         ></div>
       </div>
@@ -1476,14 +1476,14 @@ export function ReviewStep({
                 type="button"
                 variant="outline"
                 onClick={handleBack}
-                className=" bg-watney  text-lg text-white hover:bg-watney/90"
+                className=" bg-medicareLink  text-lg text-white hover:bg-medicareLink/90"
               >
                 Back
               </Button>
 
               <Button
                 onClick={() => saveAndLogout()}
-                className="bg-watney  text-white hover:bg-watney/90"
+                className="bg-medicareLink  text-white hover:bg-medicareLink/90"
               >
                 Save And Exit
               </Button>
@@ -1493,7 +1493,7 @@ export function ReviewStep({
                   type="button"
                   onClick={handleNext}
                   disabled={!termsAccepted || !dataProcessingAccepted}
-                  className=" bg-watney  text-lg text-white hover:bg-watney/90"
+                  className=" bg-medicareLink  text-lg text-white hover:bg-medicareLink/90"
                 >
                   Submit Application
                 </Button>
@@ -1501,7 +1501,7 @@ export function ReviewStep({
                 <Button
                   type="button"
                   onClick={handleNext}
-                  className=" bg-watney  text-lg text-white hover:bg-watney/90"
+                  className=" bg-medicareLink  text-lg text-white hover:bg-medicareLink/90"
                 >
                   Save and Next
                 </Button>

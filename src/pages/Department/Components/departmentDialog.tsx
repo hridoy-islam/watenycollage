@@ -172,7 +172,7 @@ export function DepartmentDialog({
             </Button>
             <Button
               type="submit"
-              className="border-none bg-watney text-white hover:bg-watney/90"
+              className="border-none bg-medicareLink text-white hover:bg-medicareLink/90"
             >
               Submit
             </Button>

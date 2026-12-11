@@ -16,7 +16,7 @@ import {
 
 const SectionHeader = ({ icon: Icon, title }: { icon: any, title: string }) => (
   <div className="flex items-center gap-2 border-b border-gray-200 bg-gray-50/80 px-4 py-3">
-    <Icon className="h-4 w-4 text-watney" />
+    <Icon className="h-4 w-4 text-medicareLink" />
     <h3 className="text-sm font-bold uppercase tracking-wide text-black">
       {title}
     </h3>
@@ -41,7 +41,7 @@ const FormRow = ({ label, children, className = '', required, isSaving }: FormRo
         </span>
         {required && <span className="ml-1 text-red-500">*</span>}
       </div>
-      {isSaving && <Loader2 className="h-3.5 w-3.5 animate-spin text-watney" />}
+      {isSaving && <Loader2 className="h-3.5 w-3.5 animate-spin text-medicareLink" />}
     </div>
     {/* Input Column */}
     <div className="flex items-center bg-white px-4 py-2 sm:w-2/3 lg:w-3/5 xl:w-2/3">

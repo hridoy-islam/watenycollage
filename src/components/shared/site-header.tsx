@@ -31,7 +31,7 @@ export function SiteHeader() {
         {/* <div className="ml-auto flex items-center gap-2 p-1">
           <div
           onClick={handleLogout}
-          className="flex cursor-pointer items-center p-2 hover:bg-watney/20 rounded-md"
+          className="flex cursor-pointer items-center p-2 hover:bg-medicareLink/20 rounded-md"
         >
           <div className="flex flex-row items-center justify-center gap-1 ">
             <LogOut className="h-4 w-4" />

@@ -475,7 +475,7 @@ const downloadCsv = async () => {
           <Button
             onClick={fetchMatrix}
             disabled={loading}
-            className="bg-watney hover:bg-watney/90 border-none text-white"
+            className="bg-medicareLink hover:bg-medicareLink/90 border-none text-white"
           >
             <Search className="mr-2 h-4 w-4" />
             {loading ? 'Searching...' : 'Search'}
@@ -496,10 +496,10 @@ const downloadCsv = async () => {
       {/* Results */}
       <div>
         <h2 className="flex items-center gap-2 text-lg font-semibold text-black">
-          <BookOpenCheck className="h-5 w-5 text-watney" />
+          <BookOpenCheck className="h-5 w-5 text-medicareLink" />
           Training Records
           {hasSearched && (
-            <Badge className="bg-watney/10 text-watney">
+            <Badge className="bg-medicareLink/10 text-medicareLink">
               {rows.length} employees
             </Badge>
           )}
@@ -508,7 +508,7 @@ const downloadCsv = async () => {
         <div className="mt-3">
           {loading ? (
             <div className="flex justify-center py-12">
-              <BlinkingDots size="large" color="bg-watney" />
+              <BlinkingDots size="large" color="bg-medicareLink" />
             </div>
           ) : !hasSearched ? (
             <div className="flex flex-col items-center justify-center gap-2 py-12 text-black">
@@ -587,7 +587,7 @@ const downloadCsv = async () => {
                         <Button
                           size="icon"
                           variant="ghost"
-                          className="bg-watney hover:bg-watney/90 text-white"
+                          className="bg-medicareLink hover:bg-medicareLink/90 text-white"
                           onClick={(e) => {
                             e.stopPropagation();
                             openHistory(
@@ -615,7 +615,7 @@ const downloadCsv = async () => {
         <DialogContent className="max-h-[85vh] max-w-4xl overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <GraduationCap className="h-5 w-5 text-watney" />
+              <GraduationCap className="h-5 w-5 text-medicareLink" />
               Training History — {historyEmployee}
             </DialogTitle>
             <DialogDescription>
@@ -627,7 +627,7 @@ const downloadCsv = async () => {
 
           {historyLoading ? (
             <div className="flex justify-center py-12">
-              <BlinkingDots size="large" color="bg-watney" />
+              <BlinkingDots size="large" color="bg-medicareLink" />
             </div>
           ) : historyRecords.length === 0 ? (
             <p className="py-8 text-center text-black">
@@ -641,7 +641,7 @@ const downloadCsv = async () => {
                 return (
                   <div key={record._id} className="space-y-3">
                     <h3 className="flex items-center gap-2 border-b pb-2 text-base font-semibold text-black">
-                      <BookOpenCheck className="h-4 w-4 text-watney" />
+                      <BookOpenCheck className="h-4 w-4 text-medicareLink" />
                       {record.trainingId?.name || 'Unknown Training'}
                     </h3>
 

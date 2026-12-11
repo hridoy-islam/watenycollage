@@ -265,9 +265,9 @@ export function RecruitmentActionsTab({ application, applicationJob, userId, app
     basicVariables.forEach((variable) => {
       let value = ""
       if (variable === "admin") {
-        value = "Care Square"
+        value = "Medicare Link"
       } else if (variable === "adminEmail") {
-        value = "info@caresquare.org.uk"
+        value = "info@medicarelink.co.uk"
       } else {
         value = applicant?.[variable] || ""
         if (variable === "name") {
@@ -849,7 +849,7 @@ export function RecruitmentActionsTab({ application, applicationJob, userId, app
   return (
     <div className="space-y-6">
       {/* Recruit CTA */}
-      <Card className="border border-watney/20 bg-watney/10 rounded-lg">
+      <Card className="border border-medicareLink/20 bg-medicareLink/10 rounded-lg">
         <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
           <div className="min-w-0">
             <p className="text-sm font-bold text-black">Ready to recruit this applicant?</p>
@@ -910,7 +910,7 @@ export function RecruitmentActionsTab({ application, applicationJob, userId, app
                        {action.isViewOnly ? (
                          <Button
                            size="sm"
-                           className="border-watney h-8 px-4 text-xs font-medium rounded text-white"
+                           className="border-medicareLink h-8 px-4 text-xs font-medium rounded text-white"
                            onClick={(e) => { e.stopPropagation(); action.onClick() }}
                          >
                            <Eye className="mr-1.5 h-3.5 w-3.5" />
@@ -976,7 +976,7 @@ export function RecruitmentActionsTab({ application, applicationJob, userId, app
                        ) : (
                          <Button
                            size="sm"
-                           className="bg-watney text-white hover:bg-watney/90 h-8 px-4 text-xs font-medium rounded"
+                           className="bg-medicareLink text-white hover:bg-medicareLink/90 h-8 px-4 text-xs font-medium rounded"
                            onClick={(e) => { e.stopPropagation(); action.onClick() }}
                            disabled={action.loading || emailLoading || action.disabled}
                          >
@@ -1037,7 +1037,7 @@ export function RecruitmentActionsTab({ application, applicationJob, userId, app
                       ) : (
                         <Button
                           size="sm"
-                          className="bg-watney text-white hover:bg-watney/90 h-8 px-4 text-xs font-medium rounded"
+                          className="bg-medicareLink text-white hover:bg-medicareLink/90 h-8 px-4 text-xs font-medium rounded"
                           onClick={(e) => { e.stopPropagation(); handleUnlockAction(item.field) }}
                           disabled={unlockLoading[item.field]}
                         >
@@ -1088,7 +1088,7 @@ export function RecruitmentActionsTab({ application, applicationJob, userId, app
                   </AlertDialogCancel>
                   <AlertDialogAction
                     onClick={(e) => { e.preventDefault(); if (target) handleSendReferenceEmail(target) }}
-                    className="bg-watney text-white hover:bg-watney/90"
+                    className="bg-medicareLink text-white hover:bg-medicareLink/90"
                     disabled={loading}
                   >
                     {loading ? (
@@ -1135,7 +1135,7 @@ export function RecruitmentActionsTab({ application, applicationJob, userId, app
                 type="text"
                 value={emailSubject}
                 onChange={(e) => setEmailSubject(e.target.value)}
-                className="w-full rounded border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-watney"
+                className="w-full rounded border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-medicareLink"
               />
               {emailErrors.subject && <p className="mt-1 text-sm text-red-500">{emailErrors.subject}</p>}
             </div>
@@ -1157,7 +1157,7 @@ export function RecruitmentActionsTab({ application, applicationJob, userId, app
             </Button>
             <Button
               onClick={handleSendEmail}
-              className="ml-2 bg-watney text-white hover:bg-watney/90"
+              className="ml-2 bg-medicareLink text-white hover:bg-medicareLink/90"
               disabled={sendingEmail}
             >
               {sendingEmail ? (
@@ -1186,7 +1186,7 @@ export function RecruitmentActionsTab({ application, applicationJob, userId, app
         <DialogContent className="max-h-screen !max-w-[98vw] !p-0 overflow-y-auto" style={{ maxHeight: '95vh', height: '95vh' }}>
           {contractTypeLoading ? (
             <div className="flex h-full items-center justify-center">
-              <Loader2 className="h-8 w-8 animate-spin text-watney" />
+              <Loader2 className="h-8 w-8 animate-spin text-medicareLink" />
             </div>
           ) : (
             <div className="flex h-full flex-col">
@@ -1194,7 +1194,7 @@ export function RecruitmentActionsTab({ application, applicationJob, userId, app
                 <div className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-3">
                   <DialogTitle className="text-lg font-semibold">Job Contract Template Editor</DialogTitle>
                   {applicationJob?.jobId?.jobTitle && (
-                    <span className="rounded bg-watney/10 px-2.5 py-0.5 text-sm font-medium text-watney">
+                    <span className="rounded bg-medicareLink/10 px-2.5 py-0.5 text-sm font-medium text-medicareLink">
                       {applicationJob.jobId.jobTitle}
                     </span>
                   )}
@@ -1209,7 +1209,7 @@ export function RecruitmentActionsTab({ application, applicationJob, userId, app
                 <div className="flex w-full flex-col border-b border-gray-200 md:w-2/5 md:border-b-0 md:border-r">
                   <div className="flex-1 overflow-y-auto p-4 space-y-4">
                     <div>
-                      <label className="mb-1 block text-sm font-medium text-gray-700">
+                      <label className="mb-1 block text-sm font-medium text-black">
                         Select Contract Type <span className="text-red-500">*</span>
                       </label>
                       <Select
@@ -1227,12 +1227,12 @@ export function RecruitmentActionsTab({ application, applicationJob, userId, app
                     {editableTemplate && (
                       <>
                         <div className="flex items-center justify-between">
-                          <label className="text-sm font-medium text-gray-700">Template Body</label>
+                          <label className="text-sm font-medium text-black">Template Body</label>
                           <Button
                             size="sm"
                             onClick={() => { void handleSaveTemplateToUser() }}
                             disabled={savingTemplate}
-                            className="bg-watney text-white hover:bg-watney/90"
+                            className="bg-medicareLink text-white hover:bg-medicareLink/90"
                           >
                             {savingTemplate ? (
                               <Loader2 className="mr-1 h-3 w-3 animate-spin" />
@@ -1257,7 +1257,7 @@ export function RecruitmentActionsTab({ application, applicationJob, userId, app
                     </Button>
                     <Button
                       onClick={handleContractTypeConfirm}
-                      className="bg-watney text-white hover:bg-watney/90"
+                      className="bg-medicareLink text-white hover:bg-medicareLink/90"
                       disabled={!selectedContractType || unlockLoading.jobContractUnlock}
                     >
                       {unlockLoading.jobContractUnlock ? (
@@ -1335,7 +1335,7 @@ export function RecruitmentActionsTab({ application, applicationJob, userId, app
             <Button variant="secondary" onClick={() => { setRecruitDialogOpen(false); setDesignationError(""); setSelectedDesignationIds([]) }}>
               Cancel
             </Button>
-            <Button onClick={handleRecruit} disabled={recruiting} className="bg-watney text-white hover:bg-watney/90">
+            <Button onClick={handleRecruit} disabled={recruiting} className="bg-medicareLink text-white hover:bg-medicareLink/90">
               {recruiting ? "Recruiting..." : "Recruit"}
             </Button>
           </DialogFooter>
@@ -1353,7 +1353,7 @@ export function RecruitmentActionsTab({ application, applicationJob, userId, app
             {previewData && (
               <PDFViewer width="100%" height="100%" className="border-0">
                 <EmailPDF
-                  fromEmail="info@caresquare.org.uk"
+                  fromEmail="info@medicarelink.co.uk"
                   toEmail={previewData.email || application?.email}
                   sentDate={previewData.sentDate}
                   subject={previewData.subject}
@@ -1371,7 +1371,7 @@ export function RecruitmentActionsTab({ application, applicationJob, userId, app
               <PDFDownloadLink
                 document={
                   <EmailPDF
-                    fromEmail="info@caresquare.org.uk"
+                    fromEmail="info@medicarelink.co.uk"
                     toEmail={previewData.email || application?.email}
                     sentDate={previewData.sentDate}
                     subject={previewData.subject}
@@ -1384,7 +1384,7 @@ export function RecruitmentActionsTab({ application, applicationJob, userId, app
               >
                 {({ loading }) => (
                   <Button
-                    className="bg-watney text-white hover:bg-watney/90"
+                    className="bg-medicareLink text-white hover:bg-medicareLink/90"
                     disabled={loading}
                   >
                     {loading ? (

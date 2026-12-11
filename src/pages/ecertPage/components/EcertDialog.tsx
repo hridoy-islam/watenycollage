@@ -52,7 +52,7 @@ export function EcertDialog({ open, onOpenChange, onSubmit, initialData }) {
             <Button 
               type="submit" 
               disabled={!title.trim()} // Disable submit if title is empty
-              className="border-none bg-watney text-white hover:bg-watney/90"
+              className="border-none bg-medicareLink text-white hover:bg-medicareLink/90"
             >
               {isEditing ? "Save Changes" : "Create Training"}
             </Button>

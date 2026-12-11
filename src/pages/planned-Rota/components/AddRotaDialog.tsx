@@ -420,7 +420,7 @@ export default function AddRotaDialog({
 
                   {/* 4. Leave Type */}
                   <div className="space-y-3 border-t border-slate-100 pt-4">
-                    <label className="text-xs font-bold uppercase text-slate-900">
+                    <label className="text-xs font-bold uppercase text-black">
                       Leave Type
                     </label>
                     <div className="grid grid-cols-2 gap-x-4 gap-y-3 rounded-md border border-slate-100 bg-slate-50 p-4">
@@ -482,7 +482,7 @@ export default function AddRotaDialog({
                         <div className="relative flex items-start gap-3 rounded-md border border-gray-200 bg-white p-3 shadow-sm">
                           <div className="flex flex-1 gap-3">
                             <div className="flex-1">
-                              <label className="mb-1.5 block text-[10px] font-bold uppercase text-slate-500">
+                              <label className="mb-1.5 block text-[10px] font-bold uppercase text-black">
                                 Start Time
                               </label>
                               <Input
@@ -513,7 +513,7 @@ export default function AddRotaDialog({
                               )}
                             </div>
                             <div className="flex-1">
-                              <label className="mb-1.5 block text-[10px] font-bold uppercase text-slate-500">
+                              <label className="mb-1.5 block text-[10px] font-bold uppercase text-black">
                                 End Time
                               </label>
                               <Input

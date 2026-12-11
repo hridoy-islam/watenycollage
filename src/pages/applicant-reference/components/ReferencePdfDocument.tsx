@@ -250,11 +250,11 @@ const ProfessionalPage = ({ data }) => {
     <Page style={styles.page}>
       <View style={styles.headerContainer}>
         <View style={{ width: '33%' }}>
-          <Text style={styles.headerText}>Care Square</Text>
+          <Text style={styles.headerText}>Medicare Link</Text>
           <Text style={styles.headerText}>
-            Office: 11 Birch Rd, Romford RM7 8DR
+            Office: 65 Cranbrook Road, Ilford, London, IG1 4PG
           </Text>
-          <Text style={styles.headerText}>Tel: 01708 693 123</Text>
+          <Text style={styles.headerText}>Tel: 02030111145</Text>
         </View>
         <View
           style={{
@@ -267,17 +267,16 @@ const ProfessionalPage = ({ data }) => {
            <Image
             src="/logo.png"
             style={{
-              width: 140,
-              height: 40,
+              width: 150,height: 46,
               marginTop: 4,
               objectFit: 'contain',
             }}
           />
         </View>
         <View style={{ width: '33%', alignItems: 'flex-end' }}>
-          <Text style={styles.headerText}>Email: info@caresquare.org.uk</Text>
+          <Text style={styles.headerText}>Email: info@medicarelink.co.uk</Text>
           <Text style={styles.headerText}>
-            Website: www.caresquare.org.uk
+            Website: www.medicarelink.co.uk
           </Text>
           <Text style={styles.headerText}>Registered by CQC</Text>
         </View>
@@ -510,8 +509,7 @@ const PersonalPage = ({ data }) => {
         <Image
           src="/logo.png"
           style={{
-            width: 140,
-            height: 40,
+            width: 150,height: 46,
             marginTop: 4,
             objectFit: 'contain',
           }}

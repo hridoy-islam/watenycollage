@@ -233,7 +233,7 @@ export default function ServiceUserNeedPage() {
 
         {isLoading ? (
           <div className="flex justify-center py-6">
-            <BlinkingDots size="large" color="bg-watney" />
+            <BlinkingDots size="large" color="bg-medicareLink" />
           </div>
         ) : needs.length === 0 ? (
           <div className="flex justify-center py-6 text-gray-500">
@@ -333,7 +333,7 @@ export default function ServiceUserNeedPage() {
                 )}
                 formatOptionLabel={(option) => (
                   <div className="flex items-center gap-2">
-                    <List className="h-4 w-4 text-watney shrink-0" />
+                    <List className="h-4 w-4 text-medicareLink shrink-0" />
                     <span className="text-sm text-gray-700">
                       {option.label}
                     </span>
@@ -410,7 +410,7 @@ export default function ServiceUserNeedPage() {
               <Button
                 type="submit"
                 disabled={!selectedNeed || isSubmitting}
-                className="border-none bg-watney text-white hover:bg-watney/90"
+                className="border-none bg-medicareLink text-white hover:bg-medicareLink/90"
               >
                 {isSubmitting ? 'Saving...' : 'Submit'}
               </Button>

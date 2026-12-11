@@ -262,7 +262,7 @@ export default function ProfessionalReferencePage() {
   if (loading) {
     return (
       <div className="flex justify-center py-6">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }
@@ -277,7 +277,7 @@ export default function ProfessionalReferencePage() {
               <div className="mx-auto mb-4 flex h-32 w-32 items-center  justify-center">
                 <img src="/logo.png" alt="" />{' '}
               </div>
-              <CardTitle className="mb-2 text-4xl font-bold text-watney">
+              <CardTitle className="mb-2 text-4xl font-bold text-medicareLink">
                 Form Already Submitted
               </CardTitle>
               <CardDescription className="text-xl font-medium text-black">
@@ -301,7 +301,7 @@ export default function ProfessionalReferencePage() {
               <div className="mx-auto mb-4 flex h-36 w-36 items-center justify-center">
                 <img src="/logo.png" alt="" />
               </div>
-              <CardTitle className="mb-2 text-4xl font-bold text-watney">
+              <CardTitle className="mb-2 text-4xl font-bold text-medicareLink">
                 Thank You!
               </CardTitle>
               <CardDescription className="text-xl font-semibold text-black">
@@ -326,7 +326,7 @@ export default function ProfessionalReferencePage() {
     <div className="min-h-screen p-6">
       <div className="mx-auto">
         <div className="mb-6 flex flex-row items-center justify-between">
-          <img src="/logo.png" alt="Care Square logo" className="h-16" />
+          <img src="/logo.png" alt="Medicare Link logo" className="h-16" />
         </div>
 
         <Card className="border border-gray-300">
@@ -805,7 +805,7 @@ export default function ProfessionalReferencePage() {
                               <Button
                                 type="button"
                                 size="sm"
-                                className="bg-watney text-white hover:bg-watney/90"
+                                className="bg-medicareLink text-white hover:bg-medicareLink/90"
                                 onClick={handleSaveSignature}
                                 disabled={signatureSaving}
                               >
@@ -848,7 +848,7 @@ export default function ProfessionalReferencePage() {
                   <Button
                     type="submit"
                     disabled={submitting}
-                    className="bg-watney text-white hover:bg-watney/90 max-md:w-full"
+                    className="bg-medicareLink text-white hover:bg-medicareLink/90 max-md:w-full"
                   >
                     {submitting ? 'Submitting...' : 'Complete'}
                   </Button>

@@ -55,7 +55,7 @@ export function NavMain({ items }: { items: NavItem[] }) {
               <SidebarMenuButton
                 className={cn(
                   'flex items-center justify-between gap-2 rounded-lg ',
-                  'text-black hover:bg-watney hover:text-white',
+                  'text-black hover:bg-medicareLink hover:text-white',
                   'focus-visible:ring-slate-300 0',
                   level > 0 ? 'pl-2' : ''
                 )}
@@ -87,8 +87,8 @@ export function NavMain({ items }: { items: NavItem[] }) {
                             asChild
                             className={cn(
                               '',
-                              'text-black hover:bg-watney hover:text-white',
-                              'data-[active=true]:bg-watney data-[active=true]:font-semibold data-[active=true]:text-white'
+                              'text-black hover:bg-medicareLink hover:text-white',
+                              'data-[active=true]:bg-medicareLink data-[active=true]:font-semibold data-[active=true]:text-white'
                             )}
                           >
                             <Link
@@ -114,8 +114,8 @@ export function NavMain({ items }: { items: NavItem[] }) {
             isActive={isActive}
             className={cn(
               'rounded-lg ',
-              'text-black hover:bg-watney hover:text-white',
-              'data-[active=true]:bg-watney data-[active=true]:font-semibold data-[active=true]:text-white',
+              'text-black hover:bg-medicareLink hover:text-white',
+              'data-[active=true]:bg-medicareLink data-[active=true]:font-semibold data-[active=true]:text-white',
               level > 0 ? 'pl-2' : ''
             )}
           >

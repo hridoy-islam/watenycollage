@@ -208,7 +208,7 @@ const YesNoQuestion = ({
     <div className="rounded-lg border border-gray-100 bg-gray-50/50 p-4 transition-all hover:border-gray-200">
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-start">
         <div className="mt-1 flex-1">
-          <FormLabel className="text-start text-base font-normal leading-relaxed text-gray-800">
+          <FormLabel className="text-start text-base font-normal leading-relaxed text-black">
             {label}
           </FormLabel>
           {boolError && (
@@ -224,11 +224,11 @@ const YesNoQuestion = ({
               onCheckedChange={() =>
                 setValue(name, true, { shouldValidate: true })
               }
-              className="border-gray-400 data-[state=checked]:border-watney data-[state=checked]:bg-watney"
+              className="border-gray-400 data-[state=checked]:border-medicareLink data-[state=checked]:bg-medicareLink"
             />
             <FormLabel
               htmlFor={`${String(name)}-yes`}
-              className="cursor-pointer select-none font-medium text-gray-700"
+              className="cursor-pointer select-none font-medium text-black"
             >
               Yes
             </FormLabel>
@@ -241,11 +241,11 @@ const YesNoQuestion = ({
                 setValue(name, false, { shouldValidate: true });
                 setValue(detailsName, '');
               }}
-              className="border-gray-400 data-[state=checked]:border-watney data-[state=checked]:bg-watney"
+              className="border-gray-400 data-[state=checked]:border-medicareLink data-[state=checked]:bg-medicareLink"
             />
             <FormLabel
               htmlFor={`${String(name)}-no`}
-              className="cursor-pointer select-none font-medium text-gray-700"
+              className="cursor-pointer select-none font-medium text-black"
             >
               No
             </FormLabel>
@@ -558,7 +558,7 @@ export default function EditPostEmploymentMedicalForm() {
   if (loading) {
     return (
       <div className="flex justify-center py-6">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }
@@ -571,7 +571,7 @@ export default function EditPostEmploymentMedicalForm() {
           <CardDescription>{error}</CardDescription>
           <Button
             onClick={() => window.location.reload()}
-            className="mt-4 bg-watney text-white"
+            className="mt-4 bg-medicareLink text-white"
           >
             Retry
           </Button>
@@ -586,11 +586,11 @@ export default function EditPostEmploymentMedicalForm() {
         <Card>
           <CardHeader className="relative">
             <div className="flex items-center justify-between">
-              <CardTitle className="text-3xl font-bold text-watney">
+              <CardTitle className="text-3xl font-bold text-medicareLink">
                 Post-Employment Medical Questionnaire
               </CardTitle>
               <Button
-                className="border-none bg-watney text-white hover:bg-watney/90"
+                className="border-none bg-medicareLink text-white hover:bg-medicareLink/90"
                 onClick={() => navigate(-1)}
               >
                 <MoveLeft className="mr-2 h-4 w-4" />
@@ -615,7 +615,7 @@ export default function EditPostEmploymentMedicalForm() {
                   </h3>
                   <div className="grid grid-cols-1 gap-6 md:grid-cols-4">
                     <div>
-                      <FormLabel className="block text-sm font-medium text-gray-700">
+                      <FormLabel className="block text-sm font-medium text-black">
                         First Name
                       </FormLabel>
                       <p className="mt-1 text-gray-900">
@@ -623,7 +623,7 @@ export default function EditPostEmploymentMedicalForm() {
                       </p>
                     </div>
                     <div>
-                      <FormLabel className="block text-sm font-medium text-gray-700">
+                      <FormLabel className="block text-sm font-medium text-black">
                         Last Name
                       </FormLabel>
                       <p className="mt-1 text-gray-900">
@@ -631,7 +631,7 @@ export default function EditPostEmploymentMedicalForm() {
                       </p>
                     </div>
                     <div>
-                      <FormLabel className="block text-sm font-medium text-gray-700">
+                      <FormLabel className="block text-sm font-medium text-black">
                         Address
                       </FormLabel>
                       <p className="mt-1 text-gray-900">
@@ -639,7 +639,7 @@ export default function EditPostEmploymentMedicalForm() {
                       </p>
                     </div>
                     <div>
-                      <FormLabel className="block text-sm font-medium text-gray-700">
+                      <FormLabel className="block text-sm font-medium text-black">
                         Postcode
                       </FormLabel>
                       <p className="mt-1 text-gray-900">
@@ -647,7 +647,7 @@ export default function EditPostEmploymentMedicalForm() {
                       </p>
                     </div>
                     <div>
-                      <FormLabel className="block text-sm font-medium text-gray-700">
+                      <FormLabel className="block text-sm font-medium text-black">
                         Date of Birth
                       </FormLabel>
                       <p className="mt-1 text-gray-900">
@@ -657,7 +657,7 @@ export default function EditPostEmploymentMedicalForm() {
                       </p>
                     </div>
                     <div>
-                      <FormLabel className="block text-sm font-medium text-gray-700">
+                      <FormLabel className="block text-sm font-medium text-black">
                         Position Applied For
                       </FormLabel>
                       <p className="mt-1 text-gray-900">
@@ -666,7 +666,7 @@ export default function EditPostEmploymentMedicalForm() {
                     </div>
                   </div>
                   <div>
-                    <FormLabel className="block text-sm font-medium text-gray-700">
+                    <FormLabel className="block text-sm font-medium text-black">
                       Sex
                     </FormLabel>
                     <div className="flex gap-6 pt-2">
@@ -675,7 +675,7 @@ export default function EditPostEmploymentMedicalForm() {
                           id="sex-male"
                           checked={form.watch('sex') === 'male'}
                           onCheckedChange={() => form.setValue('sex', 'male')}
-                          className="border-gray-400 data-[state=checked]:border-watney data-[state=checked]:bg-watney"
+                          className="border-gray-400 data-[state=checked]:border-medicareLink data-[state=checked]:bg-medicareLink"
                         />
                         <FormLabel
                           htmlFor="sex-male"
@@ -689,7 +689,7 @@ export default function EditPostEmploymentMedicalForm() {
                           id="sex-female"
                           checked={form.watch('sex') === 'female'}
                           onCheckedChange={() => form.setValue('sex', 'female')}
-                          className="border-gray-400 data-[state=checked]:border-watney data-[state=checked]:bg-watney"
+                          className="border-gray-400 data-[state=checked]:border-medicareLink data-[state=checked]:bg-medicareLink"
                         />
                         <FormLabel
                           htmlFor="sex-female"
@@ -1306,7 +1306,7 @@ export default function EditPostEmploymentMedicalForm() {
                           <Checkbox
                             checked={field.value}
                             onCheckedChange={field.onChange}
-                            className="data-[state=checked]:border-watney data-[state=checked]:bg-watney"
+                            className="data-[state=checked]:border-medicareLink data-[state=checked]:bg-medicareLink"
                           />
                         </FormControl>
                         <div className="space-y-1 leading-none">
@@ -1329,7 +1329,7 @@ export default function EditPostEmploymentMedicalForm() {
                           <Checkbox
                             checked={field.value}
                             onCheckedChange={field.onChange}
-                            className="data-[state=checked]:border-watney data-[state=checked]:bg-watney"
+                            className="data-[state=checked]:border-medicareLink data-[state=checked]:bg-medicareLink"
                           />
                         </FormControl>
                         <div className="space-y-1 leading-none">
@@ -1359,7 +1359,7 @@ export default function EditPostEmploymentMedicalForm() {
                           <Checkbox
                             checked={field.value}
                             onCheckedChange={field.onChange}
-                            className="data-[state=checked]:border-watney data-[state=checked]:bg-watney"
+                            className="data-[state=checked]:border-medicareLink data-[state=checked]:bg-medicareLink"
                           />
                         </FormControl>
                         <div className="space-y-1 leading-none">
@@ -1384,7 +1384,7 @@ export default function EditPostEmploymentMedicalForm() {
                           <Checkbox
                             checked={field.value}
                             onCheckedChange={field.onChange}
-                            className="data-[state=checked]:border-watney data-[state=checked]:bg-watney"
+                            className="data-[state=checked]:border-medicareLink data-[state=checked]:bg-medicareLink"
                           />
                         </FormControl>
                         <div className="space-y-1 leading-none">
@@ -1431,7 +1431,7 @@ export default function EditPostEmploymentMedicalForm() {
                               <Button type="button" size="sm" variant="outline" onClick={handleClearSignature}>
                                 <Trash2 className="mr-1 h-3 w-3" /> Clear
                               </Button>
-                              <Button type="button" size="sm" className="bg-watney text-white hover:bg-watney/90" onClick={handleSaveSignature} disabled={signatureSaving}>
+                              <Button type="button" size="sm" className="bg-medicareLink text-white hover:bg-medicareLink/90" onClick={handleSaveSignature} disabled={signatureSaving}>
                                 {signatureSaving ? 'Saving...' : 'Save Signature'}
                               </Button>
                             </div>
@@ -1459,7 +1459,7 @@ export default function EditPostEmploymentMedicalForm() {
                     type="submit"
                     size="lg"
                     disabled={submitting}
-                    className="w-full min-w-[200px] bg-watney text-white hover:bg-watney/90 md:w-auto"
+                    className="w-full min-w-[200px] bg-medicareLink text-white hover:bg-medicareLink/90 md:w-auto"
                   >
                     {submitting ? 'Submitting...' : 'Complete'}
                   </Button>

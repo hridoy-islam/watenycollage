@@ -236,7 +236,7 @@ export default function SignaturePage() {
         <h1 className="text-2xl font-semibold">Officer's Signatures</h1>
         <div className="flex gap-4">
           <Button
-            className="bg-watney text-white hover:bg-watney/90"
+            className="bg-medicareLink text-white hover:bg-medicareLink/90"
             size="sm"
             onClick={() => navigate('/dashboard')}
           >
@@ -244,7 +244,7 @@ export default function SignaturePage() {
             Back
           </Button>
           <Button
-            className="bg-watney text-white hover:bg-watney/90"
+            className="bg-medicareLink text-white hover:bg-medicareLink/90"
             size="sm"
             onClick={() => {
               setEditingSignature(null);
@@ -262,7 +262,7 @@ export default function SignaturePage() {
       <div className="rounded-md bg-white p-4 shadow-2xl">
         {initialLoading ? (
           <div className="flex justify-center py-6">
-            <BlinkingDots size="large" color="bg-watney" />
+            <BlinkingDots size="large" color="bg-medicareLink" />
           </div>
         ) : signatures.length === 0 ? (
           <div className="flex justify-center py-6 text-gray-500">
@@ -460,7 +460,7 @@ export default function SignaturePage() {
               <DialogFooter>
                 <Button
                   type="submit"
-                  className="bg-watney text-white hover:bg-watney/90"
+                  className="bg-medicareLink text-white hover:bg-medicareLink/90"
                   disabled={loading}
                 >
                   {loading ? (

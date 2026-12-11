@@ -83,7 +83,7 @@ export default function AttendanceAccountPage() {
             <Button
               onClick={handleSearch}
               size="sm"
-              className="min-w-[100px] border-none bg-watney text-white hover:bg-watney/90"
+              className="min-w-[100px] border-none bg-medicareLink text-white hover:bg-medicareLink/90"
             >
               Search
             </Button>
@@ -91,7 +91,7 @@ export default function AttendanceAccountPage() {
         </div>
         {canCreate('hr', 'settings') && (
         <Button
-          className="bg-watney text-white hover:bg-watney/90"
+          className="bg-medicareLink text-white hover:bg-medicareLink/90"
           size="sm"
           onClick={() => setDialogOpen(true)}
         >
@@ -104,7 +104,7 @@ export default function AttendanceAccountPage() {
       <div>
         {initialLoading ? (
           <div className="flex justify-center py-6">
-            <BlinkingDots size="large" color="bg-watney" />
+            <BlinkingDots size="large" color="bg-medicareLink" />
           </div>
         ) : attendees.length === 0 ? (
           <div className="flex justify-center py-6 text-gray-500">

@@ -70,7 +70,7 @@ export default function AdminBankDetails() {
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }
@@ -113,7 +113,7 @@ export default function AdminBankDetails() {
         <CardHeader className="border-b border-gray-200 pb-6">
           <div className="flex items-center justify-between">
             <div>
-              <CardTitle className="text-2xl font-bold text-watney">
+              <CardTitle className="text-2xl font-bold text-medicareLink">
                 Bank Account Details
               </CardTitle>
               <CardDescription>

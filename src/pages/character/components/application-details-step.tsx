@@ -87,7 +87,7 @@ const applicationDetailsSchema = z
 
     carOwner: z.boolean(),
     travelAreas: z.string().min(1, { message: 'Please specify travel areas' }),
-    solelyForCareSquare: z.boolean(),
+    solelyForMedicareLink: z.boolean(),
     otherEmployers: z.string().optional(),
     professionalBody: z.boolean(),
     professionalBodyDetails: z.string().optional()
@@ -114,7 +114,7 @@ const applicationDetailsSchema = z
     }
 
 
-    if (!data.solelyForCareSquare && !data.otherEmployers) {
+    if (!data.solelyForMedicareLink && !data.otherEmployers) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         message: 'Please provide other employer(s)',
@@ -174,7 +174,7 @@ export function ApplicationDetailsStep({
       licenseNumber: '',
       carOwner: undefined,
       travelAreas: '',
-      solelyForCareSquare: undefined,
+      solelyForMedicareLink: undefined,
       otherEmployers: '',
       professionalBody: undefined,
       professionalBodyDetails: ''
@@ -301,7 +301,7 @@ export function ApplicationDetailsStep({
                   name="otherLanguages"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className='text-watney'>
+                      <FormLabel className='text-medicareLink'>
                         If Yes, specify language(s) <span className="text-red-500">*</span>
                       </FormLabel>
                       <Controller
@@ -385,7 +385,7 @@ export function ApplicationDetailsStep({
                   name="licenseNumber"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className='text-watney'>
+                      <FormLabel className='text-medicareLink'>
                         Valid Uk Driving license <span className="text-red-500">*</span>
                       </FormLabel>
                       <FormControl>
@@ -458,14 +458,14 @@ export function ApplicationDetailsStep({
                 )}
               />
 
-              {/* Solely for Care Square */}
+              {/* Solely for Medicare Link */}
               <FormField
                 control={form.control}
-                name="solelyForCareSquare"
+                name="solelyForMedicareLink"
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
-                      Will you be working solely for Care Square?
+                      Will you be working solely for Medicare Link?
                       <span className="text-red-500">*</span>
                     </FormLabel>
                     <Select
@@ -491,13 +491,13 @@ export function ApplicationDetailsStep({
               />
 
               {/* Other Employers */}
-              {form.watch('solelyForCareSquare') === false && (
+              {form.watch('solelyForMedicareLink') === false && (
                 <FormField
                   control={form.control}
                   name="otherEmployers"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className='text-watney'>
+                      <FormLabel className='text-medicareLink'>
                         Who else do you work for? <span className="text-red-500">*</span>
                       </FormLabel>
                       <FormControl>
@@ -553,7 +553,7 @@ export function ApplicationDetailsStep({
                   name="professionalBodyDetails"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className='text-watney'>
+                      <FormLabel className='text-medicareLink'>
                         Please provide details <span className="text-red-500">*</span>
                       </FormLabel>
                       <FormControl>
@@ -711,7 +711,7 @@ export function ApplicationDetailsStep({
                   name="referralEmployee"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className='text-watney'>
+                      <FormLabel className='text-medicareLink'>
                         Referred by (Employee Name)
                         <span className="text-red-500">*</span>
                       </FormLabel>
@@ -745,7 +745,7 @@ export function ApplicationDetailsStep({
                       type="button"
                       variant="outline"
                       size={'default'}
-                      className="bg-watney hover:bg-watney/90 "
+                      className="bg-medicareLink hover:bg-medicareLink/90 "
                       onClick={() => {
                         const days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
                         days.forEach((day) => form.setValue(`availability.${day}`, true));
@@ -849,17 +849,17 @@ export function ApplicationDetailsStep({
                 type="button"
                 variant="outline"
                 onClick={handleBack}
-                className=" bg-watney  text-lg text-white hover:bg-watney/90"
+                className=" bg-medicareLink  text-lg text-white hover:bg-medicareLink/90"
               >
                 Back
               </Button>
               <Button
                 onClick={() => saveAndLogout()}
-                className="bg-watney  text-white hover:bg-watney/90"
+                className="bg-medicareLink  text-white hover:bg-medicareLink/90"
               >
                 Save And Exit
               </Button>
-              <Button type="submit" className="bg-watney  text-lg text-white hover:bg-watney/90"
+              <Button type="submit" className="bg-medicareLink  text-lg text-white hover:bg-medicareLink/90"
               >
                 Save And Next
               </Button>

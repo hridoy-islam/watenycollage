@@ -904,7 +904,7 @@ export function PersonalDetailsStep({
                 type="button"
                 variant="outline"
                 onClick={handleBack}
-                className="bg-watney text-white hover:bg-watney/90"
+                className="bg-medicareLink text-white hover:bg-medicareLink/90"
               >
                 Back
               </Button>
@@ -916,7 +916,7 @@ export function PersonalDetailsStep({
                 )} */}
                 <Button
                   type="submit"
-                  className="bg-watney text-white hover:bg-watney/90"
+                  className="bg-medicareLink text-white hover:bg-medicareLink/90"
                 >
                   Next
                 </Button>

@@ -112,7 +112,7 @@ export default function ReferenceDetailsPage() {
   if (loading) {
     return (
       <div className="flex justify-center py-6">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }
@@ -124,7 +124,7 @@ export default function ReferenceDetailsPage() {
           <Button
             variant="default"
             onClick={() => navigate(-1)}
-            className="flex items-center gap-2 bg-watney text-white hover:bg-watney/90"
+            className="flex items-center gap-2 bg-medicareLink text-white hover:bg-medicareLink/90"
           >
             <MoveLeft className="h-4 w-4" />
             Back
@@ -136,7 +136,7 @@ export default function ReferenceDetailsPage() {
               <p className="text-red-500 text-lg">{error}</p>
               <Button 
                 onClick={fetchReferenceDetails}
-                className="mt-4 bg-watney text-white hover:bg-watney/90"
+                className="mt-4 bg-medicareLink text-white hover:bg-medicareLink/90"
               >
                 Retry
               </Button>
@@ -161,7 +161,7 @@ export default function ReferenceDetailsPage() {
           <Button
             variant="outline"
             onClick={() => navigate(-1)}
-            className="flex items-center gap-2 bg-watney text-white hover:bg-watney/90"
+            className="flex items-center gap-2 bg-medicareLink text-white hover:bg-medicareLink/90"
           >
             <MoveLeft className="h-4 w-4" />
             Back
@@ -171,7 +171,7 @@ export default function ReferenceDetailsPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Referee Information */}
           <Card>
-            <CardHeader className="bg-watney text-white">
+            <CardHeader className="bg-medicareLink text-white">
               <CardTitle className="flex items-center gap-2">
                 {refType === 'ref3' ? <User className="h-5 w-5" /> : <Briefcase className="h-5 w-5" />}
                 Referee Information
@@ -185,44 +185,44 @@ export default function ReferenceDetailsPage() {
                 <>
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="text-sm font-medium text-muted-foreground">Name</label>
+                      <label className="text-sm font-medium text-black">Name</label>
                       <p className="font-medium">{refereeData.name || 'N/A'}</p>
                     </div>
                     <div>
-                      <label className="text-sm font-medium text-muted-foreground">Position</label>
+                      <label className="text-sm font-medium text-black">Position</label>
                       <p className="font-medium">{refereeData.position || 'N/A'}</p>
                     </div>
                   </div>
                   
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="text-sm font-medium text-muted-foreground">Relationship</label>
+                      <label className="text-sm font-medium text-black">Relationship</label>
                       <p className="font-medium">{refereeData.relationship || 'N/A'}</p>
                     </div>
                     <div>
-                      <label className="text-sm font-medium text-muted-foreground">Organization</label>
+                      <label className="text-sm font-medium text-black">Organization</label>
                       <p className="font-medium">{refereeData.organisation || 'N/A'}</p>
                     </div>
                   </div>
 
                   <div>
-                    <label className="text-sm font-medium text-muted-foreground">Address</label>
+                    <label className="text-sm font-medium text-black">Address</label>
                     <p className="font-medium">{refereeData.address || 'N/A'}</p>
                   </div>
 
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="text-sm font-medium text-muted-foreground">Telephone</label>
+                      <label className="text-sm font-medium text-black">Telephone</label>
                       <p className="font-medium">{refereeData.tel || 'N/A'}</p>
                     </div>
                     <div>
-                      <label className="text-sm font-medium text-muted-foreground">Fax</label>
+                      <label className="text-sm font-medium text-black">Fax</label>
                       <p className="font-medium">{refereeData.fax || 'N/A'}</p>
                     </div>
                   </div>
 
                   <div>
-                    <label className="text-sm font-medium text-muted-foreground">Email</label>
+                    <label className="text-sm font-medium text-black">Email</label>
                     <p className="font-medium">{refereeData.email || 'N/A'}</p>
                   </div>
                 </>
@@ -236,7 +236,7 @@ export default function ReferenceDetailsPage() {
 
           {/* Reference Form Details */}
           <Card>
-            <CardHeader className="bg-watney">
+            <CardHeader className="bg-medicareLink">
               <CardTitle className="flex items-center text-white gap-2">
                 Reference Form Details
               </CardTitle>
@@ -253,29 +253,29 @@ export default function ReferenceDetailsPage() {
                     {/* <div className="grid grid-cols-2 gap-4">
                      
                       <div>
-                        <label className="text-sm font-medium text-muted-foreground">Position Applied</label>
+                        <label className="text-sm font-medium text-black">Position Applied</label>
                         <p className="font-medium">{referenceData.positionApplied || 'N/A'}</p>
                       </div>
                     </div> */}
                     
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label className="text-sm font-medium text-muted-foreground">Referee Name</label>
+                        <label className="text-sm font-medium text-black">Referee Name</label>
                         <p className="font-medium">{referenceData.refereeName || 'N/A'}</p>
                       </div>
                       <div>
-                        <label className="text-sm font-medium text-muted-foreground">Referee Position</label>
+                        <label className="text-sm font-medium text-black">Referee Position</label>
                         <p className="font-medium">{referenceData.refereePosition || 'N/A'}</p>
                       </div>
                     </div>
 
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label className="text-sm font-medium text-muted-foreground">Relationship</label>
+                        <label className="text-sm font-medium text-black">Relationship</label>
                         <p className="font-medium">{referenceData.relationship || 'N/A'}</p>
                       </div>
                       <div>
-                        <label className="text-sm font-medium text-muted-foreground">How Long Known</label>
+                        <label className="text-sm font-medium text-black">How Long Known</label>
                         <p className="font-medium">{referenceData.howLongKnown || 'N/A'}</p>
                       </div>
                     </div>
@@ -284,13 +284,13 @@ export default function ReferenceDetailsPage() {
                     {(refType === 'ref1' || refType === 'ref2') && (
                       <div className="grid grid-cols-2 gap-4">
                         <div>
-                          <label className="text-sm font-medium text-muted-foreground">Employment From</label>
+                          <label className="text-sm font-medium text-black">Employment From</label>
                           <p className="font-medium">
                             {formatDate(referenceData.employmentFrom)}
                           </p>
                         </div>
                         <div>
-                          <label className="text-sm font-medium text-muted-foreground">Employment Till</label>
+                          <label className="text-sm font-medium text-black">Employment Till</label>
                           <p className="font-medium">
                             {formatDate(referenceData.employmentTill)}
                           </p>
@@ -300,7 +300,7 @@ export default function ReferenceDetailsPage() {
 
                     {referenceData.reasonLeaving && (
                       <div>
-                        <label className="text-sm font-medium text-muted-foreground">Reason for Leaving</label>
+                        <label className="text-sm font-medium text-black">Reason for Leaving</label>
                         <p className="font-medium">{referenceData.reasonLeaving}</p>
                       </div>
                     )}
@@ -314,7 +314,7 @@ export default function ReferenceDetailsPage() {
                       <h3 className="font-semibold text-lg">Health & Personal Assessment</h3>
                       <div className="grid grid-cols-2 gap-4">
                         <div className='flex gap-4'>
-                          <label className="text-sm font-medium text-muted-foreground">Serious Illness</label>
+                          <label className="text-sm font-medium text-black">Serious Illness</label>
                           <Badge 
                             variant={getBadgeVariant(referenceData.seriousIllness)}
                             className={getBadgeStyle(referenceData.seriousIllness)}
@@ -323,7 +323,7 @@ export default function ReferenceDetailsPage() {
                           </Badge>
                         </div>
                         <div className='flex gap-4'>
-                          <label className="text-sm font-medium text-muted-foreground">Drug Dependency</label>
+                          <label className="text-sm font-medium text-black">Drug Dependency</label>
                           <Badge 
                             variant={getBadgeVariant(referenceData.drugsDependency)}
                             className={getBadgeStyle(referenceData.drugsDependency)}
@@ -387,7 +387,7 @@ export default function ReferenceDetailsPage() {
                       {/* Cautions and Convictions */}
                       <div className="space-y-3">
                         <div>
-                          <label className="text-sm font-medium text-muted-foreground">
+                          <label className="text-sm font-medium text-black">
                             This position is exempted from the Rehabilitation of Offenders Act 1974, and any convictions must be declared. Are you aware of any cautions, convictions or pending prosecutions held by the applicant?
                           </label>
                           <div className="mt-1">
@@ -404,7 +404,7 @@ export default function ReferenceDetailsPage() {
                       {/* Additional Comments */}
                       {referenceData.additionalComments && (
                         <div>
-                          <label className="text-sm font-medium text-muted-foreground">
+                          <label className="text-sm font-medium text-black">
                             Additional Comments
                           </label>
                           <p className="mt-1 rounded-md bg-muted/10 p-3 font-medium">
@@ -456,7 +456,7 @@ export default function ReferenceDetailsPage() {
                       {/* Unsuitable Reasons */}
                       {referenceData.unsuitableReason && (
                         <div>
-                          <label className="text-sm font-medium text-muted-foreground">
+                          <label className="text-sm font-medium text-black">
                             Unsuitable Reasons
                           </label>
                           <p className="mt-1 rounded-md bg-muted/50 p-3 font-medium">
@@ -479,7 +479,7 @@ export default function ReferenceDetailsPage() {
                         </div>
                         {referenceData.noReemployReason && (
                           <div>
-                            <label className="text-sm font-medium text-muted-foreground">Reason</label>
+                            <label className="text-sm font-medium text-black">Reason</label>
                             <p className="font-medium mt-1 p-3 bg-muted/50 rounded-md">
                               {referenceData.noReemployReason}
                             </p>
@@ -494,7 +494,7 @@ export default function ReferenceDetailsPage() {
                     {/* Suitability Opinion */}
                     {referenceData.suitabilityOpinion && (
                       <div>
-                        <label className="text-sm font-medium text-muted-foreground">Suitability Opinion</label>
+                        <label className="text-sm font-medium text-black">Suitability Opinion</label>
                         <p className="font-medium mt-1 p-3 bg-muted/10 rounded-md">
                           {referenceData.suitabilityOpinion}
                         </p>
@@ -504,7 +504,7 @@ export default function ReferenceDetailsPage() {
                     {/* Referee Date */}
                     {referenceData.refereeDate && (
                       <div>
-                        <label className="text-sm font-medium text-muted-foreground">Reference Date</label>
+                        <label className="text-sm font-medium text-black">Reference Date</label>
                         <p className="font-medium">{formatDate(referenceData.refereeDate)}</p>
                       </div>
                     )}

@@ -250,7 +250,7 @@ export function EthnicityStep({
                     name="ethnicityValue"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className='text-watney'>
+                        <FormLabel className='text-medicareLink'>
                           Select Your Specific Ethnicity{' '}
                           <span className="text-red-500">*</span>
                         </FormLabel>
@@ -294,7 +294,7 @@ export function EthnicityStep({
                     name="ethnicityOther"
                     render={({ field }) => (
                       <FormItem className="md:col-span-2">
-                        <FormLabel className='text-watney'>
+                        <FormLabel className='text-medicareLink'>
                           Please Specify</FormLabel>
                         <FormControl>
                           <Textarea
@@ -320,19 +320,19 @@ export function EthnicityStep({
               type="button"
               variant="outline"
               onClick={handleBack}
-              className=" bg-watney text-lg text-white hover:bg-watney/90"
+              className=" bg-medicareLink text-lg text-white hover:bg-medicareLink/90"
             >
               Back
             </Button>
             <Button
               onClick={() => saveAndLogout()}
-              className="bg-watney  text-white hover:bg-watney/90"
+              className="bg-medicareLink  text-white hover:bg-medicareLink/90"
             >
               Save And Exit
             </Button>
             <Button
               type="submit"
-              className=" bg-watney text-lg text-white hover:bg-watney/90"
+              className=" bg-medicareLink text-lg text-white hover:bg-medicareLink/90"
             >
               Save And Next
             </Button>

@@ -190,7 +190,7 @@ export default function ServiceUserFunder() {
   if (loading && !serviceUser) {
     return (
       <div className="flex justify-center py-6">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }
@@ -209,14 +209,14 @@ export default function ServiceUserFunder() {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
-            <Button className="bg-watney text-white hover:bg-watney/90">
+            <Button className="bg-medicareLink text-white hover:bg-medicareLink/90">
               <Search className="mr-1 h-4 w-4" /> Search
             </Button>
           </div> */}
         </div>
         <div className="flex flex-row items-center gap-4">
           <Button
-            className="bg-watney text-white hover:bg-watney/90"
+            className="bg-medicareLink text-white hover:bg-medicareLink/90"
             onClick={() => navigate(-1)}
           >
             <MoveLeft className="mr-2 h-4 w-4" />
@@ -225,14 +225,14 @@ export default function ServiceUserFunder() {
           
           {/* ✅ Opened Dialog Button */}
           <Button 
-            className="flex gap-2 bg-watney text-white hover:bg-watney/90"
+            className="flex gap-2 bg-medicareLink text-white hover:bg-medicareLink/90"
             onClick={handleOpenAddDialog}
           >
             Add Funder
           </Button>
 
           <Button
-            className="flex gap-2 bg-watney text-white hover:bg-watney/90"
+            className="flex gap-2 bg-medicareLink text-white hover:bg-medicareLink/90"
             onClick={() => navigate('create')}
           >
             <Plus className="h-4 w-4" /> Create Funder
@@ -282,7 +282,7 @@ export default function ServiceUserFunder() {
                     variant="ghost"
                     size="icon"
                     onClick={() => handleView(user._id)}
-                    className="bg-watney text-white hover:bg-watney/90"
+                    className="bg-medicareLink text-white hover:bg-medicareLink/90"
                   >
                     <Eye className="h-4 w-4" />
                   </Button>
@@ -310,7 +310,7 @@ export default function ServiceUserFunder() {
             <DialogTitle>Add Existing Funder</DialogTitle>
           </DialogHeader>
           <div className="py-4">
-            <label className="mb-2 block text-sm font-medium text-gray-700">
+            <label className="mb-2 block text-sm font-medium text-black">
               Select Funder
             </label>
             <Select
@@ -351,7 +351,7 @@ export default function ServiceUserFunder() {
               Cancel
             </Button>
             <Button 
-              className="bg-watney text-white hover:bg-watney/90"
+              className="bg-medicareLink text-white hover:bg-medicareLink/90"
               onClick={handleAddFunder}
               disabled={!selectedFunderToAdd || isAdding}
             >

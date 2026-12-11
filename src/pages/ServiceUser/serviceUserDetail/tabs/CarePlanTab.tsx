@@ -205,7 +205,7 @@ export const CarePlanTab: React.FC = () => {
         toast({
           title: 'Success!',
           description: 'Care Plan updated successfully',
-          className: 'bg-watney border-none text-white'
+          className: 'bg-medicareLink border-none text-white'
         });
       } else {
         const res = await axiosInstance.post('/careplan', payload);
@@ -213,7 +213,7 @@ export const CarePlanTab: React.FC = () => {
         toast({
           title: 'Success!',
           description: 'Care Plan created successfully',
-          className: 'bg-watney border-none text-white'
+          className: 'bg-medicareLink border-none text-white'
         });
       }
     } catch (error: any) {
@@ -232,7 +232,7 @@ export const CarePlanTab: React.FC = () => {
   if (loading) {
     return (
       <div className="flex min-h-[300px] items-center justify-center">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }

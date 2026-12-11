@@ -120,7 +120,7 @@ const TaskItem: React.FC<TaskItemProps> = ({
         className={
           isCompleted
             ? 'border-green-500 bg-green-500 text-white hover:bg-green-500'
-            : 'bg-watney text-white hover:bg-watney/90'
+            : 'bg-medicareLink text-white hover:bg-medicareLink/90'
         }
       >
         {isCompleted ? 'Completed' : `Let's Go`}
@@ -289,7 +289,7 @@ export function ApplicantDashboard({ user }: ApplicantDashboardProps) {
   if (loading || !userData) {
     return (
       <div className="flex h-[80vh] items-center justify-center">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }
@@ -310,9 +310,9 @@ export function ApplicantDashboard({ user }: ApplicantDashboardProps) {
   if (userData.interviewMailSent === true && !isAnyTaskUnlocked) {
     return (
       <div className="flex h-[80vh] w-full items-center justify-center p-4">
-        <div className="max-w-8xl flex w-full flex-col items-center justify-center gap-6 rounded-xl border-2 border-watney bg-white p-6 text-center shadow-sm duration-500 animate-in fade-in zoom-in-95 md:flex-row md:gap-10 md:p-12 md:text-left">
-          <div className="shrink-0 rounded-full bg-watney/10 p-6">
-            <Info className="h-12 w-12 text-watney md:h-16 md:w-16" />
+        <div className="max-w-8xl flex w-full flex-col items-center justify-center gap-6 rounded-xl border-2 border-medicareLink bg-white p-6 text-center shadow-sm duration-500 animate-in fade-in zoom-in-95 md:flex-row md:gap-10 md:p-12 md:text-left">
+          <div className="shrink-0 rounded-full bg-medicareLink/10 p-6">
+            <Info className="h-12 w-12 text-medicareLink md:h-16 md:w-16" />
           </div>
 
           <div className="space-y-4">
@@ -333,9 +333,9 @@ export function ApplicantDashboard({ user }: ApplicantDashboardProps) {
   ) {
     return (
       <div className="flex h-[80vh] w-full items-center justify-center p-4">
-        <div className="max-w-8xl flex w-full flex-col items-center justify-center gap-6 rounded-xl border-2 border-watney bg-white p-6 text-center shadow-sm duration-500 animate-in fade-in zoom-in-95 md:flex-row md:gap-10 md:p-12 md:text-left">
-          <div className="shrink-0 rounded-full bg-watney/10 p-6">
-            <Info className="h-12 w-12 text-watney md:h-16 md:w-16" />
+        <div className="max-w-8xl flex w-full flex-col items-center justify-center gap-6 rounded-xl border-2 border-medicareLink bg-white p-6 text-center shadow-sm duration-500 animate-in fade-in zoom-in-95 md:flex-row md:gap-10 md:p-12 md:text-left">
+          <div className="shrink-0 rounded-full bg-medicareLink/10 p-6">
+            <Info className="h-12 w-12 text-medicareLink md:h-16 md:w-16" />
           </div>
 
           <div className="space-y-4">
@@ -466,7 +466,7 @@ export function ApplicantDashboard({ user }: ApplicantDashboardProps) {
                                 <TableCell className="text-right">
                                   <Button
                                     size="sm"
-                                    className="bg-watney text-white hover:bg-watney/90"
+                                    className="bg-medicareLink text-white hover:bg-medicareLink/90"
                                     onClick={() => handleApply(job._id)}
                                   >
                                     Apply
@@ -494,7 +494,7 @@ export function ApplicantDashboard({ user }: ApplicantDashboardProps) {
                           <div className="mt-2 text-right">
                             <Button
                               size="sm"
-                              className="bg-watney text-white hover:bg-watney/90"
+                              className="bg-medicareLink text-white hover:bg-medicareLink/90"
                               onClick={() => handleApply(job._id)}
                             >
                               Apply

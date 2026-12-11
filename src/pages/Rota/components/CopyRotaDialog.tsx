@@ -18,7 +18,7 @@ const RangeInput = React.forwardRef<HTMLInputElement, any>(
         readOnly
         value={displayValue}
         placeholder={placeholder}
-        className="flex h-10 w-full cursor-pointer rounded-md border border-gray-200 bg-white px-3 py-2 pl-9 text-[13px] font-medium text-gray-800 transition-shadow focus:outline-none focus:ring-2 focus:ring-watney/20"
+        className="flex h-10 w-full cursor-pointer rounded-md border border-gray-200 bg-white px-3 py-2 pl-9 text-[13px] font-medium text-gray-800 transition-shadow focus:outline-none focus:ring-2 focus:ring-medicareLink/20"
       />
       <CalendarIcon
         className={`pointer-events-none absolute left-3 top-2.5 h-4 w-4 ${
@@ -141,7 +141,7 @@ export default function CopyRotaDialog({
                 key={type}
                 onClick={() => resetDatesOnTypeChange(type)}
                 className={`flex-1 rounded-md py-2 text-sm font-semibold transition-colors capitalize ${
-                  copyType === type ? 'bg-watney text-white' : 'text-gray-500 hover:text-gray-700'
+                  copyType === type ? 'bg-medicareLink text-white' : 'text-gray-500 hover:text-gray-700'
                 }`}
               >
                 Copy by {type}
@@ -152,7 +152,7 @@ export default function CopyRotaDialog({
           {/* Date Pickers */}
           <div className="flex items-center gap-3">
             <div className="flex-1">
-              <label className="mb-2 block text-[11px] font-bold uppercase text-gray-600">
+              <label className="mb-2 block text-[11px] font-bold uppercase text-black">
                 Source {copyType}
               </label>
               <DatePicker
@@ -174,7 +174,7 @@ export default function CopyRotaDialog({
             <ArrowRight className="mt-6 h-5 w-5 text-gray-300 flex-shrink-0" />
 
             <div className="flex-1">
-              <label className="mb-2 block text-[11px] font-bold uppercase text-gray-600">
+              <label className="mb-2 block text-[11px] font-bold uppercase text-black">
                 Target {copyType}
               </label>
               <DatePicker
@@ -188,7 +188,7 @@ export default function CopyRotaDialog({
                   <RangeInput
                     displayValue={getRangeText(targetDate)}
                     placeholder="Select target"
-                    iconColor="text-watney"
+                    iconColor="text-medicareLink"
                   />
                 }
               />
@@ -221,7 +221,7 @@ export default function CopyRotaDialog({
           <Button
             onClick={handleSubmit}
             disabled={isSubmitting || !sourceDate || !targetDate}
-            className="bg-watney text-white"
+            className="bg-medicareLink text-white"
           >
             {isSubmitting ? 'Processing...' : 'Copy Shifts'}
           </Button>

@@ -49,7 +49,7 @@ const ServiceuserDetailPage = () => {
     return (
       <div className="flex h-screen items-center justify-center bg-gray-50">
         <div className="text-center">
-                      <BlinkingDots size="large" color="bg-watney" />
+                      <BlinkingDots size="large" color="bg-medicareLink" />
           
         </div>
       </div>

@@ -261,7 +261,7 @@ const RtwExpiryPage = () => {
       toast({
         title: 'Success',
         description: 'RTW check updated successfully',
-        className: 'bg-watney text-white'
+        className: 'bg-medicareLink text-white'
       });
 
       setSelectedEmployee(null);
@@ -299,7 +299,7 @@ const RtwExpiryPage = () => {
               variant="outline"
               size="sm"
               onClick={() => navigate(-1)}
-              className="flex items-center space-x-2 border-none bg-watney text-white hover:bg-watney/90"
+              className="flex items-center space-x-2 border-none bg-medicareLink text-white hover:bg-medicareLink/90"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Back</span>
@@ -309,7 +309,7 @@ const RtwExpiryPage = () => {
           {/* Data Table */}
           {loading ? (
             <div className="flex justify-center py-12">
-              <BlinkingDots size="large" color="bg-watney" />
+              <BlinkingDots size="large" color="bg-medicareLink" />
             </div>
           ) : (
             <div className="overflow-x-auto">
@@ -358,7 +358,7 @@ const RtwExpiryPage = () => {
                                 size="sm"
                                 // onClick={(e) => handleUpdateClick(e, emp, status)}
                                 onClick={() => handleEmployeeClick(emp._id)}
-                                className="bg-watney text-white hover:bg-watney/90"
+                                className="bg-medicareLink text-white hover:bg-medicareLink/90"
                               >
                                 Update
                               </Button>
@@ -384,7 +384,7 @@ const RtwExpiryPage = () => {
           <DialogHeader>
             <DialogTitle>
               Update RTW for{' '}
-              <span className="text-watney">
+              <span className="text-medicareLink">
                 {selectedEmployee?.firstName} {selectedEmployee?.lastName}
               </span>
             </DialogTitle>
@@ -422,7 +422,7 @@ const RtwExpiryPage = () => {
                 showMonthDropdown
                 dropdownMode="select"
                 // minDate={new Date()} // Check date cannot be in the past
-                className="w-full rounded-md border border-gray-300 p-2.5 outline-none focus:border-transparent focus:ring-2 focus:ring-watney"
+                className="w-full rounded-md border border-gray-300 p-2.5 outline-none focus:border-transparent focus:ring-2 focus:ring-medicareLink"
                 preventOpenOnFocus
               />
             </div>
@@ -510,7 +510,7 @@ const RtwExpiryPage = () => {
             <Button
               onClick={handleSubmitUpdate}
               disabled={isSubmitting || !newCheckDate || !uploadedFileUrl}
-              className="bg-watney text-white hover:bg-watney/90"
+              className="bg-medicareLink text-white hover:bg-medicareLink/90"
             >
               {isSubmitting ? 'Updating...' : 'Save Changes'}
             </Button>

@@ -208,7 +208,7 @@ export function EducationStep({
             type="button"
             variant="outline"
             onClick={addEducationEntry}
-            className="mb-4 bg-watney text-white hover:bg-watney/90 "
+            className="mb-4 bg-medicareLink text-white hover:bg-medicareLink/90 "
           >
             {fields.length === 0 ? 'Add Qualification' : 'Add More Qualification'}
           </Button>
@@ -340,7 +340,7 @@ export function EducationStep({
                             <FormItem className="flex flex-col">
                               <Button
                                 type="button"
-                                className="bg-watney text-white hover:bg-watney/90 text-lg py-2 "
+                                className="bg-medicareLink text-white hover:bg-medicareLink/90 text-lg py-2 "
                                 onClick={() =>
                                   setUploadState({
                                     isOpen: true,
@@ -394,7 +394,7 @@ export function EducationStep({
                 >
                   {/* Qualification */}
                   <div>
-                    <label className="block text-lg font-medium text-gray-700 mb-2">
+                    <label className="block text-lg font-medium text-black mb-2">
                       Qualification <span className="text-red-500">*</span>
                     </label>
                     <FormField
@@ -418,7 +418,7 @@ export function EducationStep({
 
                   {/* Grade */}
                   <div>
-                    <label className="block text-lg font-medium text-gray-700 mb-2">
+                    <label className="block text-lg font-medium text-black mb-2">
                       Grade <span className="text-red-500">*</span>
                     </label>
                     <FormField
@@ -442,7 +442,7 @@ export function EducationStep({
 
                   {/* Institution */}
                   <div>
-                    <label className="block text-lg font-medium text-gray-700 mb-2">
+                    <label className="block text-lg font-medium text-black mb-2">
                       Institution <span className="text-red-500">*</span>
                     </label>
                     <FormField
@@ -469,7 +469,7 @@ export function EducationStep({
 
                   {/* Award Date */}
                   <div>
-                    <label className="block text-lg font-medium text-gray-700 mb-2">
+                    <label className="block text-lg font-medium text-black mb-2">
                       Date of Award <span className="text-red-500">*</span>
                     </label>
                     <FormField
@@ -500,7 +500,7 @@ export function EducationStep({
 
                   {/* Certificate Upload */}
                   <div>
-                    <label className="block text-lg font-medium text-gray-700 mb-2">
+                    <label className="block text-lg font-medium text-black mb-2">
                       Certificate <span className="text-red-500">*</span>
                     </label>
                     <FormField
@@ -510,7 +510,7 @@ export function EducationStep({
                         <FormItem className="flex flex-col">
                           <Button
                             type="button"
-                            className="bg-watney text-white hover:bg-watney/90 text-lg py-2 "
+                            className="bg-medicareLink text-white hover:bg-medicareLink/90 text-lg py-2 "
                             onClick={() =>
                               setUploadState({
                                 isOpen: true,
@@ -570,20 +570,20 @@ export function EducationStep({
               type="button"
               variant="outline"
               onClick={handleBack}
-              className="bg-watney  text-lg text-white hover:bg-watney/90"
+              className="bg-medicareLink  text-lg text-white hover:bg-medicareLink/90"
             >
               Back
             </Button>
             <Button
               onClick={() => saveAndLogout()}
-              className="bg-watney  text-white hover:bg-watney/90"
+              className="bg-medicareLink  text-white hover:bg-medicareLink/90"
             >
               Save And Exit
             </Button>
             <Button
               type="submit"
               onClick={form.handleSubmit(onSubmit)}
-              className="bg-watney  text-lg text-white hover:bg-watney/90"
+              className="bg-medicareLink  text-lg text-white hover:bg-medicareLink/90"
             >
               Save And Next
             </Button>

@@ -39,9 +39,9 @@ export function StepIndicator({
                   className={cn(
                     'flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold transition-colors',
                     isActive
-                      ? 'bg-watney text-white shadow'
+                      ? 'bg-medicareLink text-white shadow'
                       : isCompleted
-                        ? 'bg-watney/80 text-white'
+                        ? 'bg-medicareLink/80 text-white'
                         : 'border-2 border-gray-300 bg-white text-black'
                   )}
                 >
@@ -54,7 +54,7 @@ export function StepIndicator({
                 <span
                   className={cn(
                     'whitespace-nowrap text-sm font-medium',
-                    isActive ? 'text-watney' : 'text-black'
+                    isActive ? 'text-medicareLink' : 'text-black'
                   )}
                 >
                   {step.label}
@@ -64,7 +64,7 @@ export function StepIndicator({
                 <div
                   className={cn(
                     'mx-3 h-0.5 flex-1 rounded-full',
-                    isCompleted ? 'bg-watney' : 'bg-gray-200'
+                    isCompleted ? 'bg-medicareLink' : 'bg-gray-200'
                   )}
                 />
               )}

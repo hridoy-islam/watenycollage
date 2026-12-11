@@ -520,7 +520,7 @@ export default function ServiceUserTask() {
   };
 
   if (isLoading) {
-      return <div className="flex h-screen items-center justify-center"><BlinkingDots size='large' color="bg-watney"/></div>;
+      return <div className="flex h-screen items-center justify-center"><BlinkingDots size='large' color="bg-medicareLink"/></div>;
   }
 
   return (
@@ -589,7 +589,7 @@ export default function ServiceUserTask() {
                     {/* --- Header: Time & Actions --- */}
                     <div className="flex items-center justify-between border-b border-gray-100 p-3 pb-2">
                       <div className="flex items-center gap-2 text-lg font-bold text-slate-800">
-                        <div className="flex h-6 w-6 items-center justify-center rounded-full bg-watney/10 text-theme">
+                        <div className="flex h-6 w-6 items-center justify-center rounded-full bg-medicareLink/10 text-theme">
                           <Clock className="h-6 w-6" />
                         </div>
                         <span>

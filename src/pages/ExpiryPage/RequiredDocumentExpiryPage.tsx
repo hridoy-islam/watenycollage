@@ -100,7 +100,7 @@ const RequiredDocumentExpiryPage = () => {
         <div className="flex items-center justify-between gap-4">
           <div>
             <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-black">
-              <FileCheck className="h-6 w-6 text-watney" />
+              <FileCheck className="h-6 w-6 text-medicareLink" />
               Required Documents Status
             </h1>
           </div>
@@ -112,7 +112,7 @@ const RequiredDocumentExpiryPage = () => {
         <div className="">
           {loading ? (
             <div className="flex h-64 items-center justify-center">
-              <BlinkingDots size="large" color="bg-watney" />
+              <BlinkingDots size="large" color="bg-medicareLink" />
             </div>
           ) : (
             <div className="">
@@ -180,7 +180,7 @@ const RequiredDocumentExpiryPage = () => {
                                 e.stopPropagation();
                                 handleEmployeeClick(emp._id);
                               }}
-                              className="bg-watney text-white hover:bg-watney/90"
+                              className="bg-medicareLink text-white hover:bg-medicareLink/90"
                             >
                               Manage
                             </Button>

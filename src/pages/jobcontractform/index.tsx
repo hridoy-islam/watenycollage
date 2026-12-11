@@ -61,8 +61,8 @@ export default function JobContractForm() {
       postalPostCode: applicant.postalPostCode || '',
       postalCountry: applicant.postalCountry || '',
       availableFromDate: applicant.availableFromDate ? format(new Date(applicant.availableFromDate), DATE_FORMAT_FNS) : '',
-      admin: 'Care Square',
-      adminEmail: 'info@caresquare.org.uk',
+      admin: 'Medicare Link',
+      adminEmail: 'info@medicarelink.co.uk',
       userSignature: '',
     };
   }, [applicant, todayDate, appJobData]);
@@ -335,7 +335,7 @@ export default function JobContractForm() {
   if (loading) {
     return (
       <div className="flex justify-center py-6">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }
@@ -369,8 +369,8 @@ export default function JobContractForm() {
   if (isSubmitted) {
     return (
       <div className="flex min-h-screen items-center justify-center p-6">
-        <Card className="w-full max-w-3xl border-t-4 border-t-watney p-8 text-center shadow-lg">
-          <CardTitle className="mb-4 text-3xl text-watney">Thank You!</CardTitle>
+        <Card className="w-full max-w-3xl border-t-4 border-t-medicareLink p-8 text-center shadow-lg">
+          <CardTitle className="mb-4 text-3xl text-medicareLink">Thank You!</CardTitle>
           <CardDescription className="mb-6 text-2xl text-black">
             The Job Contract has been successfully completed.
           </CardDescription>
@@ -385,11 +385,11 @@ export default function JobContractForm() {
       <div className="w-full">
         <Card className="overflow-hidden border-0 shadow-xl">
           <CardHeader className="border-b border-gray-100 bg-white pb-6 pt-8">
-            <CardTitle className="text-2xl font-bold text-watney">
+            <CardTitle className="text-2xl font-bold text-medicareLink">
               <div className="flex flex-row items-center justify-between">
                 <div>Job Contract</div>
                 <Button
-                  className="border-none bg-watney text-white hover:bg-watney/90"
+                  className="border-none bg-medicareLink text-white hover:bg-medicareLink/90"
                   onClick={() => navigate(-1)}
                 >
                   <MoveLeft className="mr-2 h-4 w-4" />
@@ -462,7 +462,7 @@ export default function JobContractForm() {
                       size="sm"
                       onClick={handleSaveSignature}
                       disabled={signatureSaving}
-                      className="bg-watney text-white hover:bg-watney/90"
+                      className="bg-medicareLink text-white hover:bg-medicareLink/90"
                     >
                       {signatureSaving ? (
                         <>
@@ -488,7 +488,7 @@ export default function JobContractForm() {
                 size="lg"
                 disabled={submitting || signatureSaving}
                 onClick={onSubmit}
-                className="h-12 w-full min-w-[200px] bg-watney text-base text-white hover:bg-watney/90 md:w-auto"
+                className="h-12 w-full min-w-[200px] bg-medicareLink text-base text-white hover:bg-medicareLink/90 md:w-auto"
               >
                 {submitting ? 'Saving...' : 'Submit'}
               </Button>

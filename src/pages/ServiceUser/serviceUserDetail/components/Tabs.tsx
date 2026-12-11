@@ -43,7 +43,7 @@ export const Tabs: React.FC<TabsProps> = ({ tabs, activeTab, onChange, validatio
     const isActive = activeTab === tabId;
 
     if (isActive) {
-      return 'border-watney text-watney bg-watney/10';
+      return 'border-medicareLink text-medicareLink bg-medicareLink/10';
     }
 
     switch (status) {

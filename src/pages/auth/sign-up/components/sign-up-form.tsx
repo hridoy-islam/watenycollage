@@ -184,7 +184,7 @@ export function SignUpForm({ className, ...props }: SignUpFormProps) {
               name="title"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="block font-medium text-gray-700">
+                  <FormLabel className="block font-medium text-black">
                     Title <span className="text-red-500">*</span>
                   </FormLabel>
                   <FormControl>
@@ -239,7 +239,7 @@ export function SignUpForm({ className, ...props }: SignUpFormProps) {
               name="firstName"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="block font-medium text-gray-700">
+                  <FormLabel className="block font-medium text-black">
                     First Name <span className="text-red-500">*</span>
                   </FormLabel>
                   <FormControl>
@@ -256,7 +256,7 @@ export function SignUpForm({ className, ...props }: SignUpFormProps) {
               name="initial"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="block font-medium text-gray-700">
+                  <FormLabel className="block font-medium text-black">
                     Middle Name
                   </FormLabel>
                   <FormControl>
@@ -273,7 +273,7 @@ export function SignUpForm({ className, ...props }: SignUpFormProps) {
               name="lastName"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="block font-medium text-gray-700">
+                  <FormLabel className="block font-medium text-black">
                     Last Name <span className="text-red-500">*</span>
                   </FormLabel>
                   <FormControl>
@@ -290,7 +290,7 @@ export function SignUpForm({ className, ...props }: SignUpFormProps) {
               name="phone"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="block font-medium text-gray-700">
+                  <FormLabel className="block font-medium text-black">
                     Phone Number <span className="text-red-500">*</span>
                   </FormLabel>
                   <FormControl>
@@ -307,7 +307,7 @@ export function SignUpForm({ className, ...props }: SignUpFormProps) {
               name="nationality"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="block font-medium text-gray-700">
+                  <FormLabel className="block font-medium text-black">
                     Nationality <span className="text-red-500">*</span>
                   </FormLabel>
                   <FormControl>
@@ -363,7 +363,7 @@ export function SignUpForm({ className, ...props }: SignUpFormProps) {
                 const today = new Date().toISOString().split('T')[0];
                 return (
                   <FormItem>
-                    <FormLabel className="block font-medium text-gray-700">
+                    <FormLabel className="block font-medium text-black">
                       Date of Birth <span className="text-red-500">*</span>
                     </FormLabel>
                     <FormControl>
@@ -384,7 +384,7 @@ export function SignUpForm({ className, ...props }: SignUpFormProps) {
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="block font-medium text-gray-700">
+                  <FormLabel className="block font-medium text-black">
                     Email Address <span className="text-red-500">*</span>
                   </FormLabel>
                   <FormControl>
@@ -405,7 +405,7 @@ export function SignUpForm({ className, ...props }: SignUpFormProps) {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="block font-medium text-gray-700">
+                  <FormLabel className="block font-medium text-black">
                     Password <span className="text-red-500">*</span>
                   </FormLabel>
                   <div className="relative">
@@ -445,7 +445,7 @@ export function SignUpForm({ className, ...props }: SignUpFormProps) {
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="h-12 w-full  bg-watney font-medium text-white shadow-sm transition-colors hover:bg-watney/90"
+              className="h-12 w-full  bg-medicareLink font-medium text-white shadow-sm transition-colors hover:bg-medicareLink/90"
             >
               {isSubmitting ? 'Creating Account...' : 'Create Account'}
             </Button>

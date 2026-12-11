@@ -137,21 +137,21 @@ export function ExperienceStep({
                 type="button"
                 variant="outline"
                 onClick={handleBack}
-                className="w-full bg-watney text-lg text-white hover:bg-watney/90 sm:w-auto"
+                className="w-full bg-medicareLink text-lg text-white hover:bg-medicareLink/90 sm:w-auto"
               >
                 Back
               </Button>
 
               <Button
                 onClick={() => saveAndLogout()}
-                className="w-full bg-watney text-white hover:bg-watney/90 sm:w-auto"
+                className="w-full bg-medicareLink text-white hover:bg-medicareLink/90 sm:w-auto"
               >
                 Save And Exit
               </Button>
 
               <Button
                 type="submit"
-                className="w-full bg-watney text-lg text-white hover:bg-watney/90 sm:w-auto"
+                className="w-full bg-medicareLink text-lg text-white hover:bg-medicareLink/90 sm:w-auto"
               >
                 Save And Next
               </Button>

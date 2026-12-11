@@ -79,7 +79,7 @@ const CareerResumeUpload: React.FC = () => {
           <div className="flex items-center justify-between rounded-lg border border-gray-300 bg-gray-50 p-4">
             <div className="flex items-center gap-2">
               <svg
-                className="h-5 w-5 text-watney"
+                className="h-5 w-5 text-medicareLink"
                 fill="currentColor"
                 viewBox="0 0 20 20"
               >
@@ -105,7 +105,7 @@ const CareerResumeUpload: React.FC = () => {
           <button
             onClick={handleContinue}
             disabled={!resume || loading}
-            className="hover:bg-watney-dark flex w-full items-center justify-center gap-2 rounded-xl bg-watney px-4 py-2 font-medium text-white transition disabled:opacity-50"
+            className="hover:bg-medicareLink-dark flex w-full items-center justify-center gap-2 rounded-xl bg-medicareLink px-4 py-2 font-medium text-white transition disabled:opacity-50"
           >
             {loading ? (
               <>

@@ -213,7 +213,7 @@ function HrSidebarContent({ ...props }: React.ComponentProps<typeof Sidebar>) {
 
   return (
     <ModuleSidebar
-      title="Care Square"
+      title="Medicare Link"
       subtitle="HR"
       items={filteredNavMain}
       backHref="/dashboard"

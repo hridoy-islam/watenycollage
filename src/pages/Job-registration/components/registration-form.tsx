@@ -355,7 +355,7 @@ export default function RegistrationForm({
 
         <Button
           type="submit"
-          className="w-full bg-watney text-white hover:bg-watney/90"
+          className="w-full bg-medicareLink text-white hover:bg-medicareLink/90"
           disabled={isSubmitting}
         >
           {isSubmitting ? 'Creating Account...' : 'Create Account'}

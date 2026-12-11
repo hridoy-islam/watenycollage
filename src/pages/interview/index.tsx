@@ -353,7 +353,7 @@ export default function InterviewAssessmentPage() {
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center p-4">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }
@@ -407,7 +407,7 @@ export default function InterviewAssessmentPage() {
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
             <div className="flex flex-row items-center gap-3">
               <Button
-                className="bg-watney text-white hover:bg-watney/90"
+                className="bg-medicareLink text-white hover:bg-medicareLink/90"
                 size="sm"
                 onClick={() => navigate(-1)}
               >
@@ -500,7 +500,7 @@ export default function InterviewAssessmentPage() {
                 <Button
                   type="submit"
                   size="sm"
-                  className="w-full bg-watney text-white hover:bg-watney/90 sm:w-auto"
+                  className="w-full bg-medicareLink text-white hover:bg-medicareLink/90 sm:w-auto"
                   onClick={handleSubmit(onSubmit)}
                 >
                   Save
@@ -512,7 +512,7 @@ export default function InterviewAssessmentPage() {
                 <Button
                   type="submit"
                   size="sm"
-                  className="w-full bg-watney text-white hover:bg-watney/90 sm:w-auto"
+                  className="w-full bg-medicareLink text-white hover:bg-medicareLink/90 sm:w-auto"
                   onClick={handleSubmit(onSubmit)}
                 >
                   Update
@@ -762,7 +762,7 @@ export default function InterviewAssessmentPage() {
               {/* Left Column: Decision & Reason */}
               <div className="space-y-6 rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
                 <div>
-                  <Label className="mb-2 block text-sm font-semibold text-gray-700">
+                  <Label className="mb-2 block text-sm font-semibold text-black">
                     Decision
                   </Label>
                   <RadioGroup
@@ -788,8 +788,8 @@ export default function InterviewAssessmentPage() {
                         />
                         <Label
                           htmlFor={option}
-                          className={`text-sm font-medium text-gray-600 ${
-                            !isEditing ? 'text-gray-400' : ''
+                          className={`text-sm font-medium text-black ${
+                            !isEditing ? 'text-black' : ''
                           }`}
                         >
                           {option === 'reject'
@@ -811,7 +811,7 @@ export default function InterviewAssessmentPage() {
                 <div>
                   <Label
                     htmlFor="reason"
-                    className="mb-2 block text-sm font-semibold text-gray-700"
+                    className="mb-2 block text-sm font-semibold text-black"
                   >
                     Reason
                   </Label>
@@ -841,7 +841,7 @@ export default function InterviewAssessmentPage() {
               {/* Right Column: Advised, Name */}
               <div className="space-y-6 rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
                 <div>
-                  <Label className="mb-2 block text-sm font-semibold text-gray-700">
+                  <Label className="mb-2 block text-sm font-semibold text-black">
                     Candidate Advised of Decision Verbally
                   </Label>
                   <RadioGroup
@@ -867,8 +867,8 @@ export default function InterviewAssessmentPage() {
                         />
                         <Label
                           htmlFor={`advised-${option}`}
-                          className={`text-sm font-medium text-gray-600 ${
-                            !isEditing ? 'text-gray-400' : ''
+                          className={`text-sm font-medium text-black ${
+                            !isEditing ? 'text-black' : ''
                           }`}
                         >
                           {option === 'yes' ? 'Yes' : 'No'}
@@ -886,7 +886,7 @@ export default function InterviewAssessmentPage() {
                 <div>
                   <Label
                     htmlFor="interviewer-name"
-                    className="mb-2 block text-sm font-semibold text-gray-700"
+                    className="mb-2 block text-sm font-semibold text-black"
                   >
                     Interviewer Name
                   </Label>
@@ -912,7 +912,7 @@ export default function InterviewAssessmentPage() {
                 </div>
 
                 <div>
-                  <Label className="mb-2 block text-sm font-semibold text-gray-700">
+                  <Label className="mb-2 block text-sm font-semibold text-black">
                     Interviewer Signature
                   </Label>
                   {isEditing && (showSignaturePad || !interviewerSignature) ? (
@@ -944,7 +944,7 @@ export default function InterviewAssessmentPage() {
                         <Button
                           type="button"
                           size="sm"
-                          className="bg-watney text-white hover:bg-watney/90"
+                          className="bg-medicareLink text-white hover:bg-medicareLink/90"
                           onClick={handleSaveSignature}
                           disabled={signatureSaving}
                         >

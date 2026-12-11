@@ -119,7 +119,7 @@ export default function LoginForm() {
         <Button
           type="submit"
           disabled={isLoading}
-          className="w-full bg-watney text-white hover:bg-watney/90 flex items-center justify-center"
+          className="w-full bg-medicareLink text-white hover:bg-medicareLink/90 flex items-center justify-center"
         >
           {isLoading ? (
             <>

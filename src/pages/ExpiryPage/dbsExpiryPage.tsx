@@ -280,7 +280,7 @@ const DbsExpiryPage = () => {
       toast({
         title: 'Success',
         description: 'DBS details updated successfully',
-        className: 'bg-watney text-white'
+        className: 'bg-medicareLink text-white'
       });
 
       setSelectedEmployee(null);
@@ -315,7 +315,7 @@ const DbsExpiryPage = () => {
               variant="outline"
               size="sm"
               onClick={() => navigate(-1)}
-              className="flex items-center space-x-2 border-none bg-watney text-white hover:bg-watney/90"
+              className="flex items-center space-x-2 border-none bg-medicareLink text-white hover:bg-medicareLink/90"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Back</span>
@@ -325,7 +325,7 @@ const DbsExpiryPage = () => {
           {/* Data Table */}
           {loading ? (
             <div className="flex justify-center py-12">
-              <BlinkingDots size="large" color="bg-watney" />
+              <BlinkingDots size="large" color="bg-medicareLink" />
             </div>
           ) : (
             <div className="overflow-x-auto">
@@ -381,7 +381,7 @@ const DbsExpiryPage = () => {
                               <Button
                                 size="sm"
                                 // onClick={(e) => handleUpdateClick(e, emp, status)}
-                                className="bg-watney text-white hover:bg-watney/90"
+                                className="bg-medicareLink text-white hover:bg-medicareLink/90"
                               >
                                 Update
                               </Button>
@@ -407,7 +407,7 @@ const DbsExpiryPage = () => {
           <DialogHeader>
             <DialogTitle>
               Renew DBS for{' '}
-              <span className="text-watney">
+              <span className="text-medicareLink">
                 {selectedEmployee?.firstName} {selectedEmployee?.lastName}
               </span>
             </DialogTitle>
@@ -461,7 +461,7 @@ const DbsExpiryPage = () => {
                   //     ? new Date(selectedEmployee.dbsExpiry)
                   //     : undefined
                   // }
-                  className="w-full rounded-md border border-gray-300 p-2.5 outline-none focus:border-transparent focus:ring-2 focus:ring-watney"
+                  className="w-full rounded-md border border-gray-300 p-2.5 outline-none focus:border-transparent focus:ring-2 focus:ring-medicareLink"
                   preventOpenOnFocus
                 />
                 {/* LOGIC APPLIED: Helper Text */}
@@ -488,7 +488,7 @@ const DbsExpiryPage = () => {
                   showMonthDropdown
                   dropdownMode="select"
                   // minDate={newDateOfIssue || undefined}
-                  className="w-full rounded-md border border-gray-300 p-2.5 outline-none focus:border-transparent focus:ring-2 focus:ring-watney"
+                  className="w-full rounded-md border border-gray-300 p-2.5 outline-none focus:border-transparent focus:ring-2 focus:ring-medicareLink"
                   preventOpenOnFocus
                 />
               </div>
@@ -583,7 +583,7 @@ const DbsExpiryPage = () => {
                 !newDisclosureNumber ||
                 !uploadedFileUrl
               }
-              className="bg-watney text-white hover:bg-watney/90"
+              className="bg-medicareLink text-white hover:bg-medicareLink/90"
             >
               {isSubmitting ? 'Updating...' : 'Save Changes'}
             </Button>

@@ -209,7 +209,7 @@ export default function CharacterReferencePage() {
   if (loading) {
     return (
       <div className="flex justify-center py-6">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }
@@ -224,7 +224,7 @@ export default function CharacterReferencePage() {
               <div className="mx-auto flex items-center justify-center h-32 w-32 mb-4">
                 <img src="/logo.png" alt="" />
               </div>
-              <CardTitle className="text-4xl font-bold mb-2 text-watney">Form Already Submitted</CardTitle>
+              <CardTitle className="text-4xl font-bold mb-2 text-medicareLink">Form Already Submitted</CardTitle>
               <CardDescription className="text-xl font-medium text-black">
                 This form has already been submitted and cannot be submitted again.
               </CardDescription>
@@ -245,7 +245,7 @@ export default function CharacterReferencePage() {
               <div className="mx-auto flex items-center justify-center h-36 w-36 mb-4">
                 <img src="/logo.png" alt="" />
               </div>
-              <CardTitle className="text-4xl text-watney font-bold mb-2">Thank You!</CardTitle>
+              <CardTitle className="text-4xl text-medicareLink font-bold mb-2">Thank You!</CardTitle>
               <CardDescription className="text-xl font-semibold text-black">
                 Your reference has been submitted successfully.
               </CardDescription>
@@ -267,7 +267,7 @@ export default function CharacterReferencePage() {
     <div className="min-h-screen p-6">
       <div className="mx-auto">
         <div className="flex flex-row items-center justify-between mb-6">
-          <img src="/logo.png" alt="Care Square logo" className="h-16 scale-150" />
+          <img src="/logo.png" alt="Medicare Link logo" className="h-16 scale-150" />
         </div>
 
       <Card className="border border-gray-300">
@@ -638,7 +638,7 @@ export default function CharacterReferencePage() {
                       <Button
                         type="button"
                         size="sm"
-                        className="bg-watney text-white hover:bg-watney/90"
+                        className="bg-medicareLink text-white hover:bg-medicareLink/90"
                         onClick={handleSaveSignature}
                         disabled={signatureSaving}
                       >
@@ -682,7 +682,7 @@ export default function CharacterReferencePage() {
           <Button
             type="submit"
             disabled={submitting}
-            className="bg-watney text-white hover:bg-watney/90 max-md:w-full"
+            className="bg-medicareLink text-white hover:bg-medicareLink/90 max-md:w-full"
           >
             {submitting ? "Submitting..." : "Complete"}
           </Button>

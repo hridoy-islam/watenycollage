@@ -117,7 +117,7 @@ export default function EcertsPage() {
           title:
             response.data.message ||
             `Traning ${editingEcert ? 'updated' : 'created'} successfully`,
-          className: 'bg-watney border-none text-white'
+          className: 'bg-medicareLink border-none text-white'
         });
 
         if (editingEcert) {
@@ -168,7 +168,7 @@ export default function EcertsPage() {
 
       toast({
         title: 'Traning status updated successfully',
-        className: 'bg-watney border-none text-white'
+        className: 'bg-medicareLink border-none text-white'
       });
     } catch (error) {
       console.error('Error updating status:', error);
@@ -190,7 +190,7 @@ export default function EcertsPage() {
 
         toast({
           title: response.data.message || 'Traning deleted successfully',
-          className: 'bg-watney border-none text-white'
+          className: 'bg-medicareLink border-none text-white'
         });
       } else {
         toast({
@@ -227,7 +227,7 @@ export default function EcertsPage() {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search by Training Title"
-              className="h-12 max-w-[400px] border-gray-300 focus:border-watney"
+              className="h-12 max-w-[400px] border-gray-300 focus:border-medicareLink"
               onKeyDown={(e) => {
                 // Added functionality to search on Enter key
                 if (e.key === 'Enter') handleSearch();
@@ -235,7 +235,7 @@ export default function EcertsPage() {
             />
             <Button
               onClick={handleSearch}
-              className="min-w-[100px] border-none bg-watney text-white hover:bg-watney/90"
+              className="min-w-[100px] border-none bg-medicareLink text-white hover:bg-medicareLink/90"
             >
               Search
             </Button>
@@ -243,14 +243,14 @@ export default function EcertsPage() {
         </div>
         <div className="flex flex-row items-center gap-4">
           <Button
-            className="border-none bg-watney text-white hover:bg-watney/90"
+            className="border-none bg-medicareLink text-white hover:bg-medicareLink/90"
             onClick={() => navigate('/dashboard')}
           >
             <MoveLeft className="mr-2 h-4 w-4" />
             Back
           </Button>
           <Button
-            className="border-none bg-watney text-white hover:bg-watney/90"
+            className="border-none bg-medicareLink text-white hover:bg-medicareLink/90"
             onClick={() => {
               setEditingEcert(undefined); // Ensure no old data is passed
               setDialogOpen(true);
@@ -265,7 +265,7 @@ export default function EcertsPage() {
       <div className="rounded-md bg-white p-4 shadow-2xl">
         {initialLoading && ecerts.length === 0 ? (
           <div className="flex justify-center py-6">
-            <BlinkingDots size="large" color="bg-watney" />
+            <BlinkingDots size="large" color="bg-medicareLink" />
           </div>
         ) : ecerts.length === 0 ? (
           <div className="flex justify-center py-6 text-gray-500">

@@ -211,7 +211,7 @@ export function TrainingStep({
             type="button"
             variant="outline"
             onClick={addTrainingEntry}
-            className="mb-4  bg-watney text-lg text-white hover:bg-watney/90"
+            className="mb-4  bg-medicareLink text-lg text-white hover:bg-medicareLink/90"
           >
             {fields.length === 0 ? 'Add Training Record' : 'Add More Training'}
           </Button>
@@ -363,7 +363,7 @@ export function TrainingStep({
                               <FormItem className="flex flex-col">
                                 <Button
                                   type="button"
-                                  className=" bg-watney text-lg text-white hover:bg-watney/90"
+                                  className=" bg-medicareLink text-lg text-white hover:bg-medicareLink/90"
                                   onClick={() =>
                                     setUploadState({
                                       isOpen: true,
@@ -429,7 +429,7 @@ export function TrainingStep({
                   >
                     {/* Training Name */}
                     <div>
-                      <Label className="mb-2 block text-lg font-medium text-gray-700">
+                      <Label className="mb-2 block text-lg font-medium text-black">
                         <div className="flex items-center justify-between">
                           <div>
                             Training Name{' '}
@@ -464,7 +464,7 @@ export function TrainingStep({
 
                     {/* Awarding Body */}
                     <div>
-                      <Label className="mb-2 block text-lg font-medium text-gray-700">
+                      <Label className="mb-2 block text-lg font-medium text-black">
                         <div className="flex items-center justify-between">
                           <div>
                             Awarding Body{' '}
@@ -499,7 +499,7 @@ export function TrainingStep({
 
                     {/* Completion Date */}
                     <div>
-                      <Label className="mb-2 block text-lg font-medium text-gray-700">
+                      <Label className="mb-2 block text-lg font-medium text-black">
                         <div className="flex items-center justify-between">
                           <div>
                             Completion Date{' '}
@@ -539,7 +539,7 @@ export function TrainingStep({
 
                     {/* Certificate Upload */}
                     <div>
-                      <Label className="mb-2 block text-lg font-medium text-gray-700">
+                      <Label className="mb-2 block text-lg font-medium text-black">
                         <div className="flex items-center justify-between">
                           <div>
                             Certificate{' '}
@@ -558,7 +558,7 @@ export function TrainingStep({
                           <FormItem className="flex flex-col">
                             <Button
                               type="button"
-                              className="h-12 rounded-2xl bg-watney text-lg text-white hover:bg-watney/90"
+                              className="h-12 rounded-2xl bg-medicareLink text-lg text-white hover:bg-medicareLink/90"
                               onClick={() =>
                                 setUploadState({
                                   isOpen: true,
@@ -618,21 +618,21 @@ export function TrainingStep({
               type="button"
               variant="outline"
               onClick={handleBack}
-              className="w-full bg-watney text-lg text-white hover:bg-watney/90 sm:w-auto"
+              className="w-full bg-medicareLink text-lg text-white hover:bg-medicareLink/90 sm:w-auto"
             >
               Back
             </Button>
 
             <Button
               onClick={() => saveAndLogout()}
-              className="w-full bg-watney text-white hover:bg-watney/90 sm:w-auto"
+              className="w-full bg-medicareLink text-white hover:bg-medicareLink/90 sm:w-auto"
             >
               Save And Exit
             </Button>
 
             <Button
               type="submit"
-              className="w-full bg-watney text-lg text-white hover:bg-watney/90 sm:w-auto"
+              className="w-full bg-medicareLink text-lg text-white hover:bg-medicareLink/90 sm:w-auto"
             >
               Save And Next
             </Button>

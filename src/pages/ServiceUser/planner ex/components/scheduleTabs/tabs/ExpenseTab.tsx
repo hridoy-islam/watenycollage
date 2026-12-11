@@ -199,7 +199,7 @@ const ExpenseTab: React.FC<ExpenseTabProps> = ({
       <div className="flex justify-end">
         <button
           onClick={addNewExpense}
-          className="hover:bg-watney/90 rounded bg-watney px-4 py-1 text-white"
+          className="hover:bg-medicareLink/90 rounded bg-medicareLink px-4 py-1 text-white"
         >
           Add Expense
         </button>

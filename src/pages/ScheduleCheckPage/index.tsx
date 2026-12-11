@@ -143,7 +143,7 @@ export default function ScheduleCheckPage() {
         toast({
           title: 'Success',
           description: 'Schedule check settings saved successfully.',
-          className: 'bg-watney border-none text-white'
+          className: 'bg-medicareLink border-none text-white'
         });
       }
     } catch (error: any) {
@@ -161,7 +161,7 @@ export default function ScheduleCheckPage() {
   if (loading) {
     return (
       <div className="flex h-64 items-center justify-center">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }
@@ -501,7 +501,7 @@ export default function ScheduleCheckPage() {
                 <Button
                   type="submit"
                   disabled={submitting || !canEdit('hr', 'settings')}
-                  className="bg-watney px-8 text-white hover:bg-watney/90"
+                  className="bg-medicareLink px-8 text-white hover:bg-medicareLink/90"
                 >
                   {submitting ? (
                     <>

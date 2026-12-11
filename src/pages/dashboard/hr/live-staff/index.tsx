@@ -283,7 +283,7 @@ const LiveStaffPage = () => {
                 onChange={(d: Date | null) => d && setDate(d)}
                 dateFormat="dd-MM-yyyy"
                 maxDate={new Date()}
-                className="flex h-10 w-32 rounded-md border border-gray-300 px-3 text-sm focus:outline-none focus:ring-1 focus:ring-watney"
+                className="flex h-10 w-32 rounded-md border border-gray-300 px-3 text-sm focus:outline-none focus:ring-1 focus:ring-medicareLink"
               />
               {!isToday && (
                 <Button variant="outline" onClick={() => setDate(new Date())}>
@@ -314,7 +314,7 @@ const LiveStaffPage = () => {
 
           {loading ? (
             <div className="flex items-center justify-center py-16">
-              <BlinkingDots size="large" color="bg-watney" />
+              <BlinkingDots size="large" color="bg-medicareLink" />
             </div>
           ) : error ? (
             <p className="py-12 text-center text-sm text-red-600">{error}</p>

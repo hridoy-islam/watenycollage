@@ -6,7 +6,7 @@ import { useRouter } from "@/routes/hooks";
 import { jwtDecode } from "jwt-decode";
 import { useEffect, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
-import watney from "@/assets/imges/home/watney.jpg";
+import medicareLink from "@/assets/imges/home/medicareLink.jpg";
 import logo from "@/assets/imges/home/logo.png";
 
 import { Link } from "react-router-dom";
@@ -145,7 +145,7 @@ export default function Otp() {
             <div className="flex flex-col space-y-6 text-left">
               <div className="flex flex-row items-center gap-4 space-y-2 text-center">
                 <Link to="/">
-                  <img src={logo} alt="logo" className="w-24 scale-120" />
+                  <img src={logo} alt="logo" className="w-32 scale-125" />
                 </Link>
                 <div className="h-12 border"></div>
                 <h1 className="text-2xl font-semibold tracking-tight">
@@ -185,7 +185,7 @@ export default function Otp() {
               <Button
                 disabled={otp.some((digit) => digit === "") || isLoading}
                 onClick={handleOtpSubmit}
-                className="mt-5 w-full text-white bg-watney hover:bg-watney/90 disabled:opacity-70 disabled:cursor-not-allowed flex justify-center items-center"
+                className="mt-5 w-full text-white bg-medicareLink hover:bg-medicareLink/90 disabled:opacity-70 disabled:cursor-not-allowed flex justify-center items-center"
               >
                 {isLoading ? (
                   <svg

@@ -150,7 +150,7 @@ export default function ViewRotaSidebar({
               <div className="flex items-center gap-3 rounded-xl border border-gray-100 bg-gray-50 p-4">
                 <Avatar className="h-12 w-12 border border-gray-200">
                   <AvatarImage src={employee?.image || '/placeholder.png'} />
-                  <AvatarFallback className="bg-blue-100 font-black text-watney">
+                  <AvatarFallback className="bg-blue-100 font-black text-medicareLink">
                     {employee?.firstName?.[0] || ''}
                     {employee?.lastName?.[0] || ''}
                   </AvatarFallback>
@@ -258,7 +258,7 @@ export default function ViewRotaSidebar({
                           </div>
                           <div className="flex-1">
                             <FormItem className="flex flex-col">
-                              <FormLabel className="text-xs font-bold uppercase text-gray-500">
+                              <FormLabel className="text-xs font-bold uppercase text-black">
                                 End Date
                               </FormLabel>
                               <FormControl>
@@ -354,7 +354,7 @@ export default function ViewRotaSidebar({
                 )}
 
                 <div className="space-y-3 border-t border-gray-100 pt-4">
-                  <label className="text-xs font-bold uppercase text-gray-900">
+                  <label className="text-xs font-bold uppercase text-black">
                     Leave Type
                   </label>
                   <div className="grid grid-cols-2 gap-x-4 gap-y-3 rounded-md border border-gray-100 bg-gray-50/50 p-4">
@@ -371,7 +371,7 @@ export default function ViewRotaSidebar({
                                 checked={field.value === option.id}
                               />
                             </FormControl>
-                            <FormLabel className="text-xs font-medium leading-none text-gray-500">
+                            <FormLabel className="text-xs font-medium leading-none text-black">
                               {option.label}
                             </FormLabel>
                           </FormItem>
@@ -382,7 +382,7 @@ export default function ViewRotaSidebar({
                 </div>
 
                 <div className="space-y-3 border-t border-gray-100 pt-4">
-                  <label className="text-xs font-bold uppercase text-gray-900">
+                  <label className="text-xs font-bold uppercase text-black">
                      Send Notification
                   </label>
                   <div className="flex gap-6 rounded-md border border-gray-100 bg-gray-50/50 p-4">
@@ -397,7 +397,7 @@ export default function ViewRotaSidebar({
                               checked={field.value}
                             />
                           </FormControl>
-                          <FormLabel className="text-sm font-medium leading-none text-gray-500">
+                          <FormLabel className="text-sm font-medium leading-none text-black">
                             By Email
                           </FormLabel>
                         </FormItem>
@@ -414,7 +414,7 @@ export default function ViewRotaSidebar({
                               checked={field.value}
                             />
                           </FormControl>
-                          <FormLabel className="text-sm font-medium leading-none text-gray-500">
+                          <FormLabel className="text-sm font-medium leading-none text-black">
                             By Notice
                           </FormLabel>
                         </FormItem>
@@ -438,7 +438,7 @@ export default function ViewRotaSidebar({
                       {allHistory.map((item: any, index: number) => (
                         <div key={index} className="flex gap-3">
                           <div className="flex flex-col items-center">
-                            <div className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-watney" />
+                            <div className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-medicareLink" />
                           </div>
                           <div className="pb-2">
                             <p className="text-sm font-medium text-gray-800">

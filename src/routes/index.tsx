@@ -20,6 +20,8 @@ import CareerGuideline from '@/pages/guideline/career-guideline';
 import JobApplicationPage from '@/pages/dashboard-application/job-application';
 import ViewCareerApplicationPage from '@/pages/application/applicantDetails/view-careerApplication';
 import CareerApplicationsPage from '@/pages/jobs/job-applicant';
+import AddJobPage from '@/pages/jobs/add-job';
+import EditJobPage from '@/pages/jobs/edit-job';
 import InterviewPage from '@/pages/interview';
 import ProfessionalReferencePage from '@/pages/professional-reference';
 import PersonalReferencePage from '@/pages/personal-reference';
@@ -240,6 +242,14 @@ export default function AppRouter() {
           path: 'recruitment/jobs',
           element: withRole(<JobPage />, ['admin', 'applicant']),
           index: true
+        },
+        {
+          path: 'recruitment/jobs/add',
+          element: withRole(<AddJobPage />, ['admin'])
+        },
+        {
+          path: 'recruitment/jobs/edit/:id',
+          element: withRole(<EditJobPage />, ['admin'])
         },
         {
           path: 'recruitment/jobs/:id',

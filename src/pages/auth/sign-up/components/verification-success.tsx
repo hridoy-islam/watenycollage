@@ -41,7 +41,7 @@ export function VerificationSuccess({ email }: VerificationSuccessProps) {
         </div>
 
         {/* Button */}
-        <Button asChild className="w-full sm:w-[30%] bg-watney text-white hover:bg-watney/90">
+        <Button asChild className="w-full sm:w-[30%] bg-medicareLink text-white hover:bg-medicareLink/90">
           <Link to="/">Continue to Login</Link>
         </Button>
       </div>

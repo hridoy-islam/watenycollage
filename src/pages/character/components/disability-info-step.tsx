@@ -137,7 +137,7 @@ export function DisabilityInfoStep({
                 name="disabilityDetails"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className='text-watney'>
+                    <FormLabel className='text-medicareLink'>
                       Please provide details about your disability{' '}
                       <span className="text-red-500">*</span>
                     </FormLabel>
@@ -204,7 +204,7 @@ export function DisabilityInfoStep({
                 name="reasonableAdjustmentDetails"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className='text-watney'>
+                    <FormLabel className='text-medicareLink'>
                       Please provide details about the adjustments needed{' '}
                       <span className="text-red-500">*</span>
                     </FormLabel>
@@ -230,19 +230,19 @@ export function DisabilityInfoStep({
                 type="button"
                 variant="outline"
                 onClick={handleBack}
-                className="bg-watney text-lg text-white hover:bg-watney/90"
+                className="bg-medicareLink text-lg text-white hover:bg-medicareLink/90"
               >
                 Back
               </Button>
               <Button
                 onClick={() => saveAndLogout()}
-                className="bg-watney  text-white hover:bg-watney/90"
+                className="bg-medicareLink  text-white hover:bg-medicareLink/90"
               >
                 Save And Exit
               </Button>
               <Button
                 type="submit"
-                className="bg-watney text-lg text-white hover:bg-watney/90"
+                className="bg-medicareLink text-lg text-white hover:bg-medicareLink/90"
               >
                 Save And Next
               </Button>

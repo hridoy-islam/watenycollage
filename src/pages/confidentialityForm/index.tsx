@@ -132,7 +132,7 @@ export default function ConfidentialityFormPage() {
   if (loading) {
     return (
       <div className="flex justify-center py-6">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }
@@ -158,8 +158,8 @@ export default function ConfidentialityFormPage() {
   if (isSubmitted) {
     return (
       <div className="flex min-h-screen items-center justify-center p-6">
-        <Card className="w-full max-w-3xl border-t-4 border-t-watney p-8 text-center shadow-lg">
-          <CardTitle className="mb-4 text-3xl text-watney">
+        <Card className="w-full max-w-3xl border-t-4 border-t-medicareLink p-8 text-center shadow-lg">
+          <CardTitle className="mb-4 text-3xl text-medicareLink">
             Thank You!
           </CardTitle>
           <CardDescription className="text-2xl text-black mb-6">
@@ -178,11 +178,11 @@ export default function ConfidentialityFormPage() {
       <div className="w-full">
         <Card className="overflow-hidden border-0 shadow-xl">
           <CardHeader className="border-b border-gray-100 bg-white pb-6 pt-8">
-            <CardTitle className="text-2xl font-bold text-watney">
+            <CardTitle className="text-2xl font-bold text-medicareLink">
               <div className="flex flex-row items-center justify-between">
                 <div>Employment Confidentiality</div>
                 <Button
-                  className="border-none bg-watney text-white hover:bg-watney/90"
+                  className="border-none bg-medicareLink text-white hover:bg-medicareLink/90"
                   onClick={() => navigate(-1)}
                 >
                   <MoveLeft className="mr-2 h-4 w-4" />
@@ -220,13 +220,13 @@ export default function ConfidentialityFormPage() {
 
             <div className="mb-6 rounded-lg border border-gray-200 bg-gray-50 p-6">
               <div className="flex items-start gap-4">
-                <CheckCircle className="mt-1 h-6 w-6 text-watney shrink-0" />
+                <CheckCircle className="mt-1 h-6 w-6 text-medicareLink shrink-0" />
                 <div className="space-y-4 text-sm text-gray-600">
                   <h3 className="text-lg font-semibold text-gray-900">Confidentiality Undertaking</h3>
 
-                  <p>In accordance with the Care Standards & Data Protection Acts and Care Square's Policies & Procedures, staff must respect and treat in complete confidence and in the best interests of the service user all information given by service users or their representatives.</p>
+                  <p>In accordance with the Care Standards & Data Protection Acts and Medicare Link's Policies & Procedures, staff must respect and treat in complete confidence and in the best interests of the service user all information given by service users or their representatives.</p>
 
-                  <p>Service users and their relatives or representatives know that their personal information is handled appropriately and that their personal confidences are respected. In addition, service users have summaries of Care Square's policies and procedures on confidentiality which specifies the circumstances under which confidentiality may be breached and includes the process for dealing with inappropriate breaches of confidentiality.</p>
+                  <p>Service users and their relatives or representatives know that their personal information is handled appropriately and that their personal confidences are respected. In addition, service users have summaries of Medicare Link's policies and procedures on confidentiality which specifies the circumstances under which confidentiality may be breached and includes the process for dealing with inappropriate breaches of confidentiality.</p>
 
                   <p>Staff know when information given to them in confidence must be shared with their manager and other staff.</p>
 
@@ -237,15 +237,15 @@ export default function ConfidentialityFormPage() {
                   <ul className="list-disc space-y-2 pl-5">
                     <li>Mention another service user or member of staff, even their name in front of another person other than in the course of the performance of their duties.</li>
                     <li>Discuss another member of staff or anything that another member of staff has done with any other person other than in the course of the performance of their duties.</li>
-                    <li>Discuss anything that goes on in the Care Square office with any other person other than in the course of the performance of their duties.</li>
-                    <li>No employee should place any comment or information (whether specific or implied) on social networking sites that could be misunderstood or misinterpreted by any person (whether or not they are associated with Care Square or its associated companies or franchised offices) that would reflect in any way on Care Square, its Business, Directors, Managers, Employees or Service Users. A breach of this may constitute gross misconduct.</li>
+                    <li>Discuss anything that goes on in the Medicare Link office with any other person other than in the course of the performance of their duties.</li>
+                    <li>No employee should place any comment or information (whether specific or implied) on social networking sites that could be misunderstood or misinterpreted by any person (whether or not they are associated with Medicare Link or its associated companies or franchised offices) that would reflect in any way on Medicare Link, its Business, Directors, Managers, Employees or Service Users. A breach of this may constitute gross misconduct.</li>
                   </ul>
 
-                  <p>If it comes to Care Square's attention that any of the above has been breached, the offending member of staff will be subject to disciplinary procedures.</p>
+                  <p>If it comes to Medicare Link's attention that any of the above has been breached, the offending member of staff will be subject to disciplinary procedures.</p>
 
                   <p>It must be appreciated that neither service user nor staff members are happy about the possibility of their affairs being made public. For some people even the issue that they receive services at all is something they would not wish others to know.</p>
 
-                  <p>I give an undertaking not to disclose anything about any service user, a service user's establishment, a member of staff to any other person or outsider, including the name or address of a service user, other than in the course of your duties. I undertake to maintain the strictest confidentiality in all matters related to Care Square and to abide by all the instructions contained in the Care Square Confidentiality Policy, both during the time of my employment at Care Square and after I have left.</p>
+                  <p>I give an undertaking not to disclose anything about any service user, a service user's establishment, a member of staff to any other person or outsider, including the name or address of a service user, other than in the course of your duties. I undertake to maintain the strictest confidentiality in all matters related to Medicare Link and to abide by all the instructions contained in the Medicare Link Confidentiality Policy, both during the time of my employment at Medicare Link and after I have left.</p>
 
                   {/* <div className="pt-2 text-xs text-gray-500">
                     <p>Also refer to:</p>
@@ -330,7 +330,7 @@ export default function ConfidentialityFormPage() {
                           size="sm"
                           onClick={handleSaveSignature}
                           disabled={signatureSaving}
-                          className="bg-watney text-white hover:bg-watney/90"
+                          className="bg-medicareLink text-white hover:bg-medicareLink/90"
                         >
                           {signatureSaving ? (
                             <>
@@ -357,7 +357,7 @@ export default function ConfidentialityFormPage() {
                     type="submit"
                     size="lg"
                     disabled={submitting || signatureSaving}
-                    className="h-12 w-full min-w-[200px] bg-watney text-base text-white hover:bg-watney/90 md:w-auto"
+                    className="h-12 w-full min-w-[200px] bg-medicareLink text-base text-white hover:bg-medicareLink/90 md:w-auto"
                   >
                     {submitting ? (
                       <>

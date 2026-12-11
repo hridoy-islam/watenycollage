@@ -62,8 +62,8 @@ export default function EditJobContractForm() {
       postalPostCode: applicant.postalPostCode || '',
       postalCountry: applicant.postalCountry || '',
       availableFromDate: applicant.availableFromDate ? format(new Date(applicant.availableFromDate), DATE_FORMAT_FNS) : '',
-      admin: 'Care Square',
-      adminEmail: 'info@caresquare.org.uk',
+      admin: 'Medicare Link',
+      adminEmail: 'info@medicarelink.co.uk',
       userSignature: '',
     };
   }, [applicant, todayDate, appJobData]);
@@ -365,7 +365,7 @@ export default function EditJobContractForm() {
   if (loading) {
     return (
       <div className="flex justify-center py-6">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }
@@ -389,11 +389,11 @@ export default function EditJobContractForm() {
       <div className="w-full">
         <Card className="overflow-hidden border-0 shadow-xl">
           <CardHeader className="border-b border-gray-100 bg-white pb-6 pt-8">
-            <CardTitle className="text-2xl font-bold text-watney">
+            <CardTitle className="text-2xl font-bold text-medicareLink">
               <div className="flex flex-row items-center justify-between">
                 <div>Edit Job Contract</div>
                 <Button
-                  className="border-none bg-watney text-white hover:bg-watney/90"
+                  className="border-none bg-medicareLink text-white hover:bg-medicareLink/90"
                   onClick={() => navigate(-1)}
                 >
                   <MoveLeft className="mr-2 h-4 w-4" />
@@ -467,7 +467,7 @@ export default function EditJobContractForm() {
                       size="sm"
                       onClick={handleSaveSignature}
                       disabled={signatureSaving}
-                      className="bg-watney text-white hover:bg-watney/90"
+                      className="bg-medicareLink text-white hover:bg-medicareLink/90"
                     >
                       {signatureSaving ? (
                         <>
@@ -493,7 +493,7 @@ export default function EditJobContractForm() {
                 size="lg"
                 disabled={submitting || signatureSaving}
                 onClick={onSubmit}
-                className="h-12 w-full min-w-[200px] bg-watney text-base text-white hover:bg-watney/90 md:w-auto"
+                className="h-12 w-full min-w-[200px] bg-medicareLink text-base text-white hover:bg-medicareLink/90 md:w-auto"
               >
                 {submitting ? 'Saving...' : contractId ? 'Update' : 'Submit'}
               </Button>

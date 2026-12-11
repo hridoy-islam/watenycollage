@@ -180,7 +180,7 @@ export default function AdminMedicalForm() {
   if (loading) {
     return (
       <div className="flex min-h-[50vh] items-center justify-center">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }
@@ -286,7 +286,7 @@ export default function AdminMedicalForm() {
         <CardHeader className="border-b border-gray-300 ">
          <div className="flex items-start justify-between">
             <div>
-              <CardTitle className="text-3xl font-bold">Medical Questionnaire - <span className='text-watney'>{data.firstName} {data.lastName}</span></CardTitle>
+              <CardTitle className="text-3xl font-bold">Medical Questionnaire - <span className='text-medicareLink'>{data.firstName} {data.lastName}</span></CardTitle>
             </div>
             <div className="flex gap-2"> {/* Container for buttons */}
               {/* Back Button */}

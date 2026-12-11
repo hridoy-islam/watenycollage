@@ -15,8 +15,8 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   logo: {
-    width: 140,
-    height: 45,
+    width: 150,
+    height: 46,
     objectFit: 'contain',
   },
   verticalDivider: {
@@ -100,7 +100,7 @@ export const StatementOfUnderstandingPdf = ({
       </Text>
 
       {/* Company Name */}
-      <Text style={styles.companyName}>CARE SQUARE</Text>
+      <Text style={styles.companyName}>MEDICARE LINK</Text>
 
       {/* Stacked Signature Fields on Left */}
       <View style={styles.signatureSection}>

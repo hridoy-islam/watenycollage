@@ -1292,7 +1292,7 @@ const [originalData, setOriginalData] = useState<Record<string, unknown>>({});
                 <Button
                   onClick={handleSubmit}
                   disabled={submitting}
-                  className="bg-watney text-white hover:bg-watney/90"
+                  className="bg-medicareLink text-white hover:bg-medicareLink/90"
                 >
                   {submitting ? (
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -1303,7 +1303,7 @@ const [originalData, setOriginalData] = useState<Record<string, unknown>>({});
                 <Button
                   onClick={handleNext}
                   disabled={submitting}
-                  className="bg-watney text-white hover:bg-watney/90"
+                  className="bg-medicareLink text-white hover:bg-medicareLink/90"
                 >
                   {submitting ? (
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -1658,7 +1658,7 @@ function FieldRenderer({
                 size="sm"
                 onClick={onSave}
                 disabled={saving}
-                className="bg-watney text-white hover:bg-watney/90"
+                className="bg-medicareLink text-white hover:bg-medicareLink/90"
               >
                 {saving ? (
                   <>

@@ -331,7 +331,7 @@ export default function Employee() {
           {canCreate('hr', 'employee') && (
           <Button
             onClick={() => navigate('create')}
-            className="flex h-9 items-center gap-1 bg-watney text-white hover:bg-watney/90"
+            className="flex h-9 items-center gap-1 bg-medicareLink text-white hover:bg-medicareLink/90"
             size="sm"
           >
             <Plus className="h-4 w-4" />
@@ -383,7 +383,7 @@ export default function Employee() {
           <div className="flex flex-wrap items-center gap-3 w-full xl:w-auto">
             <Button
               onClick={handleSearch}
-              className="flex h-9 items-center gap-1 bg-watney text-white hover:bg-watney/90 flex-1 sm:flex-none justify-center"
+              className="flex h-9 items-center gap-1 bg-medicareLink text-white hover:bg-medicareLink/90 flex-1 sm:flex-none justify-center"
               size="sm"
             >
               Search
@@ -399,7 +399,7 @@ export default function Employee() {
             <Button
               onClick={handleDownloadReport}
               disabled={isDownloading}
-              className="flex h-9 items-center gap-1 bg-watney text-white hover:bg-watney/90 w-full sm:w-auto justify-center"
+              className="flex h-9 items-center gap-1 bg-medicareLink text-white hover:bg-medicareLink/90 w-full sm:w-auto justify-center"
               size="sm"
             >
               {isDownloading ? 'Generating...' : 'Download Employees Report'}
@@ -410,7 +410,7 @@ export default function Employee() {
         {/* Employee Table */}
         {initialLoading ? (
           <div className="flex justify-center py-8">
-            <BlinkingDots size="large" color="bg-watney" />
+            <BlinkingDots size="large" color="bg-medicareLink" />
           </div>
         ) : employees.length === 0 ? (
           <div className="flex justify-center py-8 text-black">
@@ -480,7 +480,7 @@ export default function Employee() {
                         {/* <Button
                           variant="ghost"
                           size="sm"
-                          className="bg-watney text-white hover:bg-watney/90 whitespace-nowrap"
+                          className="bg-medicareLink text-white hover:bg-medicareLink/90 whitespace-nowrap"
                           onClick={() =>
                             navigate(`${employee._id}/employee-rate`, {
                               state: employee
@@ -492,7 +492,7 @@ export default function Employee() {
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="bg-watney text-white hover:bg-watney/90 whitespace-nowrap"
+                          className="bg-medicareLink text-white hover:bg-medicareLink/90 whitespace-nowrap"
                           onClick={() => navigate(`${employee._id}`)}
                         >
                           View

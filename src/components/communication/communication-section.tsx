@@ -155,7 +155,7 @@ export function CommunicationSection({
         axiosInstance.get("/email", {
           params: { userId: recipient?._id, limit: "all" },
         }),
-        // Care Square sends from its one default account, so there are no
+        // Medicare Link sends from its one default account, so there are no
         // sender configs to choose from unless a sender has to be picked.
         defaultSender
           ? Promise.resolve({ data: { data: { result: [] } } })
@@ -259,7 +259,7 @@ export function CommunicationSection({
       <div className="flex justify-end gap-4">
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
-            <Button className="bg-watney hover:bg-watney/90 text-white">
+            <Button className="bg-medicareLink hover:bg-medicareLink/90 text-white">
               <FileText className="mr-2 h-4 w-4" />
               Send Communication
             </Button>
@@ -356,7 +356,7 @@ export function CommunicationSection({
                       <Button type="button" variant="outline" onClick={() => setIsDialogOpen(false)}>
                         Cancel
                       </Button>
-                      <Button type="submit" disabled={isSubmitting} className="bg-watney text-white hover:bg-watney/90">
+                      <Button type="submit" disabled={isSubmitting} className="bg-medicareLink text-white hover:bg-medicareLink/90">
                         {isSubmitting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Send className="mr-2 h-4 w-4" />}
                         {isSubmitting ? "Sending..." : "Send Email"}
                       </Button>

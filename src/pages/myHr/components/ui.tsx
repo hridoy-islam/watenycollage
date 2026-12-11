@@ -75,7 +75,7 @@ export const Section: React.FC<SectionProps> = ({
     <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50/70 px-5 py-3.5">
       <div className="flex items-center gap-3">
         {Icon && (
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-watney/10 text-watney">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-medicareLink/10 text-medicareLink">
             <Icon className="h-4 w-4" strokeWidth={1.9} />
           </span>
         )}
@@ -174,7 +174,7 @@ export const ChipList: React.FC<{
           key={item}
           className={`inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ${
             tone === 'theme'
-              ? 'bg-watney/10 text-watney'
+              ? 'bg-medicareLink/10 text-medicareLink'
               : 'bg-slate-100 text-black'
           }`}
         >

@@ -140,7 +140,7 @@ export default function RiskAssessmentScorePage() {
 
       {/* Date Range Picker */}
       <div className="mb-6 rounded-lg border border-gray-300 bg-white p-4 shadow-sm">
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label className="block text-sm font-medium text-black mb-2">
           Select Date Range
         </label>
         <DatePicker

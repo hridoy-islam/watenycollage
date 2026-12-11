@@ -109,7 +109,7 @@ export default function AdminEcertsPage() {
         {/* ✅ ONLY "Back" button — NO "Add Ecert" */}
         <div className="flex flex-row items-center gap-4">
           <Button
-            className="border-none bg-watney text-white hover:bg-watney/90"
+            className="border-none bg-medicareLink text-white hover:bg-medicareLink/90"
             onClick={() => navigate(-1)}
           >
             <MoveLeft className="mr-2 h-4 w-4" />
@@ -128,7 +128,7 @@ export default function AdminEcertsPage() {
       <div className="rounded-md bg-white p-4 shadow-2xl">
         {initialLoading && ecerts.length === 0 ? (
           <div className="flex justify-center py-6">
-            <BlinkingDots size="large" color="bg-watney" />
+            <BlinkingDots size="large" color="bg-medicareLink" />
           </div>
         ) : ecerts.length === 0 ? (
           <div className="flex justify-center py-6 text-gray-500">

@@ -130,7 +130,7 @@ const DisciplinaryExpiryPage = () => {
         <div className="">
           {loading ? (
             <div className="flex h-64 items-center justify-center">
-              <BlinkingDots size="large" color="bg-watney" />
+              <BlinkingDots size="large" color="bg-medicareLink" />
             </div>
           ) : (
             <div className="">
@@ -193,7 +193,7 @@ const DisciplinaryExpiryPage = () => {
                                 e.stopPropagation();
                                 handleEmployeeClick(row.employeeId);
                               }}
-                              className="bg-watney text-white hover:bg-watney/90"
+                              className="bg-medicareLink text-white hover:bg-medicareLink/90"
                             >
                               Manage Issue
                             </Button>

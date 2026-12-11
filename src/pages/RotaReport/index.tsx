@@ -138,7 +138,7 @@ const ShiftBlock = ({
         group/shift relative mx-auto flex min-h-[30px] w-full min-w-[50px] cursor-pointer
         flex-col items-center justify-center rounded-md border p-1 shadow-sm
         transition-all duration-200 hover:scale-105 hover:brightness-105
-        ${isTheme ? 'border-watney bg-watney text-white' : ''}
+        ${isTheme ? 'border-medicareLink bg-medicareLink text-white' : ''}
       `}
       title={title}
     >
@@ -263,7 +263,7 @@ const DraggableRow: React.FC<DraggableRowProps> = ({
               <p className="text-[10px] font-medium text-gray-500">
                 {user?.designationId?.title}
               </p>
-              <div className="flex-shrink-0 rounded-md border border-watney bg-watney px-1.5 py-0.5 text-[10px] font-semibold tracking-wider text-white">
+              <div className="flex-shrink-0 rounded-md border border-medicareLink bg-medicareLink px-1.5 py-0.5 text-[10px] font-semibold tracking-wider text-white">
                 Total: {totalLabel}
               </div>
             </div>
@@ -432,12 +432,12 @@ const DraggableChildGroup: React.FC<DraggableChildGroupProps> = ({
               >
                 <GripVertical className="h-4 w-4" />
               </div>
-              <span className="text-watney">└─</span>
+              <span className="text-medicareLink">└─</span>
               <span className="text-xs font-bold uppercase tracking-widest ">
                 {childGroup.department.departmentName}
               </span>
             </div>
-            <div className="rounded border border-watney/20 bg-watney/10 px-2 py-1 text-[11px] font-bold text-watney">
+            <div className="rounded border border-medicareLink/20 bg-medicareLink/10 px-2 py-1 text-[11px] font-bold text-medicareLink">
               Total: {formatDuration(deptTotalMins)}
             </div>
           </div>
@@ -545,7 +545,7 @@ const DraggableHierarchyBlock: React.FC<DraggableHierarchyBlockProps> = ({
     >
       {/* 1. Parent Header Row */}
       <tr
-        className={`border-b border-t border-gray-300 transition-colors ${isOver && !isUnassigned ? 'bg-watney' : 'bg-slate-200'}`}
+        className={`border-b border-t border-gray-300 transition-colors ${isOver && !isUnassigned ? 'bg-medicareLink' : 'bg-slate-200'}`}
       >
         <td className="sticky left-0 z-20 border-r border-gray-200 bg-inherit px-4 py-2 shadow-[2px_0_0_0_rgba(0,0,0,0.04)]">
           <div className="flex items-center justify-between">
@@ -566,7 +566,7 @@ const DraggableHierarchyBlock: React.FC<DraggableHierarchyBlockProps> = ({
               </span>
             </div>
             {!isUnassigned && (
-              <div className="rounded border border-watney/20 bg-watney/10 px-2 py-1 text-[11px] font-bold text-watney">
+              <div className="rounded border border-medicareLink/20 bg-medicareLink/10 px-2 py-1 text-[11px] font-bold text-medicareLink">
                 Total: {formatDuration(deptTotalMins)}
               </div>
             )}
@@ -1003,10 +1003,10 @@ export default function RotaReportPage() {
           {/* Center: Unified Date Control */}
           <div className="flex items-center gap-2">
             {isCustomRange && !isCustomMode ? (
-              <div className="flex items-center gap-1 rounded-full border border-watney/30 bg-watney/5 p-1">
+              <div className="flex items-center gap-1 rounded-full border border-medicareLink/30 bg-medicareLink/5 p-1">
                 <button
                   onClick={() => setIsCustomMode(true)}
-                  className="flex items-center gap-2 px-3 py-1 text-xs font-semibold text-watney transition-all hover:text-blue-900"
+                  className="flex items-center gap-2 px-3 py-1 text-xs font-semibold text-medicareLink transition-all hover:text-blue-900"
                 >
                   <CalendarRange className="h-3.5 w-3.5 flex-shrink-0" />
                   {getSafeMomentFromDate(appliedStart).format('DD MMM YYYY')}
@@ -1016,14 +1016,14 @@ export default function RotaReportPage() {
                 <button
                   onClick={clearRange}
                   title="Back to month view"
-                  className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-100 text-watney transition-all hover:bg-red-100 hover:text-red-500"
+                  className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-100 text-medicareLink transition-all hover:bg-red-100 hover:text-red-500"
                 >
                   <X className="h-3 w-3" />
                 </button>
               </div>
             ) : isCustomMode ? (
               <div className="rota-range-picker flex items-center gap-2 rounded-full border border-blue-300 bg-white p-1 shadow-sm">
-                <CalendarRange className="ml-2 h-3.5 w-3.5 flex-shrink-0 text-watney" />
+                <CalendarRange className="ml-2 h-3.5 w-3.5 flex-shrink-0 text-medicareLink" />
                 <DatePicker
                   selectsRange
                   startDate={rangeStart}
@@ -1037,7 +1037,7 @@ export default function RotaReportPage() {
                 <button
                   onClick={handleApply}
                   disabled={!rangeStart || !rangeEnd}
-                  className="flex h-7 items-center gap-1 rounded-full bg-watney px-3 text-[11px] font-bold text-white transition-all hover:bg-blue-600 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="flex h-7 items-center gap-1 rounded-full bg-medicareLink px-3 text-[11px] font-bold text-white transition-all hover:bg-blue-600 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   Apply
                 </button>
@@ -1057,7 +1057,7 @@ export default function RotaReportPage() {
                   variant="ghost"
                   onClick={prevMonth}
                   size="icon"
-                  className="h-8 w-8 rounded-full hover:bg-watney hover:text-white"
+                  className="h-8 w-8 rounded-full hover:bg-medicareLink hover:text-white"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </Button>
@@ -1087,7 +1087,7 @@ export default function RotaReportPage() {
                   variant="ghost"
                   onClick={nextMonth}
                   size="icon"
-                  className="h-8 w-8 rounded-full hover:bg-watney hover:text-white"
+                  className="h-8 w-8 rounded-full hover:bg-medicareLink hover:text-white"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </Button>
@@ -1117,7 +1117,7 @@ export default function RotaReportPage() {
         {/* ── Table ── */}
         {isLoading ? (
           <div className="flex h-[60vh] flex-1 items-center justify-center">
-            <BlinkingDots size="large" color="bg-watney" />
+            <BlinkingDots size="large" color="bg-medicareLink" />
           </div>
         ) : (
           <div className="custom-scrollbar scrollbar-top-wrapper relative min-h-0 w-full flex-1 overflow-auto bg-white">
@@ -1136,7 +1136,7 @@ export default function RotaReportPage() {
                       <th
                         key={day.format('YYYY-MM-DD')}
                         className={`min-w-[52px] border-b border-r border-gray-200 py-2 text-center
-                          ${isToday ? 'bg-watney/50 text-white' : isWeekend ? 'bg-watney/5' : ''}
+                          ${isToday ? 'bg-medicareLink/50 text-white' : isWeekend ? 'bg-medicareLink/5' : ''}
                         `}
                       >
                         <div className="text-[10px] font-bold uppercase text-black">
@@ -1145,7 +1145,7 @@ export default function RotaReportPage() {
                         <div
                           className={`text-sm font-black ${
                             isToday
-                              ? 'mx-auto flex h-6 w-6 items-center justify-center rounded-full bg-watney text-white'
+                              ? 'mx-auto flex h-6 w-6 items-center justify-center rounded-full bg-medicareLink text-white'
                               : 'text-black'
                           }`}
                         >

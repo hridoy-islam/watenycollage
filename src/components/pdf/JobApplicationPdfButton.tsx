@@ -1,7 +1,7 @@
 /**
  * Download button for the job applicant's application form.
  *
- * The document is Care Square's own application form (the one the recruitment
+ * The document is Medicare Link's own application form (the one the recruitment
  * pages print). The job applied for lives on the application-job record
  * rather than on the applicant, hence the second prop.
  */

@@ -413,7 +413,7 @@ const HolidayTab: React.FC<HolidayTabProps> = ({ formData }) => {
   if (loading) {
     return (
       <div className="flex justify-center py-12">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }
@@ -442,7 +442,7 @@ const HolidayTab: React.FC<HolidayTabProps> = ({ formData }) => {
           <Card className="shadow-sm">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <CalendarDays className="h-5 w-5 text-watney" />
+                <CalendarDays className="h-5 w-5 text-medicareLink" />
                 {`${formData?.firstName || 'User'}'s`} Leave Requests
               </CardTitle>
             </CardHeader>
@@ -472,11 +472,11 @@ const HolidayTab: React.FC<HolidayTabProps> = ({ formData }) => {
                 {/* Pattern ID and working days, as on My HR > Holiday */}
                 {patternLoading ? (
                   <div className="flex h-8 items-center">
-                    <BlinkingDots size="small" color="bg-watney" />
+                    <BlinkingDots size="small" color="bg-medicareLink" />
                   </div>
                 ) : (
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-watney/10 text-watney">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-medicareLink/10 text-medicareLink">
                       <CalendarClock className="h-4 w-4" />
                     </span>
                     <span className="mr-1 text-sm font-semibold text-black">

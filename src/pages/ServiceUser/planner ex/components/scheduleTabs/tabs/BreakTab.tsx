@@ -153,7 +153,7 @@ const BreakTab: React.FC<BreakTabProps> = ({
       <div className="flex justify-end">
         <Button
           onClick={addNewBreak}
-          className=" rounded bg-watney text-white hover:bg-watney/90"
+          className=" rounded bg-medicareLink text-white hover:bg-medicareLink/90"
         >
           Add Break
         </Button>

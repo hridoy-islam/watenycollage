@@ -320,7 +320,7 @@ const TrainingDetailsPage: React.FC = () => {
         <p className="text-sm text-black mt-2 mb-6">
           This file format cannot be safely previewed in the browser.
         </p>
-        <Button onClick={() => handleForceDownload(previewUrl)} className="bg-watney hover:bg-watney/90 text-white">
+        <Button onClick={() => handleForceDownload(previewUrl)} className="bg-medicareLink hover:bg-medicareLink/90 text-white">
           <Download className="mr-2 h-4 w-4" /> Download to View
         </Button>
       </div>
@@ -578,8 +578,8 @@ const TrainingDetailsPage: React.FC = () => {
 
           {isUploading ? (
             <div className="flex flex-col items-center gap-2">
-              <div className="h-5 w-5 animate-spin rounded-full border-2 border-watney border-t-transparent"></div>
-              <p className="text-xs text-watney">Uploading...</p>
+              <div className="h-5 w-5 animate-spin rounded-full border-2 border-medicareLink border-t-transparent"></div>
+              <p className="text-xs text-medicareLink">Uploading...</p>
             </div>
           ) : (
             <div className="flex flex-col items-center gap-1 text-center">
@@ -654,7 +654,7 @@ const TrainingDetailsPage: React.FC = () => {
   if (loading)
     return (
       <div className="p-10 text-center">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
 
@@ -886,8 +886,8 @@ const TrainingDetailsPage: React.FC = () => {
                     />
                     {isUploading ? (
                       <div className="flex flex-col items-center gap-2">
-                        <div className="h-5 w-5 animate-spin rounded-full border-2 border-watney border-t-transparent"></div>
-                        <p className="text-xs text-watney">Uploading...</p>
+                        <div className="h-5 w-5 animate-spin rounded-full border-2 border-medicareLink border-t-transparent"></div>
+                        <p className="text-xs text-medicareLink">Uploading...</p>
                       </div>
                     ) : (
                       <div className="flex flex-col items-center gap-1 text-center">
@@ -1076,7 +1076,7 @@ const TrainingDetailsPage: React.FC = () => {
             <div className="flex items-center gap-3">
               <Button
                 onClick={() => previewUrl && handleForceDownload(previewUrl)}
-                className="bg-watney text-white hover:bg-watney/90 shadow-sm"
+                className="bg-medicareLink text-white hover:bg-medicareLink/90 shadow-sm"
                 size="sm"
               >
                 <Download className="mr-2 h-4 w-4" /> Download

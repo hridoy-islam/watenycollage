@@ -152,7 +152,7 @@ export function EmailLogDialog({ log, to, onClose }: EmailLogDialogProps) {
               size="sm"
               onClick={handleDownload}
               disabled={downloading}
-              className="bg-watney text-white hover:bg-watney/90"
+              className="bg-medicareLink text-white hover:bg-medicareLink/90"
             >
               {downloading ? (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />

@@ -720,7 +720,7 @@ export default function CareerApplicationForm() {
   //   if (formSubmitted) {
   //     return (
   //       <div className="flex min-h-[calc(100vh-150px)] items-center justify-center px-4">
-  //   <Card className="rounded-2xl bg-watney/80 backdrop-blur-sm border border-white/30 shadow-2xl p-16 relative overflow-hidden">
+  //   <Card className="rounded-2xl bg-medicareLink/80 backdrop-blur-sm border border-white/30 shadow-2xl p-16 relative overflow-hidden">
   //     {/* Background decorative elements */}
   //     <div className="absolute -top-20 -right-20 w-40 h-40 bg-white/5 rounded-full blur-xl"></div>
   //     <div className="absolute -bottom-16 -left-16 w-32 h-32 bg-white/10 rounded-full blur-lg"></div>
@@ -728,7 +728,7 @@ export default function CareerApplicationForm() {
   //     <div className="flex flex-col items-center gap-8 text-center relative z-10">
   //       {/* Animated checkmark circle */}
   //       <div className="rounded-full bg-white/90 p-8 shadow-lg backdrop-blur-sm border border-white/50 animate-pulse-slow">
-  //         <Check size={84} className="text-watney drop-shadow-sm" />
+  //         <Check size={84} className="text-medicareLink drop-shadow-sm" />
   //       </div>
 
   //       <CardTitle className="text-3xl font-bold text-white drop-shadow-md">
@@ -751,10 +751,10 @@ export default function CareerApplicationForm() {
   //                 <span className="text-xl">📧</span>
   //                 <strong>Email:</strong>
   //                 <a
-  //                   href="mailto:info@caresquare.org.uk"
+  //                   href="mailto:info@medicarelink.co.uk"
   //                   className="underline hover:text-white transition-colors"
   //                 >
-  //                   info@caresquare.org.uk
+  //                   info@medicarelink.co.uk
   //                 </a>
   //               </li>
   //               <li className="flex items-center justify-center gap-3 rounded-lg py-2 px-4 ">
@@ -769,7 +769,7 @@ export default function CareerApplicationForm() {
 
   //       <Button
   //         onClick={handleDashboardRedirect}
-  //         className="mt-6  rounded-xl bg-white/90 backdrop-blur-sm px-16 py-6 text-lg font-semibold text-watney transition-all hover:bg-white hover:scale-105 hover:shadow-lg border border-white/50 shadow-md"
+  //         className="mt-6  rounded-xl bg-white/90 backdrop-blur-sm px-16 py-6 text-lg font-semibold text-medicareLink transition-all hover:bg-white hover:scale-105 hover:shadow-lg border border-white/50 shadow-md"
   //       >
   //         Done
   //       </Button>
@@ -803,10 +803,10 @@ export default function CareerApplicationForm() {
                 <div className="flex gap-1">
                   <strong>Email:</strong>
                   <a
-                    href="mailto:info@caresquare.org.uk"
+                    href="mailto:info@medicarelink.co.uk"
                     className="underline transition-colors hover:text-orange-600"
                   >
-                    info@caresquare.org.uk{' '}
+                    info@medicarelink.co.uk{' '}
                   </a>
                 </div>
               </li>
@@ -814,7 +814,7 @@ export default function CareerApplicationForm() {
                 <span className="text-xl">☎</span>
                 <div className="flex gap-1">
                   <strong>Phone:</strong>
-                  <span>01708 693 123</span>
+                  <span>02030111145</span>
                 </div>
               </li>
               <li className="flex items-center gap-3 rounded-lg px-4 py-2">
@@ -822,7 +822,7 @@ export default function CareerApplicationForm() {
                 <div className="flex flex-col">
                   <strong>Address:</strong>
                   <span>
-                    11 Birch Rd, Romford RM7 8DR
+                    65 Cranbrook Road, Ilford, London, IG1 4PG
                   </span>
                 </div>
               </li>
@@ -835,7 +835,7 @@ export default function CareerApplicationForm() {
             <div className="mt-8 flex flex-wrap justify-center gap-4 md:justify-start">
               <Button
                 onClick={handleDashboardRedirect}
-                className="bg-watney text-white hover:bg-watney/90 "
+                className="bg-medicareLink text-white hover:bg-medicareLink/90 "
               >
                 Done
               </Button>
@@ -894,7 +894,7 @@ export default function CareerApplicationForm() {
         exit={{ opacity: 0, y: -10,x: 200  }}
         transition={{ duration: 0.3, ease: 'easeInOut' }}
       >
-        <div className="rounded-md bg-watney px-5 py-2.5 text-lg font-medium text-white shadow-md">
+        <div className="rounded-md bg-medicareLink px-5 py-2.5 text-lg font-medium text-white shadow-md">
           {successMessage}
         </div>
       </motion.div>
@@ -905,7 +905,7 @@ export default function CareerApplicationForm() {
         <div className="flex w-full flex-col items-center sm:w-1/3">
           <div className="relative h-6 w-full overflow-hidden rounded-full bg-gray-200">
             <div
-              className="flex h-6 items-center justify-center rounded-full bg-watney font-medium text-white transition-all duration-500"
+              className="flex h-6 items-center justify-center rounded-full bg-medicareLink font-medium text-white transition-all duration-500"
               style={{
                 width:
                   progressPercentage > 0 ? `${progressPercentage}%` : '2rem'

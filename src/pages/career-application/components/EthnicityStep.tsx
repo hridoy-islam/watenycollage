@@ -256,7 +256,7 @@ export function EthnicityStep({
                     name="ethnicityValue"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className='text-watney'>
+                        <FormLabel className='text-medicareLink'>
                           <div>
 
                           Select Your Specific Ethnicity{' '}
@@ -305,7 +305,7 @@ export function EthnicityStep({
                     name="ethnicityOther"
                     render={({ field }) => (
                       <FormItem className="md:col-span-2">
-                        <FormLabel className='text-watney'>
+                        <FormLabel className='text-medicareLink'>
                           Please Specify <HelperTooltip text="If your specific ethnicity is not listed, please specify it here, e.g., Brazilian, Somali, Malaysian." /></FormLabel>
                         <FormControl>
                           <Textarea
@@ -331,21 +331,21 @@ export function EthnicityStep({
                 type="button"
                 variant="outline"
                 onClick={handleBack}
-                className="w-full bg-watney text-lg text-white hover:bg-watney/90 sm:w-auto"
+                className="w-full bg-medicareLink text-lg text-white hover:bg-medicareLink/90 sm:w-auto"
               >
                 Back
               </Button>
 
               <Button
                 onClick={() => saveAndLogout()}
-                className="w-full bg-watney text-white hover:bg-watney/90 sm:w-auto"
+                className="w-full bg-medicareLink text-white hover:bg-medicareLink/90 sm:w-auto"
               >
                 Save And Exit
               </Button>
 
               <Button
                 type="submit"
-                className="w-full bg-watney text-lg text-white hover:bg-watney/90 sm:w-auto"
+                className="w-full bg-medicareLink text-lg text-white hover:bg-medicareLink/90 sm:w-auto"
               >
                 Save And Next
               </Button>

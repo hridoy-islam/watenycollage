@@ -394,7 +394,7 @@ function DisciplinaryTab() {
         </p>
         <Button
           onClick={() => handleForceDownload(previewUrl)}
-          className="bg-watney text-white hover:bg-watney/90"
+          className="bg-medicareLink text-white hover:bg-medicareLink/90"
         >
           <Download className="mr-2 h-4 w-4" /> Download to View
         </Button>
@@ -463,7 +463,7 @@ function DisciplinaryTab() {
       await fetchDisciplinaryData();
       toast({
         title: 'Disciplinary issue created',
-        className: 'bg-watney text-white'
+        className: 'bg-medicareLink text-white'
       });
       setShowCreateModal(false);
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -503,7 +503,7 @@ function DisciplinaryTab() {
       await fetchDisciplinaryData();
       toast({
         title: 'Deadline extended successfully',
-        className: 'bg-watney text-white'
+        className: 'bg-medicareLink text-white'
       });
       setShowExtendModal(false);
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -536,7 +536,7 @@ function DisciplinaryTab() {
       await fetchDisciplinaryData();
       toast({
         title: 'Issue marked as resolved',
-        className: 'bg-watney text-white'
+        className: 'bg-medicareLink text-white'
       });
       setShowResolveModal(false);
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -574,7 +574,7 @@ function DisciplinaryTab() {
         title: isClosed
           ? 'Disciplinary reopened successfully!'
           : 'Disciplinary closed successfully!',
-        className: 'bg-watney text-white'
+        className: 'bg-medicareLink text-white'
       });
       setShowToggleConfirm(false);
     } catch (err: any) {
@@ -712,7 +712,7 @@ function DisciplinaryTab() {
       await fetchDisciplinaryData();
       toast({
         title: 'Log updated successfully!',
-        className: 'bg-watney text-white'
+        className: 'bg-medicareLink text-white'
       });
       setShowEditLogModal(false);
     } catch (err: any) {
@@ -728,7 +728,7 @@ function DisciplinaryTab() {
   if (isLoading) {
     return (
       <div className="flex h-64 w-full items-center justify-center">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }
@@ -740,7 +740,7 @@ function DisciplinaryTab() {
         <div className="lg:col-span-1">
           <div className="h-auto rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
             <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-black">
-              <AlertTriangle className="h-5 w-5 text-watney" />
+              <AlertTriangle className="h-5 w-5 text-medicareLink" />
               Issue Status
             </h2>
 
@@ -803,7 +803,7 @@ function DisciplinaryTab() {
                     <Button
                       onClick={openCreate}
                       disabled={leaverData.length > 0 || isClosed}
-                      className="w-full bg-watney text-white hover:bg-watney/90"
+                      className="w-full bg-medicareLink text-white hover:bg-medicareLink/90"
                     >
                       <Gavel className="mr-2 h-4 w-4" />
                       Create Issue
@@ -843,7 +843,7 @@ function DisciplinaryTab() {
         <div className="lg:col-span-2">
           <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
             <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-black">
-              <History className="h-5 w-5 text-watney" />
+              <History className="h-5 w-5 text-medicareLink" />
               History Log
             </h2>
 
@@ -986,7 +986,7 @@ function DisciplinaryTab() {
                   selected={inputDate}
                   onChange={(date) => setInputDate(date)}
                   dateFormat="dd-MM-yyyy"
-                  className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-watney focus:outline-none focus:ring-2 focus:ring-watney"
+                  className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-medicareLink focus:outline-none focus:ring-2 focus:ring-medicareLink"
                   placeholderText="Select deadline..."
                   // minDate={new Date()}
                   showMonthDropdown
@@ -1109,7 +1109,7 @@ function DisciplinaryTab() {
               Cancel
             </Button>
             <Button
-              className="bg-watney text-white"
+              className="bg-medicareLink text-white"
               onClick={submitCreate}
               disabled={isSubmitting || !inputDate || isUploading || leaverData.length > 0}
             >
@@ -1137,7 +1137,7 @@ function DisciplinaryTab() {
                 selected={inputDate}
                 onChange={(date) => setInputDate(date)}
                 dateFormat="dd-MM-yyyy"
-                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-watney focus:outline-none focus:ring-2 focus:ring-watney"
+                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-medicareLink focus:outline-none focus:ring-2 focus:ring-medicareLink"
                 placeholderText="Select new date..."
                 // minDate={activeIssue?.issueDeadline ? new Date(activeIssue.issueDeadline) : new Date()}
                 showYearDropdown
@@ -1404,7 +1404,7 @@ function DisciplinaryTab() {
                     selected={editIssueDeadline}
                     onChange={(date) => setEditIssueDeadline(date)}
                     dateFormat="dd-MM-yyyy"
-                    className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-watney focus:outline-none focus:ring-2 focus:ring-watney"
+                    className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-medicareLink focus:outline-none focus:ring-2 focus:ring-medicareLink"
                     placeholderText="Select date..."
                     showYearDropdown
                     dropdownMode="select"
@@ -1417,7 +1417,7 @@ function DisciplinaryTab() {
                     selected={editExtendDeadline}
                     onChange={(date) => setEditExtendDeadline(date)}
                     dateFormat="dd-MM-yyyy"
-                    className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-watney focus:outline-none focus:ring-2 focus:ring-watney"
+                    className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-medicareLink focus:outline-none focus:ring-2 focus:ring-medicareLink"
                     placeholderText="Select date..."
                     showYearDropdown
                     dropdownMode="select"
@@ -1436,7 +1436,7 @@ function DisciplinaryTab() {
                   value={editNote}
                   onChange={(e) => setEditNote(e.target.value)}
                   rows={3}
-                  className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-watney focus:outline-none focus:ring-2 focus:ring-watney"
+                  className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-medicareLink focus:outline-none focus:ring-2 focus:ring-medicareLink"
                   placeholder="Add a note..."
                 />
               </div>
@@ -1596,7 +1596,7 @@ function DisciplinaryTab() {
               Cancel
             </Button>
             <Button
-              className="bg-watney text-white hover:bg-watney/90"
+              className="bg-medicareLink text-white hover:bg-medicareLink/90"
               onClick={handleSubmitEditLog}
               disabled={isEditLogSubmitting || isUploading}
             >
@@ -1699,7 +1699,7 @@ function DisciplinaryTab() {
             <div className="flex items-center gap-3">
               <Button
                 onClick={() => previewUrl && handleForceDownload(previewUrl)}
-                className="bg-watney text-white shadow-sm hover:bg-watney/90"
+                className="bg-medicareLink text-white shadow-sm hover:bg-medicareLink/90"
                 size="sm"
               >
                 <Download className="mr-2 h-4 w-4" /> Download

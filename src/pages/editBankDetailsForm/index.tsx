@@ -185,7 +185,7 @@ export default function EditBankDetailsForm() {
   if (loading) {
     return (
       <div className="flex justify-center py-6">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }
@@ -204,11 +204,11 @@ export default function EditBankDetailsForm() {
         <Card className="overflow-hidden border-0 shadow-xl">
           <CardHeader className="border-b border-gray-100 bg-white">
             <div className="flex items-center justify-between">
-              <CardTitle className="text-2xl font-bold text-watney">
+              <CardTitle className="text-2xl font-bold text-medicareLink">
                 Bank Account Details
               </CardTitle>
               <Button
-                className="border-none bg-watney text-white hover:bg-watney/90"
+                className="border-none bg-medicareLink text-white hover:bg-medicareLink/90"
                 onClick={() => navigate(-1)}
               >
                 <MoveLeft className="mr-2 h-4 w-4" />
@@ -422,7 +422,7 @@ export default function EditBankDetailsForm() {
                     type="submit"
                     size="lg"
                     disabled={submitting}
-                    className="w-full min-w-[200px] bg-watney text-white hover:bg-watney/90 md:w-auto"
+                    className="w-full min-w-[200px] bg-medicareLink text-white hover:bg-medicareLink/90 md:w-auto"
                   >
                     {submitting ? 'Saving...' : 'Save Bank Details'}
                   </Button>

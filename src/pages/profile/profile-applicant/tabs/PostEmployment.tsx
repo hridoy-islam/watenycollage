@@ -147,7 +147,7 @@ const PostEmployment: React.FC<MedicalHistoryProps> = ({
             <div className="flex-1">
               {localData.advisedMedicalWorkRestriction && (
                 <>
-                  <Label className="mt-2 text-sm font-medium text-gray-700">Details:</Label>
+                  <Label className="mt-2 text-sm font-medium text-black">Details:</Label>
                   {isEditing ? (
                     <Textarea
                       value={localData.advisedMedicalWorkRestrictionComment || ''}
@@ -223,7 +223,7 @@ const PostEmployment: React.FC<MedicalHistoryProps> = ({
             </Label>
             {isEditing ? (
               <>
-                <Label className="text-sm font-medium text-gray-700 mt-2">Details:</Label>
+                <Label className="text-sm font-medium text-black mt-2">Details:</Label>
                 <Textarea
                   value={localData.seriousIllnessDetails || ''}
                   onChange={(e) => handleInputChange('seriousIllnessDetails', e.target.value)}
@@ -294,7 +294,7 @@ const PostEmployment: React.FC<MedicalHistoryProps> = ({
               )}
               {(localData.inocOther || isEditing) && (
                 <>
-                  <Label className="mt-2 text-sm font-medium text-gray-700">Details:</Label>
+                  <Label className="mt-2 text-sm font-medium text-black">Details:</Label>
                   {isEditing ? (
                     <Textarea
                       value={localData.inocOtherComment || ''}

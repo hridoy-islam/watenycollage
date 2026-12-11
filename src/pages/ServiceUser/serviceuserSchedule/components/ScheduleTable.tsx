@@ -90,7 +90,7 @@ const CustomDateInput = forwardRef(
     <button
       className={`flex items-center gap-2 rounded-md border px-4 py-2 font-bold transition-colors ${
         !value
-          ? 'border-theme bg-watney text-white hover:bg-watney/90'
+          ? 'border-theme bg-medicareLink text-white hover:bg-medicareLink/90'
           : 'border-transparent bg-transparent text-slate-700 hover:bg-slate-100'
       }`}
       onClick={onClick}
@@ -225,7 +225,7 @@ export default function ScheduleTable({ refresh }: any) {
               {selectedDate && (
                 <button
                   onClick={handlePrevDay}
-                  className="rounded-md p-2 text-slate-500 transition-all hover:bg-watney hover:text-white hover:shadow-sm"
+                  className="rounded-md p-2 text-slate-500 transition-all hover:bg-medicareLink hover:text-white hover:shadow-sm"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
@@ -250,7 +250,7 @@ export default function ScheduleTable({ refresh }: any) {
               {selectedDate && (
                 <button
                   onClick={handleNextDay}
-                  className="rounded-md p-2 text-slate-500 transition-all hover:bg-watney hover:text-white hover:shadow-sm"
+                  className="rounded-md p-2 text-slate-500 transition-all hover:bg-medicareLink hover:text-white hover:shadow-sm"
                 >
                   <ChevronRight className="h-5 w-5" />
                 </button>
@@ -262,7 +262,7 @@ export default function ScheduleTable({ refresh }: any) {
         <div className="flex-1 p-0">
           {loading ? (
             <div className="flex h-64 flex-col items-center justify-center text-slate-400">
-              <BlinkingDots size="large" color="bg-watney" />
+              <BlinkingDots size="large" color="bg-medicareLink" />
             </div>
           ) : schedules.length === 0 ? (
             <div className="flex h-64 flex-col items-center justify-center text-slate-400">
@@ -384,7 +384,7 @@ export default function ScheduleTable({ refresh }: any) {
                               disabled={updatingSchedule === service._id || service.completeSchedule}
                               className={`transition-all ${
                                 service.completeSchedule
-                                  ? 'bg-watney text-white hover:bg-watney/90 opacity-100 cursor-not-allowed'
+                                  ? 'bg-medicareLink text-white hover:bg-medicareLink/90 opacity-100 cursor-not-allowed'
                                   : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
                               }`}
                             >
@@ -439,7 +439,7 @@ export default function ScheduleTable({ refresh }: any) {
                 e.preventDefault(); // Prevent auto-closing to handle async if needed, though we close manually above
                 confirmStatusUpdate();
               }}
-              className="bg-watney text-white hover:bg-watney/90"
+              className="bg-medicareLink text-white hover:bg-medicareLink/90"
             >
               Confirm
             </AlertDialogAction>

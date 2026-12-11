@@ -194,7 +194,7 @@ function DbsTab() {
         <p className="text-sm text-black mt-2 mb-6">
           This file format cannot be safely previewed in the browser.
         </p>
-        <Button onClick={() => handleForceDownload(previewUrl)} className="bg-watney hover:bg-watney/90 text-white">
+        <Button onClick={() => handleForceDownload(previewUrl)} className="bg-medicareLink hover:bg-medicareLink/90 text-white">
           <Download className="mr-2 h-4 w-4" /> Download to View
         </Button>
       </div>
@@ -425,7 +425,7 @@ expiryDate: new Date(
       await fetchDbsData();
       toast({
         title: 'DBS details updated successfully!',
-        className: 'bg-watney text-white'
+        className: 'bg-medicareLink text-white'
       });
       setShowUpdateModal(false);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -532,7 +532,7 @@ expiryDate: new Date(
       });
 
       await fetchDbsData();
-      toast({ title: 'Log document updated successfully!', className: 'bg-watney text-white' });
+      toast({ title: 'Log document updated successfully!', className: 'bg-medicareLink text-white' });
       setShowEditLogModal(false);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (err: any) {
@@ -548,7 +548,7 @@ expiryDate: new Date(
   if (isLoading) {
     return (
       <div className="flex h-64 w-full items-center justify-center">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }
@@ -560,7 +560,7 @@ expiryDate: new Date(
         <div className="lg:col-span-1">
           <div className="h-full rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
             <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-black">
-              <ShieldCheck className="h-5 w-5 text-watney" />
+              <ShieldCheck className="h-5 w-5 text-medicareLink" />
               DBS Status
             </h2>
 
@@ -645,7 +645,7 @@ expiryDate: new Date(
 
   <Button
     onClick={openUpdateModal}
-    className="w-full bg-watney text-white hover:bg-watney/90"
+    className="w-full bg-medicareLink text-white hover:bg-medicareLink/90"
     disabled={leaverData.length > 0}
   >
     {currentExpiryDate ? 'Update / Renew DBS' : 'Add DBS Details'}
@@ -659,7 +659,7 @@ expiryDate: new Date(
         <div className="lg:col-span-2">
           <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
             <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-black">
-              <History className="h-5 w-5 text-watney" />
+              <History className="h-5 w-5 text-medicareLink" />
               History Log
             </h2>
 
@@ -917,7 +917,7 @@ expiryDate: new Date(
               Cancel
             </Button>
             <Button
-              className="bg-watney text-white hover:bg-watney/90"
+              className="bg-medicareLink text-white hover:bg-medicareLink/90"
               onClick={handleSubmitUpdate}
               disabled={
                 isSubmitting ||
@@ -1038,7 +1038,7 @@ expiryDate: new Date(
             <Button variant="outline" onClick={() => setShowEditLogModal(false)} disabled={isEditLogSubmitting || isUploading}>
               Cancel
             </Button>
-            <Button className="bg-watney hover:bg-watney/90 text-white" onClick={handleSubmitEditLog} disabled={isEditLogSubmitting || isUploading}>
+            <Button className="bg-medicareLink hover:bg-medicareLink/90 text-white" onClick={handleSubmitEditLog} disabled={isEditLogSubmitting || isUploading}>
               {isEditLogSubmitting ? 'Saving...' : 'Save Changes'}
             </Button>
           </DialogFooter>
@@ -1080,7 +1080,7 @@ expiryDate: new Date(
             <div className="flex items-center gap-3">
               <Button
                 onClick={() => previewUrl && handleForceDownload(previewUrl)}
-                className="bg-watney text-white hover:bg-watney/90 shadow-sm"
+                className="bg-medicareLink text-white hover:bg-medicareLink/90 shadow-sm"
                 size="sm"
               >
                 <Download className="mr-2 h-4 w-4" /> Download

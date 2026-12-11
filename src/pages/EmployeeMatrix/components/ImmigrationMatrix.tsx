@@ -341,7 +341,7 @@ export const ImmigrationMatrix = ({ moduleSelect }: ModuleComponentProps) => {
         </p>
         <Button
           onClick={() => previewUrl && handleForceDownload(previewUrl)}
-          className="bg-watney text-white hover:bg-watney/90"
+          className="bg-medicareLink text-white hover:bg-medicareLink/90"
         >
           <Download className="mr-2 h-4 w-4" /> Download to View
         </Button>
@@ -502,7 +502,7 @@ export const ImmigrationMatrix = ({ moduleSelect }: ModuleComponentProps) => {
           <Button
             onClick={fetchMatrix}
             disabled={loading}
-            className="bg-watney hover:bg-watney/90 border-none text-white"
+            className="bg-medicareLink hover:bg-medicareLink/90 border-none text-white"
           >
             <Search className="mr-2 h-4 w-4" />
             {loading ? 'Searching...' : 'Search'}
@@ -523,10 +523,10 @@ export const ImmigrationMatrix = ({ moduleSelect }: ModuleComponentProps) => {
       {/* Results */}
       <div>
         <h2 className="flex items-center gap-2 text-lg font-semibold text-black">
-          <Users className="h-5 w-5 text-watney" />
+          <Users className="h-5 w-5 text-medicareLink" />
           Immigration Records
           {hasSearched && (
-            <Badge className="bg-watney/10 text-watney">
+            <Badge className="bg-medicareLink/10 text-medicareLink">
               {rows.length} employees
             </Badge>
           )}
@@ -535,7 +535,7 @@ export const ImmigrationMatrix = ({ moduleSelect }: ModuleComponentProps) => {
         <div className="mt-3">
           {loading ? (
             <div className="flex justify-center py-12">
-              <BlinkingDots size="large" color="bg-watney" />
+              <BlinkingDots size="large" color="bg-medicareLink" />
             </div>
           ) : !hasSearched ? (
             <div className="flex flex-col items-center justify-center gap-2 py-12 text-black">
@@ -600,7 +600,7 @@ export const ImmigrationMatrix = ({ moduleSelect }: ModuleComponentProps) => {
                         <Button
                           size="icon"
                           variant="ghost"
-                          className="bg-watney hover:bg-watney/90 text-white"
+                          className="bg-medicareLink hover:bg-medicareLink/90 text-white"
                           onClick={(e) => {
                             e.stopPropagation();
                             openHistory(row);
@@ -623,7 +623,7 @@ export const ImmigrationMatrix = ({ moduleSelect }: ModuleComponentProps) => {
         <DialogContent className="max-h-[85vh] max-w-4xl overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Calendar className="h-5 w-5 text-watney" />
+              <Calendar className="h-5 w-5 text-medicareLink" />
               Immigration History
             </DialogTitle>
             <DialogDescription>
@@ -661,7 +661,7 @@ export const ImmigrationMatrix = ({ moduleSelect }: ModuleComponentProps) => {
 
           {historyLoading ? (
             <div className="flex justify-center py-12">
-              <BlinkingDots size="large" color="bg-watney" />
+              <BlinkingDots size="large" color="bg-medicareLink" />
             </div>
           ) : selectedEmployeeData?.logs && selectedEmployeeData.logs.length === 0 ? (
             <p className="py-8 text-center text-black">
@@ -771,7 +771,7 @@ export const ImmigrationMatrix = ({ moduleSelect }: ModuleComponentProps) => {
             <div className="flex items-center gap-3">
               <Button
                 onClick={() => previewUrl && handleForceDownload(previewUrl)}
-                className="bg-watney text-white shadow-sm hover:bg-watney/90"
+                className="bg-medicareLink text-white shadow-sm hover:bg-medicareLink/90"
                 size="sm"
               >
                 <Download className="mr-2 h-4 w-4" /> Download

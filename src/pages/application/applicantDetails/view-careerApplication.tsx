@@ -146,7 +146,7 @@ type Application = {
   licenseNumber?: string
   carOwner?: boolean
   travelAreas?: string
-  solelyForCareSquare?: boolean
+  solelyForMedicareLink?: boolean
   otherEmployers?: string
   professionalBody?: boolean
   professionalBodyDetails?: string
@@ -456,7 +456,7 @@ return (
   <div className="w-full">
     {/* Header */}
     <div className="flex items-center justify-between  py-3">
-      <Button className="bg-watney text-white hover:bg-watney/90" onClick={() => navigate(-1)}>
+      <Button className="bg-medicareLink text-white hover:bg-medicareLink/90" onClick={() => navigate(-1)}>
         <MoveLeft /> Back
       </Button>
       <div className="font-semibold">{applicationJob?.jobId?.jobTitle}</div>
@@ -464,7 +464,7 @@ return (
       <Button className="border border-solid border-black bg-black text-white hover:bg-black/90 hover:text-white" onClick={() => navigate(`edit`)}>
         Edit
       </Button>
-      <Button className="bg-watney text-white hover:bg-watney/90" onClick={() => setRecruitDialogOpen(true)}>
+      <Button className="bg-medicareLink text-white hover:bg-medicareLink/90" onClick={() => setRecruitDialogOpen(true)}>
         Recruit
       </Button>
       <PDFGenerator application={application} applicationJob={applicationJob} />
@@ -570,7 +570,7 @@ return (
           <Button variant="secondary" onClick={() => { setRecruitDialogOpen(false); setDesignationError(""); setSelectedDesignationIds([]) }}>
             Cancel
           </Button>
-          <Button onClick={handleRecruit} disabled={recruiting} className="bg-watney text-white hover:bg-watney/90">
+          <Button onClick={handleRecruit} disabled={recruiting} className="bg-medicareLink text-white hover:bg-medicareLink/90">
             {recruiting ? "Recruiting..." : "Recruit"}
           </Button>
         </DialogFooter>

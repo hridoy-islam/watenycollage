@@ -70,7 +70,7 @@ export function FileUpload({ onFileSelected, value, className }: FileUploadProps
         </div>
       )}
 
-      <Button type="button" variant="outline" onClick={() => fileInputRef.current?.click()}               className="bg-watney text-white hover:bg-watney/90"
+      <Button type="button" variant="outline" onClick={() => fileInputRef.current?.click()}               className="bg-medicareLink text-white hover:bg-medicareLink/90"
 >
         {preview ? "Change Photo" : "Upload Photo"}
       </Button>

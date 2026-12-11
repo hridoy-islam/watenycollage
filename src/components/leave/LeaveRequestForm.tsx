@@ -653,7 +653,7 @@ const LeaveRequestForm: React.FC<LeaveRequestFormProps> = ({
               className={cn(
                 'rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
                 selectionMode === mode.value
-                  ? 'bg-white text-watney shadow-sm'
+                  ? 'bg-white text-medicareLink shadow-sm'
                   : 'text-black hover:bg-white/60'
               )}
             >
@@ -766,7 +766,7 @@ const LeaveRequestForm: React.FC<LeaveRequestFormProps> = ({
                       : state === 'nonworking'
                         ? 'bg-rose-50 text-rose-500'
                         : state === 'selected'
-                          ? 'bg-watney text-white font-semibold'
+                          ? 'bg-medicareLink text-white font-semibold'
                           : 'bg-white text-black ring-1 ring-inset ring-emerald-200 hover:bg-emerald-50';
 
             return (
@@ -805,7 +805,7 @@ const LeaveRequestForm: React.FC<LeaveRequestFormProps> = ({
         <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-slate-100 pt-3">
           {[
             { label: 'Available', className: 'bg-white ring-1 ring-inset ring-emerald-200' },
-            { label: 'Selected', className: 'bg-watney' },
+            { label: 'Selected', className: 'bg-medicareLink' },
             { label: 'Approved', className: 'bg-emerald-600' },
             { label: 'Awaiting approval', className: 'bg-amber-300' },
             ...(workingPattern ? [{ label: 'Non-working', className: 'bg-rose-100' }] : []),
@@ -856,7 +856,7 @@ const LeaveRequestForm: React.FC<LeaveRequestFormProps> = ({
               <button
                 type="button"
                 onClick={clearSelection}
-                className="text-xs font-medium text-watney hover:underline"
+                className="text-xs font-medium text-medicareLink hover:underline"
               >
                 Clear all
               </button>
@@ -869,7 +869,7 @@ const LeaveRequestForm: React.FC<LeaveRequestFormProps> = ({
                     key={dayKey(day.leaveDate)}
                     className="flex items-center gap-3 rounded-lg border border-slate-200 bg-slate-50/60 px-3 py-2"
                   >
-                    <CalendarDays className="h-4 w-4 flex-shrink-0 text-watney" />
+                    <CalendarDays className="h-4 w-4 flex-shrink-0 text-medicareLink" />
                     <span className="flex-1 text-sm font-medium text-black">
                       {moment(day.leaveDate).format('ddd Do MMMM, YYYY')}
                     </span>
@@ -947,7 +947,7 @@ const LeaveRequestForm: React.FC<LeaveRequestFormProps> = ({
                 className={cn(
                   'relative flex flex-col items-center justify-center rounded-xl border-2 border-dashed p-6 transition-all',
                   isUploading
-                    ? 'border-watney bg-watney/5'
+                    ? 'border-medicareLink bg-medicareLink/5'
                     : formErrors.uploadedFiles
                       ? 'border-red-500 bg-red-50'
                       : 'border-slate-300 bg-slate-50 hover:border-slate-400'
@@ -963,8 +963,8 @@ const LeaveRequestForm: React.FC<LeaveRequestFormProps> = ({
                 />
                 {isUploading ? (
                   <div className="flex flex-col items-center gap-2">
-                    <Loader2 className="h-5 w-5 animate-spin text-watney" />
-                    <p className="text-sm font-medium text-watney">Uploading files...</p>
+                    <Loader2 className="h-5 w-5 animate-spin text-medicareLink" />
+                    <p className="text-sm font-medium text-medicareLink">Uploading files...</p>
                   </div>
                 ) : (
                   <div className="pointer-events-none flex flex-col items-center gap-1 text-center">
@@ -988,7 +988,7 @@ const LeaveRequestForm: React.FC<LeaveRequestFormProps> = ({
                       className="flex items-center justify-between rounded-md border border-slate-200 bg-white px-3 py-2 text-sm"
                     >
                       <span className="flex items-center gap-2 overflow-hidden">
-                        <FileText className="h-4 w-4 flex-shrink-0 text-watney" />
+                        <FileText className="h-4 w-4 flex-shrink-0 text-medicareLink" />
                         <span className="truncate font-medium text-black">
                           {fileNameFromUrl(file.url)}
                         </span>
@@ -1012,7 +1012,7 @@ const LeaveRequestForm: React.FC<LeaveRequestFormProps> = ({
           <div className="space-y-2">
             <Button
               onClick={handleSubmitRequest}
-              className="w-full bg-watney text-white hover:bg-watney/90"
+              className="w-full bg-medicareLink text-white hover:bg-medicareLink/90"
               disabled={!canSubmit}
             >
               <CalendarCheck className="mr-2 h-4 w-4" />

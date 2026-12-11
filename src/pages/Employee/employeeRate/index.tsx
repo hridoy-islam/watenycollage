@@ -310,7 +310,7 @@ export default function EmployeeRate() {
   if (loading) {
     return (
       <div className="flex h-64 items-center justify-center">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }
@@ -334,7 +334,7 @@ export default function EmployeeRate() {
               <span className="font-normal">{`${employee.title} ${employee.firstName} ${employee.initial} ${employee.lastName}`}</span>
             </h2>
             <Button
-              className="h-8 bg-watney text-white hover:bg-watney/90"
+              className="h-8 bg-medicareLink text-white hover:bg-medicareLink/90"
               onClick={() => navigate(-1)}
             >
               <MoveLeft />
@@ -458,7 +458,7 @@ export default function EmployeeRate() {
                             <Button
                               size="sm"
                               onClick={() => copyMondayRateToAll(shift._id)}
-                              className="bg-watney text-white hover:bg-watney/90"
+                              className="bg-medicareLink text-white hover:bg-medicareLink/90"
                             >
                               Copy To All
                             </Button>

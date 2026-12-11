@@ -25,12 +25,10 @@ const textClass = "text-base text-gray-700";
 const steps: React.ReactNode[] = [
   // Step 1: Welcome & Introduction
   <div key="step-1" className="space-y-4 text-start">
-    <h2 className={headingClass}>Welcome to Care Square</h2>
+    <h2 className={headingClass}>Welcome to Medicare Link</h2>
     <p className={textClass}>
-      We are part of <strong>Care Square UK</strong>, a trusted home care provider established in 1993 
-      with over 20 branches nationwide. Care Square delivers CQC-registered domiciliary care across 
-      Havering, Romford, Hornchurch, Rainham, and Upminster. We are rated 
-      <strong> Good </strong> by the Care Quality Commission.
+      <strong>Medicare Link</strong> is a home care provider based in Ilford, London, supporting
+      people to live safely and independently in their own homes.
     </p>
     <h3 className={headingClass}>What you’ll discover here:</h3>
     <ul className={`list-disc pl-6 space-y-2 ${textClass}`}>
@@ -73,7 +71,7 @@ const steps: React.ReactNode[] = [
   <div key="step-4" className="space-y-4 text-start">
     <h3 className={headingClass}>🔒 Privacy & Consent</h3>
     <p className={textClass}>
-      Care Square handles your information securely and in line with UK GDPR. 
+      Medicare Link handles your information securely and in line with UK GDPR. 
       Your data will only be used for recruitment, onboarding, and statutory checks 
       such as references, DBS, and right-to-work verification.
     </p>
@@ -158,7 +156,7 @@ export default function CareerGuideline() {
       <Button
         variant="outline"
         onClick={() => setStep(step - 1)}
-        className="w-full sm:w-auto bg-watney px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-xl text-white hover:bg-watney/90"
+        className="w-full sm:w-auto bg-medicareLink px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-xl text-white hover:bg-medicareLink/90"
       >
         Back
       </Button>
@@ -168,7 +166,7 @@ export default function CareerGuideline() {
 
     <Button
       onClick={handleNext}
-      className="w-full sm:w-auto bg-watney px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-xl text-white hover:bg-watney/90"
+      className="w-full sm:w-auto bg-medicareLink px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-xl text-white hover:bg-medicareLink/90"
     >
       {step === steps.length - 1 ? 'Continue Application' : 'Next'}
     </Button>

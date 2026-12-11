@@ -92,13 +92,13 @@ export default function ApplicationListPage() {
         <h1 className="text-2xl font-semibold">All Applications</h1>
         <div className="flex items-center gap-2">
           <Button
-            className="bg-watney text-white hover:bg-watney/90 "
+            className="bg-medicareLink text-white hover:bg-medicareLink/90 "
             onClick={() => navigate('/dashboard')}
           >
             {' '}
             <MoveLeft /> Back
           </Button>
-          {/* <Button className='bg-watney text-white hover:bg-watney/90 '  onClick={handleRoute}>New Application</Button> */}
+          {/* <Button className='bg-medicareLink text-white hover:bg-medicareLink/90 '  onClick={handleRoute}>New Application</Button> */}
         </div>
       </div>
       <div className="rounded-md bg-white p-4 shadow-2xl">
@@ -214,7 +214,7 @@ export default function ApplicationListPage() {
                       Copy
                     </Button> */}
                       <div
-                        className="cursor-pointer rounded-sm  bg-watney px-2 py-[6px] text-white hover:bg-watney/90 hover:text-white"
+                        className="cursor-pointer rounded-sm  bg-medicareLink px-2 py-[6px] text-white hover:bg-medicareLink/90 hover:text-white"
                         onClick={() =>
 navigate(`/dashboard/recruitment/applications/${application._id}`)
                         }

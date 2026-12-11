@@ -113,7 +113,7 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
             {isEditing && (
               <label
                 htmlFor="profile-image"
-                className="absolute bottom-0 right-0 cursor-pointer rounded-full bg-watney p-2 text-white shadow-md transition-colors hover:bg-indigo-700"
+                className="absolute bottom-0 right-0 cursor-pointer rounded-full bg-medicareLink p-2 text-white shadow-md transition-colors hover:bg-indigo-700"
               >
                 <div onClick={() => setUploadOpen(true)}>
                   <Camera size={16} />

@@ -75,7 +75,7 @@ export function NavUser({
                   <TooltipTrigger asChild>
                     <div
                       onClick={handleLogout}
-                      className="flex cursor-pointer items-center rounded-md p-2 hover:bg-watney/20"
+                      className="flex cursor-pointer items-center rounded-md p-2 hover:bg-medicareLink/20"
                     >
                       <div className="flex flex-row items-center justify-center gap-1">
                         <Power className="h-4 w-4" />

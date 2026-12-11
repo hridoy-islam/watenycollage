@@ -92,7 +92,7 @@ function ContentBlock({ label, value, isList = false }: { label: string; value: 
           <ul className="space-y-2 mt-1">
             {value.filter(Boolean).map((item, idx) => (
               <li key={idx} className="flex items-start gap-2.5">
-                <span className="h-1.5 w-1.5 bg-watney mt-2 flex-shrink-0 rounded-none" />
+                <span className="h-1.5 w-1.5 bg-medicareLink mt-2 flex-shrink-0 rounded-none" />
                 <span className="flex-1">{item}</span>
               </li>
             ))}
@@ -113,7 +113,7 @@ function SectionCard({ title, icon: Icon, children, className = '' }: { title: s
     <Card className={`border border-gray-200 shadow-sm hover:shadow-md transition-shadow h-fit rounded-lg ${className}`}>
       <CardHeader className="pb-3 border-b border-gray-200 bg-gray-50/30 rounded-t-lg">
         <CardTitle className="text-base font-semibold text-gray-800 flex items-center gap-2">
-          {Icon && <Icon className="h-4 w-4 text-watney" />}
+          {Icon && <Icon className="h-4 w-4 text-medicareLink" />}
           {title}
         </CardTitle>
       </CardHeader>
@@ -283,12 +283,12 @@ export default function ServiceUserNeedsAssessmentPage() {
             <div>
               <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Needs Assessment Details</h1>
               <div className="flex items-center gap-3 mt-1.5">
-                <span className="font-semibold text-watney py-1 rounded-none">
+                <span className="font-semibold text-medicareLink py-1 rounded-none">
                   {userDisplayName}
                 </span>
               </div>
             </div>
-            <Button className="bg-watney text-white hover:bg-watney/90" onClick={() => navigate(-1)}>
+            <Button className="bg-medicareLink text-white hover:bg-medicareLink/90" onClick={() => navigate(-1)}>
               <MoveLeft className="h-4 w-4 mr-2" />Back
             </Button>
           </div>
@@ -334,14 +334,14 @@ export default function ServiceUserNeedsAssessmentPage() {
           <div>
             <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Needs Assessment Details</h1>
             <div className="flex items-center gap-3 mt-1.5">
-              <span className="font-semibold text-watney py-1 rounded-none">
+              <span className="font-semibold text-medicareLink py-1 rounded-none">
                 {data?.myName || userDisplayName}
               </span>
             </div>
           </div>
           <div className='flex gap-2'>
 
-          <Button className="bg-watney text-white hover:bg-watney/90" onClick={() => navigate(-1)}>
+          <Button className="bg-medicareLink text-white hover:bg-medicareLink/90" onClick={() => navigate(-1)}>
             <MoveLeft className="h-4 w-4 mr-2" />Back
           </Button>
           <Button  className="border border-solid border-black bg-black text-white hover:bg-black/90 hover:text-white" onClick={() => navigate(`/dashboard/people-planner/serviceuser-assessment/${userData?.serviceuserAssessmentId}/edit`)}>
@@ -361,7 +361,7 @@ export default function ServiceUserNeedsAssessmentPage() {
                 <TabsTrigger
                   key={tab.value}
                   value={tab.value}
-                  className="w-full justify-start gap-3 px-4 py-3.5 text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-50 data-[state=active]:bg-watney data-[state=active]:text-white data-[state=active]:shadow-md transition-all border-l-4 border-transparent data-[state=active]:border-watney/80 text-left"
+                  className="w-full justify-start gap-3 px-4 py-3.5 text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-50 data-[state=active]:bg-medicareLink data-[state=active]:text-white data-[state=active]:shadow-md transition-all border-l-4 border-transparent data-[state=active]:border-medicareLink/80 text-left"
                 >
                   <tab.icon className="h-4 w-4 flex-shrink-0" />
                   {tab.label}

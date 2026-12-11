@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
-import watney from '@/assets/imges/home/watney.jpg';
+import medicareLink from '@/assets/imges/home/medicareLink.jpg';
 import logo from '@/assets/imges/home/logo.png';
 import { Card } from '@/components/ui/card';
 
@@ -25,7 +25,7 @@ export default function SignInPage() {
       <div className="flex h-full items-center p-4 lg:p-8 bg-gray-100 shadow-md">
         <Card className="mx-auto rounded-sm p-4 border border-gray-200 flex w-full flex-col justify-center space-y-4 sm:w-[350px]">
           <div className="flex flex-row space-y-2 text-center items-center gap-4">
-            <img src={logo} alt="logo" className='w-24 scale-120' />
+            <img src={logo} alt="logo" className='w-32 scale-125' />
             <div className='border h-12'></div>
           <h1 className='font-semibold text-2xl'>Login</h1>
           </div>

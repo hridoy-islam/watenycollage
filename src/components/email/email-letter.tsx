@@ -9,7 +9,7 @@ export function EmailLetter({ body }: { body: string }) {
 
   return (
     <div className="mx-auto w-full max-w-[794px] bg-white p-8 text-black shadow-sm">
-      <img src="/logo.png" alt="Logo" className="ml-5 h-[50px] w-[50px] object-contain" />
+      <img src="/logo.png" alt="Logo" className="ml-5 h-[46px] w-[150px] object-contain" />
       <div className="m-2.5 p-2.5 text-[15px] leading-relaxed">
         {lines.map((segments, i) => (
           <div key={i} className="mb-1.5 min-h-[1.5em] text-justify">

@@ -64,7 +64,7 @@ export default function CreateRiskAssessmentPage() {
             <Button
               onClick={handleCreateCustomAssessment}
               disabled={!customAssessmentName.trim()}
-              className="bg-watney text-white hover:bg-watney/90"
+              className="bg-medicareLink text-white hover:bg-medicareLink/90"
             >
               Create Custom Assessment
             </Button>

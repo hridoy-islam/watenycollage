@@ -228,19 +228,19 @@ export function PaymentStep({
                 type="button"
                 variant="outline"
                 onClick={handleBack}
-                className=" text-lg  bg-watney text-white hover:bg-watney/90"
+                className=" text-lg  bg-medicareLink text-white hover:bg-medicareLink/90"
               >
                 Back
               </Button>
               <Button
                 onClick={() => saveAndLogout()}
-                className="bg-watney  text-white hover:bg-watney/90"
+                className="bg-medicareLink  text-white hover:bg-medicareLink/90"
               >
                 Save And Exit
               </Button>
               <Button
                 type="submit"
-                className=" text-lg  bg-watney text-white hover:bg-watney/90"
+                className=" text-lg  bg-medicareLink text-white hover:bg-medicareLink/90"
               >
                 Save And Next
               </Button>

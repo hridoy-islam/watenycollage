@@ -70,7 +70,7 @@ export default function ForgotPassword() {
               <div className="mb-2 flex flex-col space-y-2 text-left">
                 <div className="flex flex-row items-center gap-4 space-y-2 text-center">
                   <Link to="/">
-                    <img src={logo} alt="logo" className="w-24 scale-120" />
+                    <img src={logo} alt="logo" className="w-32 scale-125" />
                   </Link>
                   <div className="h-12 border"></div>
                   <h1 className="text-2xl font-semibold tracking-tight">
@@ -109,7 +109,7 @@ export default function ForgotPassword() {
 
                     <Button
                       disabled={loading}
-                      className="ml-auto flex w-full items-center justify-center gap-2 bg-watney text-white hover:bg-watney"
+                      className="ml-auto flex w-full items-center justify-center gap-2 bg-medicareLink text-white hover:bg-medicareLink"
                       type="submit"
                     >
                       {loading ? (

@@ -469,7 +469,7 @@ export function EmploymentStep({
                           control={form.control}
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-watney">
+                              <FormLabel className="text-medicareLink">
                                 Employer Name <span className="text-red-500">*</span>
                               </FormLabel>
                               <FormControl>
@@ -493,7 +493,7 @@ export function EmploymentStep({
                           control={form.control}
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-watney">
+                              <FormLabel className="text-medicareLink">
                                 Job Position <span className="text-red-500">*</span>
                               </FormLabel>
                               <FormControl>
@@ -519,7 +519,7 @@ export function EmploymentStep({
                             const selectedDate = field.value ? new Date(field.value) : null;
                             return (
                               <FormItem>
-                                <FormLabel className="text-watney">
+                                <FormLabel className="text-medicareLink">
                                   Start Date (DD-MM-YYYY) <span className="text-red-500">*</span>
                                 </FormLabel>
                                 <FormControl>
@@ -545,7 +545,7 @@ export function EmploymentStep({
                           control={form.control}
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-watney">
+                              <FormLabel className="text-medicareLink">
                                 Employment Type <span className="text-red-500">*</span>
                               </FormLabel>
                               <FormControl>
@@ -580,7 +580,7 @@ export function EmploymentStep({
                           control={form.control}
                           render={({ field }) => (
                             <FormItem className="sm:col-span-2 lg:col-span-3">
-                              <FormLabel className="text-watney">
+                              <FormLabel className="text-medicareLink">
                                 Main Responsibilities <span className="text-red-500">*</span>
                               </FormLabel>
                               <FormControl>
@@ -654,7 +654,7 @@ export function EmploymentStep({
                               control={form.control}
                               render={({ field }) => (
                                 <FormItem>
-                                  <FormLabel className="text-watney">
+                                  <FormLabel className="text-medicareLink">
                                     Employer Name <span className="text-red-500">*</span>
                                   </FormLabel>
                                   <FormControl>
@@ -678,7 +678,7 @@ export function EmploymentStep({
                               control={form.control}
                               render={({ field }) => (
                                 <FormItem>
-                                  <FormLabel className="text-watney">
+                                  <FormLabel className="text-medicareLink">
                                     Job Position <span className="text-red-500">*</span>
                                   </FormLabel>
                                   <FormControl>
@@ -704,7 +704,7 @@ export function EmploymentStep({
                                 const selectedDate = field.value ? new Date(field.value) : null;
                                 return (
                                   <FormItem>
-                                    <FormLabel className="text-watney">
+                                    <FormLabel className="text-medicareLink">
                                       Start Date (DD-MM-YYYY) <span className="text-red-500">*</span>
                                     </FormLabel>
                                     <FormControl>
@@ -733,7 +733,7 @@ Select the date you started this position (e.g. 01-11-2000)
                                 const selectedDate = field.value ? new Date(field.value) : null;
                                 return (
                                   <FormItem>
-                                    <FormLabel className="text-watney">
+                                    <FormLabel className="text-medicareLink">
                                       End Date (DD-MM-YYYY) <span className="text-red-500">*</span>
                                     </FormLabel>
                                     <FormControl>
@@ -760,7 +760,7 @@ Select the date you started this position (e.g. 01-11-2000)
                               control={form.control}
                               render={({ field }) => (
                                 <FormItem>
-                                  <FormLabel className="text-watney">
+                                  <FormLabel className="text-medicareLink">
                                     Reason for Leaving <span className="text-red-500">*</span>
                                   </FormLabel>
                                   <FormControl>
@@ -784,7 +784,7 @@ Select the date you started this position (e.g. 01-11-2000)
                               control={form.control}
                               render={({ field }) => (
                                 <FormItem className="sm:col-span-2 lg:col-span-3">
-                                  <FormLabel className="text-watney">
+                                  <FormLabel className="text-medicareLink">
                                     Main Responsibilities <span className="text-red-500">*</span>
                                   </FormLabel>
                                   <FormControl>
@@ -808,7 +808,7 @@ Select the date you started this position (e.g. 01-11-2000)
                               control={form.control}
                               render={({ field }) => (
                                 <FormItem className="max-w-md">
-                                  <FormLabel className="text-watney">
+                                  <FormLabel className="text-medicareLink">
                                     Any gaps of more than 1 month after this role?{' '}
                                     <span className="text-red-500">*</span>
                                   </FormLabel>
@@ -843,7 +843,7 @@ Select the date you started this position (e.g. 01-11-2000)
                                 control={form.control}
                                 render={({ field }) => (
                                   <FormItem className="sm:col-span-2 lg:col-span-3">
-                                    <FormLabel className="text-watney">
+                                    <FormLabel className="text-medicareLink">
                                       Please explain the reason <span className="text-red-500">*</span>
                                     </FormLabel>
                                     <FormControl>
@@ -891,7 +891,7 @@ Select the date you started this position (e.g. 01-11-2000)
                             employmentGapsExplanation: '',
                           })
                         }
-                        className=" bg-watney text-lg text-white hover:bg-watney/90"
+                        className=" bg-medicareLink text-lg text-white hover:bg-medicareLink/90"
                       >
                         Add More Experience
                       </Button>
@@ -903,7 +903,7 @@ Select the date you started this position (e.g. 01-11-2000)
                     <Button
                       type="button"
                       variant="outline"
-                      className=" bg-watney text-lg text-white hover:bg-watney/90"
+                      className=" bg-medicareLink text-lg text-white hover:bg-medicareLink/90"
                       onClick={() => {
                         if (showFullForm) {
                           setShowFullForm(false);
@@ -916,13 +916,13 @@ Select the date you started this position (e.g. 01-11-2000)
                     </Button>
                     <Button
                       onClick={() => saveAndLogout()}
-                      className="bg-watney  text-white hover:bg-watney/90"
+                      className="bg-medicareLink  text-white hover:bg-medicareLink/90"
                     >
                       Save And Exit
                     </Button>
                     <Button
                       type="submit"
-                      className=" bg-watney text-lg text-white hover:bg-watney/90"
+                      className=" bg-medicareLink text-lg text-white hover:bg-medicareLink/90"
                     >
                       Save And Next
                     </Button>

@@ -73,7 +73,7 @@ const ContractTypeTemplatePage = () => {
         await axiosInstance.patch(`/contract-type/${editingContract?._id}`, data);
         toast({
           title: 'Contract Type updated successfully',
-          className: 'bg-watney border-none text-white'
+          className: 'bg-medicareLink border-none text-white'
         });
         fetchData(currentPage, entriesPerPage);
         setEditingContract(null);
@@ -81,7 +81,7 @@ const ContractTypeTemplatePage = () => {
         await axiosInstance.post('/contract-type', data);
         toast({
           title: 'Contract Type created successfully',
-          className: 'bg-watney border-none text-white'
+          className: 'bg-medicareLink border-none text-white'
         });
         fetchData(currentPage, entriesPerPage);
       }
@@ -106,7 +106,7 @@ const ContractTypeTemplatePage = () => {
       await axiosInstance.delete(`/contract-type/${deletingContract._id}`);
       toast({
         title: 'Contract Type deleted successfully',
-        className: 'bg-watney border-none text-white'
+        className: 'bg-medicareLink border-none text-white'
       });
       fetchData(currentPage, entriesPerPage);
     } catch (error) {
@@ -156,7 +156,7 @@ const ContractTypeTemplatePage = () => {
             <Button
               onClick={handleSearch}
               size="sm"
-              className="min-w-[100px] border-none bg-watney text-white hover:bg-watney/90"
+              className="min-w-[100px] border-none bg-medicareLink text-white hover:bg-medicareLink/90"
             >
               Search
             </Button>
@@ -165,7 +165,7 @@ const ContractTypeTemplatePage = () => {
         <div className='flex gap-4'>
          
           <Button
-            className="bg-watney text-white hover:bg-watney/90"
+            className="bg-medicareLink text-white hover:bg-medicareLink/90"
             onClick={() => setDialogOpen(true)}
             size={'sm'}
           >
@@ -178,7 +178,7 @@ const ContractTypeTemplatePage = () => {
       <div className="rounded-md bg-white p-4 shadow-2xl">
         {initialLoading ? (
           <div className="flex justify-center py-6">
-            <BlinkingDots size="large" color="bg-watney" />
+            <BlinkingDots size="large" color="bg-medicareLink" />
           </div>
         ) : contracts.length === 0 ? (
           <div className="flex justify-center py-6 text-gray-500">

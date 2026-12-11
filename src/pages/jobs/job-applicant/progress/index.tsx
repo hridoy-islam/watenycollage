@@ -127,7 +127,7 @@ export default function ProgressPage() {
   return (
     <div className="w-full">
       <div className="flex items-center justify-between px-4 py-3">
-        <Button className="bg-watney text-white hover:bg-watney/90" onClick={() => navigate(-1)}>
+        <Button className="bg-medicareLink text-white hover:bg-medicareLink/90" onClick={() => navigate(-1)}>
           <MoveLeft /> Back
         </Button>
         <div className="font-semibold">{application?.name}</div>
@@ -145,7 +145,7 @@ export default function ProgressPage() {
                     onClick={() => setActiveTab(tab.id)}
                     className={`w-full flex items-center gap-3 px-4 py-3 text-left transition-all hover:bg-gray-50 ${
                       activeTab === tab.id
-                        ? 'bg-watney text-white hover:bg-watney/90'
+                        ? 'bg-medicareLink text-white hover:bg-medicareLink/90'
                         : 'text-gray-700'
                     }`}
                   >

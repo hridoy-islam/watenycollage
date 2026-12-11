@@ -210,7 +210,7 @@ function InductionTab() {
         </p>
         <Button
           onClick={() => handleForceDownload(previewUrl)}
-          className="bg-watney text-white hover:bg-watney/90"
+          className="bg-medicareLink text-white hover:bg-medicareLink/90"
         >
           <Download className="mr-2 h-4 w-4" /> Download to View
         </Button>
@@ -348,7 +348,7 @@ function InductionTab() {
         </h3>
         <Button
           onClick={handleOpenCreate}
-          className="bg-watney text-white shadow-sm hover:bg-watney/90"
+          className="bg-medicareLink text-white shadow-sm hover:bg-medicareLink/90"
         >
           <Plus className="mr-2 h-4 w-4" /> Upload Document
         </Button>
@@ -358,7 +358,7 @@ function InductionTab() {
       <div className="overflow-hidden">
         {isLoading ? (
           <div className="flex h-40 items-center justify-center">
-            <BlinkingDots size="large" color="bg-watney" />
+            <BlinkingDots size="large" color="bg-medicareLink" />
           </div>
         ) : documents.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-12 text-center">
@@ -543,7 +543,7 @@ function InductionTab() {
                       <Upload className="h-5 w-5 text-black" />
                     </div>
                     <div className="text-sm text-black">
-                      <span className="font-semibold text-watney">
+                      <span className="font-semibold text-medicareLink">
                         Click to upload
                       </span>{' '}
                       multiple files
@@ -620,7 +620,7 @@ function InductionTab() {
               </Button>
               <Button
                 type="submit"
-                className="bg-watney text-white hover:bg-watney/90"
+                className="bg-medicareLink text-white hover:bg-medicareLink/90"
                 disabled={
                   isSubmitting ||
                   isUploading ||
@@ -655,7 +655,7 @@ function InductionTab() {
             <div className="flex items-center gap-3">
               <Button
                 onClick={() => previewUrl && handleForceDownload(previewUrl)}
-                className="bg-watney text-white shadow-sm hover:bg-watney/90"
+                className="bg-medicareLink text-white shadow-sm hover:bg-medicareLink/90"
                 size="sm"
               >
                 <Download className="mr-2 h-4 w-4" /> Download

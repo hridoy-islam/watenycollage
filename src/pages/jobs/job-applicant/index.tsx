@@ -92,7 +92,7 @@ export default function CareerApplicationsPage() {
       <div className="flex items-center justify-between">
         <h2 className="text-xl font-bold">{jobTitle}</h2>
         <Button
-          className="bg-watney text-white hover:bg-watney/90"
+          className="bg-medicareLink text-white hover:bg-medicareLink/90"
           onClick={() => navigate('/dashboard/recruitment/jobs')}
         >
           <MoveLeft className="mr-2 h-4 w-4" />
@@ -104,7 +104,7 @@ export default function CareerApplicationsPage() {
       <div className="rounded-md bg-white p-4 shadow-2xl">
         {loading ? (
           <div className="flex justify-center py-6">
-            <BlinkingDots size="large" color="bg-watney" />
+            <BlinkingDots size="large" color="bg-medicareLink" />
           </div>
         ) : allApplications.length === 0 ? (
           <div className="flex justify-center py-6 text-gray-500">
@@ -161,7 +161,7 @@ export default function CareerApplicationsPage() {
                     <Button
                       variant="outline"
                       size="sm"
-                      className="gap-2 bg-watney hover:bg-watney hover:text-white"
+                      className="gap-2 bg-medicareLink hover:bg-medicareLink hover:text-white"
                       onClick={() =>
                         navigate(
                           `/dashboard/recruitment/career-application/${app._id}/${app.applicantId?._id}/progress`
@@ -175,7 +175,7 @@ export default function CareerApplicationsPage() {
                   <TableCell className="text-center">
                     <Button
                               variant="ghost"
-                              className="border-none bg-watney text-white hover:bg-watney/90"
+                              className="border-none bg-medicareLink text-white hover:bg-medicareLink/90"
                               size="sm"
                               onClick={() =>
                                 navigate(
@@ -194,7 +194,7 @@ export default function CareerApplicationsPage() {
                     <Button
                       variant="outline"
                       size="sm"
-                      className="gap-2 bg-watney hover:bg-watney hover:text-white"
+                      className="gap-2 bg-medicareLink hover:bg-medicareLink hover:text-white"
                       onClick={() =>
                         navigate(
                           `/dashboard/recruitment/career-application/${app?._id}/logs/${app.applicantId?._id}`

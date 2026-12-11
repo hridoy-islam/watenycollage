@@ -225,7 +225,7 @@ export function ScheduleForm({
 
       // Static options
       setBranchOptions([
-        { value: 'Care Square', label: 'Care Square' }
+        { value: 'Medicare Link', label: 'Medicare Link' }
       ]);
       setAreaOptions([{ value: 'care', label: 'Care' }]);
     } catch (error: any) {
@@ -1195,7 +1195,7 @@ export function ScheduleForm({
               <Button
                 type="button"
                 onClick={handleNext}
-                className="flex items-center gap-2 bg-watney text-white hover:bg-watney/90"
+                className="flex items-center gap-2 bg-medicareLink text-white hover:bg-medicareLink/90"
               >
                 Next
                 <ChevronRight size={18} />
@@ -1205,7 +1205,7 @@ export function ScheduleForm({
                 type="button"
                 onClick={form.handleSubmit(onSubmit)}
                 disabled={loading}
-                className="flex items-center gap-2 bg-watney text-white hover:bg-watney/90"
+                className="flex items-center gap-2 bg-medicareLink text-white hover:bg-medicareLink/90"
               >
                 {loading ? (
                   <>

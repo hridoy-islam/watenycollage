@@ -65,7 +65,7 @@ const passwordSchema = z
 
 const SectionHeader = ({ icon: Icon, title }: { icon: any; title: string }) => (
   <div className="flex items-center gap-2 border-b border-gray-200 bg-gray-50/80 px-4 py-3">
-    <Icon className="h-4 w-4 text-watney" />
+    <Icon className="h-4 w-4 text-medicareLink" />
     <h3 className="text-sm font-bold uppercase tracking-wide text-black">
       {title}
     </h3>
@@ -237,7 +237,7 @@ const PersonalInfoTab: React.FC<PersonalInfoTabProps> = ({
 
           <button
             onClick={() => setIsDialogOpen(true)}
-            className="absolute bottom-0 right-0 rounded-full bg-watney p-2 text-white shadow-lg transition-transform hover:scale-110 hover:bg-watney/90"
+            className="absolute bottom-0 right-0 rounded-full bg-medicareLink p-2 text-white shadow-lg transition-transform hover:scale-110 hover:bg-medicareLink/90"
           >
             <Camera className="h-4 w-4" />
           </button>
@@ -602,8 +602,8 @@ const PersonalInfoTab: React.FC<PersonalInfoTabProps> = ({
             <div
               className={`flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed p-6 transition-colors ${
                 isUploading
-                  ? 'cursor-wait border-watney bg-watney/5'
-                  : 'border-gray-300 hover:border-watney hover:bg-gray-50'
+                  ? 'cursor-wait border-medicareLink bg-medicareLink/5'
+                  : 'border-gray-300 hover:border-medicareLink hover:bg-gray-50'
               }`}
               onClick={() => !isUploading && fileInputRef.current?.click()}
             >
@@ -619,8 +619,8 @@ const PersonalInfoTab: React.FC<PersonalInfoTabProps> = ({
               <div className="flex flex-col items-center text-center">
                 {isUploading ? (
                   <>
-                    <Loader2 className="mb-2 h-10 w-10 animate-spin text-watney" />
-                    <p className="text-sm font-medium text-watney">
+                    <Loader2 className="mb-2 h-10 w-10 animate-spin text-medicareLink" />
+                    <p className="text-sm font-medium text-medicareLink">
                       Uploading...
                     </p>
                   </>

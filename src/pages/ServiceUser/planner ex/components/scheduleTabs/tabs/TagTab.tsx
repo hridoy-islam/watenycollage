@@ -158,7 +158,7 @@ const TagTab: React.FC<TagTabProps> = ({
       <div className="flex justify-end">
         <Button
           onClick={addNewTag}
-          className=" bg-watney text-white hover:bg-watney/90"
+          className=" bg-medicareLink text-white hover:bg-medicareLink/90"
         >
           Add Tag
         </Button>

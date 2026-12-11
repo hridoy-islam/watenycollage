@@ -16,7 +16,6 @@ import { useToast } from '@/components/ui/use-toast';
 import { BlinkingDots } from '@/components/shared/blinking-dots';
 import { Input } from '@/components/ui/input';
 import { DataTablePagination } from '@/components/shared/data-table-pagination';
-import { JobDialog } from './components/job-dialog';
 import moment from 'moment';
 import { useNavigate } from 'react-router-dom';
 import { DATE_FORMAT } from '@/lib/date-utils';
@@ -24,8 +23,6 @@ import { DATE_FORMAT } from '@/lib/date-utils';
 export default function JobPage() {
   const [jobs, setJobs] = useState<any>([]);
   const [initialLoading, setInitialLoading] = useState(true);
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [editingjob, setEditingjob] = useState<any>();
   const { toast } = useToast();
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -52,43 +49,6 @@ export default function JobPage() {
     }
   };
 
-  const handleSubmit = async (data) => {
-    try {
-      let response;
-      if (editingjob) {
-        response = await axiosInstance.patch(`/jobs/${editingjob?._id}`, data);
-      } else {
-        response = await axiosInstance.post(`/jobs`, data);
-      }
-
-      if (response.data && response.data.success === true) {
-        toast({
-          title: response.data.message || 'Record Updated successfully',
-          className: 'bg-watney border-none text-white'
-        });
-      } else if (response.data && response.data.success === false) {
-        toast({
-          title: response.data.message || 'Operation failed',
-          className: 'bg-red-500 border-none text-white'
-        });
-      } else {
-        toast({
-          title: 'Unexpected response. Please try again.',
-          className: 'bg-red-500 border-none text-white'
-        });
-      }
-      // Refresh data
-      fetchData(currentPage, entriesPerPage);
-      setEditingjob(undefined); // Reset editing state
-    } catch (error) {
-      // Display an error toast if the request fails
-      toast({
-        title: 'An error occurred. Please try again.',
-        className: 'bg-red-500 border-none text-white'
-      });
-    }
-  };
-
   const handleSearch = () => {
     fetchData(currentPage, entriesPerPage, searchTerm);
   };
@@ -99,7 +59,7 @@ export default function JobPage() {
       await axiosInstance.patch(`/jobs/${id}`, { status: updatedStatus });
       toast({
         title: 'Record updated successfully',
-        className: 'bg-watney border-none text-white'
+        className: 'bg-medicareLink border-none text-white'
       });
       fetchData(currentPage, entriesPerPage);
     } catch (error) {
@@ -107,10 +67,6 @@ export default function JobPage() {
     }
   };
 
-  const handleEdit = (job) => {
-    setEditingjob(job);
-    setDialogOpen(true);
-  };
 
   useEffect(() => {
     fetchData(currentPage, entriesPerPage); // Refresh data
@@ -126,7 +82,7 @@ export default function JobPage() {
       () => {
         toast({
           title: 'URL copied to clipboard',
-          className: 'bg-watney border-none text-white'
+          className: 'bg-medicareLink border-none text-white'
         });
       },
       (err) => {
@@ -154,7 +110,7 @@ export default function JobPage() {
             />
             <Button
               onClick={handleSearch}
-              className="min-w-[100px] border-none bg-watney text-white hover:bg-watney/90"
+              className="min-w-[100px] border-none bg-medicareLink text-white hover:bg-medicareLink/90"
             >
               Search
             </Button>
@@ -162,15 +118,15 @@ export default function JobPage() {
         </div>
         <div className="flex flex-row items-center gap-4">
           <Button
-            className="border-none bg-watney text-white hover:bg-watney/90"
+            className="border-none bg-medicareLink text-white hover:bg-medicareLink/90"
             onClick={() => navigate(-1)}
           >
             <MoveLeft className="mr-2 h-4 w-4" />
             Back
           </Button>
           <Button
-            className="border-none bg-watney text-white hover:bg-watney/90"
-            onClick={() => setDialogOpen(true)}
+            className="border-none bg-medicareLink text-white hover:bg-medicareLink/90"
+            onClick={() => navigate('/dashboard/recruitment/jobs/add')}
           >
             <Plus className="mr-2 h-4 w-4" />
             New job
@@ -181,10 +137,10 @@ export default function JobPage() {
       <div className="rounded-md bg-white p-4 shadow-2xl">
         {initialLoading ? (
           <div className="flex justify-center py-6">
-            <BlinkingDots size="large" color="bg-watney" />
+            <BlinkingDots size="large" color="bg-medicareLink" />
           </div>
         ) : jobs.length === 0 ? (
-          <div className="flex justify-center py-6 text-gray-500">
+          <div className="flex justify-center py-6 text-black">
             No records found.
           </div>
         ) : (
@@ -245,7 +201,7 @@ export default function JobPage() {
                   <TableCell>
                     <Button
                       variant="ghost"
-                      className="w-[100px] border-none bg-watney text-white hover:bg-watney/90"
+                      className="w-[100px] border-none bg-medicareLink text-white hover:bg-medicareLink/90"
                       size="icon"
                       onClick={() => navigate(`/dashboard/recruitment/jobs/${job._id}`)}
                     >
@@ -274,7 +230,7 @@ export default function JobPage() {
                   <TableCell className="flex flex-row items-center justify-center gap-4 text-center">
                     <Button
                       variant="ghost"
-                      className="border-none bg-watney text-white hover:bg-watney/90"
+                      className="border-none bg-medicareLink text-white hover:bg-medicareLink/90"
                       size="icon"
                       onClick={() => handleApply(job._id)}
                     >
@@ -284,7 +240,9 @@ export default function JobPage() {
                       variant="ghost"
                       className="border border-solid border-black bg-black text-white hover:bg-black/90 hover:text-white"
                       size="icon"
-                      onClick={() => handleEdit(job)}
+                      onClick={() =>
+                        navigate(`/dashboard/recruitment/jobs/edit/${job._id}`)
+                      }
                     >
                       <Pen className="h-4 w-4" />
                     </Button>
@@ -308,15 +266,6 @@ export default function JobPage() {
 )}
 
       </div>
-      <JobDialog
-        open={dialogOpen}
-        onOpenChange={(open) => {
-          setDialogOpen(open);
-          if (!open) setEditingjob(undefined);
-        }}
-        onSubmit={handleSubmit}
-        initialData={editingjob}
-      />
     </div>
   );
 }

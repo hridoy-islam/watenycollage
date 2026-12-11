@@ -98,7 +98,7 @@ const EmploymentData = ({
       <div className="space-y-8">
         {/* Currently Employed */}
         <div>
-          <label className="mb-2 block text-sm font-medium text-gray-700">
+          <label className="mb-2 block text-sm font-medium text-black">
             Currently employed?
           </label>
           {isEditing ? (
@@ -146,7 +146,7 @@ const EmploymentData = ({
             <div className="rounded-lg border border-gray-200 bg-gray-50 p-4">
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">Employer Name</label>
+                  <label className="block text-sm font-medium text-black">Employer Name</label>
                   {isEditing ? (
                     <Input
                       value={localData.currentEmployment?.employer || ''}
@@ -159,7 +159,7 @@ const EmploymentData = ({
                   )}
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">Employer Address</label>
+                  <label className="block text-sm font-medium text-black">Employer Address</label>
                   {isEditing ? (
                     <Input
                       value={localData.currentEmployment?.employerAddress || ''}
@@ -172,7 +172,7 @@ const EmploymentData = ({
                   )}
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">Job Title</label>
+                  <label className="block text-sm font-medium text-black">Job Title</label>
                   {isEditing ? (
                     <Input
                       value={localData.currentEmployment?.jobTitle || ''}
@@ -185,7 +185,7 @@ const EmploymentData = ({
                   )}
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">Start Date</label>
+                  <label className="block text-sm font-medium text-black">Start Date</label>
                   {isEditing ? (
                     <CustomDatePicker
                       selected={localData.currentEmployment?.startDate ? new Date(localData.currentEmployment.startDate) : null}
@@ -201,7 +201,7 @@ const EmploymentData = ({
                   )}
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">Employment Type</label>
+                  <label className="block text-sm font-medium text-black">Employment Type</label>
                   {isEditing ? (
                     <Select
                       options={employmentOptions}
@@ -242,7 +242,7 @@ const EmploymentData = ({
                   )}
                 </div>
                 <div className="md:col-span-2">
-                  <label className="block text-sm font-medium text-gray-700">Main Responsibilities</label>
+                  <label className="block text-sm font-medium text-black">Main Responsibilities</label>
                   {isEditing ? (
                     <Textarea
                       value={localData.currentEmployment?.responsibilities || ''}
@@ -262,7 +262,7 @@ const EmploymentData = ({
 
         {/* Has Previous Employment */}
         <div>
-          <label className="mb-2 block text-sm font-medium text-gray-700">
+          <label className="mb-2 block text-sm font-medium text-black">
             Previous employment?
           </label>
           {isEditing ? (
@@ -334,7 +334,7 @@ const EmploymentData = ({
 
                     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                       <div>
-                        <label className="block text-sm font-medium text-gray-700">Employer Name</label>
+                        <label className="block text-sm font-medium text-black">Employer Name</label>
                         {isEditing ? (
                           <Input
                             value={job.employer || ''}
@@ -345,7 +345,7 @@ const EmploymentData = ({
                         )}
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-gray-700">Employer Address</label>
+                        <label className="block text-sm font-medium text-black">Employer Address</label>
                         {isEditing ? (
                           <Input
                             value={job.employerAddress || ''}
@@ -356,7 +356,7 @@ const EmploymentData = ({
                         )}
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-gray-700">Job Title</label>
+                        <label className="block text-sm font-medium text-black">Job Title</label>
                         {isEditing ? (
                           <Input
                             value={job.jobTitle || ''}
@@ -367,7 +367,7 @@ const EmploymentData = ({
                         )}
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-gray-700">Start Date</label>
+                        <label className="block text-sm font-medium text-black">Start Date</label>
                         {isEditing ? (
                           <CustomDatePicker
                             selected={job.startDate ? new Date(job.startDate) : null}
@@ -381,7 +381,7 @@ const EmploymentData = ({
                         )}
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-gray-700">End Date</label>
+                        <label className="block text-sm font-medium text-black">End Date</label>
                         {isEditing ? (
                           <CustomDatePicker
                             selected={job.endDate ? new Date(job.endDate) : null}
@@ -395,7 +395,7 @@ const EmploymentData = ({
                         )}
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-gray-700">Reason for Leaving</label>
+                        <label className="block text-sm font-medium text-black">Reason for Leaving</label>
                         {isEditing ? (
                           <Input
                             value={job.reasonForLeaving || ''}
@@ -408,7 +408,7 @@ const EmploymentData = ({
 
                       {/* Employment Gaps - Per Job */}
                       <div>
-                        <label className="block text-sm font-medium text-gray-700">
+                        <label className="block text-sm font-medium text-black">
                           Gaps in employment history?
                         </label>
                         {isEditing ? (
@@ -452,7 +452,7 @@ const EmploymentData = ({
                       {/* Gap Explanation (conditional) */}
                       {job.hasEmploymentGaps === 'yes' && (
                         <div className="md:col-span-2">
-                          <label className="block text-sm font-medium text-gray-700">
+                          <label className="block text-sm font-medium text-black">
                             Explanation for employment gaps
                           </label>
                           {isEditing ? (
@@ -470,7 +470,7 @@ const EmploymentData = ({
                       )}
 
                       <div className="md:col-span-2">
-                        <label className="block text-sm font-medium text-gray-700">Main Responsibilities</label>
+                        <label className="block text-sm font-medium text-black">Main Responsibilities</label>
                         {isEditing ? (
                           <Textarea
                             value={job.responsibilities || ''}

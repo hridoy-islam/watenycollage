@@ -52,7 +52,7 @@ const navigate = useNavigate();
     <div className="space-y-6 ">
       <div className="flex justify-between items-center">
         <h1 className="text-xl font-bold">{data.title}</h1>
-        <Button variant="default" className='bg-watney text-white hover:bg-watney/90 flex gap-2' size="sm" onClick={()=> navigate(-1)}><MoveLeft className='w-4 h-4'/>Back</Button>
+        <Button variant="default" className='bg-medicareLink text-white hover:bg-medicareLink/90 flex gap-2' size="sm" onClick={()=> navigate(-1)}><MoveLeft className='w-4 h-4'/>Back</Button>
       </div>
 
       {data.sections.map((section, idx) => (

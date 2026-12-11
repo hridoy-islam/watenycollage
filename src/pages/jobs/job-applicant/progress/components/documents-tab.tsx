@@ -426,7 +426,7 @@ export function DocumentsTab({ application, userId, onUpdate }: DocumentsTabProp
                           ) : (
                             <Button
                               size="sm"
-                              className="bg-watney text-white hover:bg-watney/90 h-8 px-4 text-xs font-medium rounded"
+                              className="bg-medicareLink text-white hover:bg-medicareLink/90 h-8 px-4 text-xs font-medium rounded"
                               onClick={() => handleOpenDialog(doc.id)}
                             >
                               <Upload className="h-3.5 w-3.5 mr-1" />
@@ -446,7 +446,7 @@ export function DocumentsTab({ application, userId, onUpdate }: DocumentsTabProp
               <h3 className="mt-2 text-sm font-medium text-gray-900">No documents uploaded</h3>
               <p className="mt-1 text-sm text-gray-500">Upload documents to complete the application.</p>
               <Button
-                className="mt-4 bg-watney text-white hover:bg-watney/90"
+                className="mt-4 bg-medicareLink text-white hover:bg-medicareLink/90"
                 onClick={() => handleOpenDialog("cvResume")}
               >
                 <Upload className="h-4 w-4 mr-2" />
@@ -516,7 +516,7 @@ export function DocumentsTab({ application, userId, onUpdate }: DocumentsTabProp
                     ? "border-blue-300 bg-blue-50"
                     : uploadedFileUrl
                       ? "border-green-300 bg-green-50"
-                      : "border-gray-300 bg-gray-50 hover:border-watney hover:bg-watney/5"
+                      : "border-gray-300 bg-gray-50 hover:border-medicareLink hover:bg-medicareLink/5"
                 }`}
               >
                 {isUploading ? (
@@ -575,7 +575,7 @@ export function DocumentsTab({ application, userId, onUpdate }: DocumentsTabProp
             <Button
               onClick={handleSubmitDocument}
               disabled={!uploadedFileUrl || isUploading}
-              className="bg-watney text-white hover:bg-watney/90"
+              className="bg-medicareLink text-white hover:bg-medicareLink/90"
             >
               {isDocumentUploaded(selectedField || "") ? "Update Document" : "Submit Document"}
             </Button>

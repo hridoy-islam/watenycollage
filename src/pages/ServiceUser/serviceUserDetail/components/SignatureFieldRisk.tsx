@@ -44,7 +44,7 @@ export function SignatureField({
         // toast({
         //   title: 'Success!',
         //   description: 'Signature saved',
-        //   className: 'bg-watney border-none text-white'
+        //   className: 'bg-medicareLink border-none text-white'
         // });
       }
     } catch (error: any) {

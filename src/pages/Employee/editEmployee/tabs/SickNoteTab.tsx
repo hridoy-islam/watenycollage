@@ -321,7 +321,7 @@ export default function SickNoteTab() {
         <p className="text-sm text-black mt-2 mb-6">
           This file format cannot be safely previewed in the browser.
         </p>
-        <Button onClick={() => handleForceDownload(previewUrl)} className="bg-watney hover:bg-watney/90 text-white">
+        <Button onClick={() => handleForceDownload(previewUrl)} className="bg-medicareLink hover:bg-medicareLink/90 text-white">
           <Download className="mr-2 h-4 w-4" /> Download to View
         </Button>
       </div>
@@ -342,7 +342,7 @@ export default function SickNoteTab() {
           <DialogTrigger asChild>
             {/* <Button
               onClick={handleOpenCreate}
-              className="bg-watney text-white shadow-sm hover:bg-watney/90"
+              className="bg-medicareLink text-white shadow-sm hover:bg-medicareLink/90"
             >
               <Plus className="mr-2 h-4 w-4" /> Add Sick Note
             </Button> */}
@@ -456,7 +456,7 @@ export default function SickNoteTab() {
                         <Upload className="h-5 w-5 text-black" />
                       </div>
                       <div className="text-sm text-black">
-                        <span className="font-semibold text-watney">
+                        <span className="font-semibold text-medicareLink">
                           Click to select multiple files
                         </span>
                       </div>
@@ -519,7 +519,7 @@ export default function SickNoteTab() {
                 </Button>
                 <Button
                   type="submit"
-                  className="bg-watney text-white hover:bg-watney/90"
+                  className="bg-medicareLink text-white hover:bg-medicareLink/90"
                   disabled={isSubmitting || isUploading}
                 >
                   {isSubmitting ? (
@@ -538,7 +538,7 @@ export default function SickNoteTab() {
       <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
         {isLoading ? (
           <div className="flex h-40 items-center justify-center">
-            <BlinkingDots size="large" color="bg-watney" />
+            <BlinkingDots size="large" color="bg-medicareLink" />
           </div>
         ) : sickNotes.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-12 text-center">
@@ -661,7 +661,7 @@ export default function SickNoteTab() {
             <div className="flex items-center gap-3">
               <Button
                 onClick={() => previewUrl && handleForceDownload(previewUrl)}
-                className="bg-watney text-white hover:bg-watney/90 shadow-sm"
+                className="bg-medicareLink text-white hover:bg-medicareLink/90 shadow-sm"
                 size="sm"
               >
                 <Download className="mr-2 h-4 w-4" /> Download

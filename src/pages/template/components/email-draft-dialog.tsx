@@ -251,7 +251,7 @@ export function EmailDraftDialog({
                 </Button>
                 <Button
                   type="submit"
-                  className="bg-watney text-white hover:bg-watney/90"
+                  className="bg-medicareLink text-white hover:bg-medicareLink/90"
                 >
                   {initialData ? 'Update Template' : 'Save Template'}
                 </Button>

@@ -444,7 +444,7 @@ export default function MissingAttendancePage() {
 
         <div className="flex flex-wrap items-center gap-3">
           <div className="w-64 min-w-[200px]">
-            <label className="mb-1 block text-xs font-semibold text-gray-600">
+            <label className="mb-1 block text-xs font-semibold text-black">
               Employee
             </label>
             <Select
@@ -460,7 +460,7 @@ export default function MissingAttendancePage() {
           </div>
 
           <div className="flex flex-col">
-            <label className="mb-1 block text-xs font-semibold text-gray-600">
+            <label className="mb-1 block text-xs font-semibold text-black">
               Date Range
             </label>
             <div className="flex h-[38px] items-center gap-2 rounded-md border border-gray-300 bg-white px-3 shadow-sm">
@@ -515,7 +515,7 @@ Selecting "Mark as Attendance" will convert the absent record into an approved a
       <div className="flex-1">
         {isLoading ? (
           <div className="flex h-[40vh] items-center justify-center">
-            <BlinkingDots size="large" color="bg-watney" />
+            <BlinkingDots size="large" color="bg-medicareLink" />
           </div>
         ) : rotas.length === 0 ? (
           <div className="flex flex-col items-center rounded-lg border border-gray-300 bg-gray-50 py-12 text-center">
@@ -764,7 +764,7 @@ Selecting "Mark as Attendance" will convert the absent record into an approved a
                                   !isDurationValid ||
                                   !hasChanges
                                 }
-                                className="h-8 bg-watney px-4 text-white hover:bg-watney/90"
+                                className="h-8 bg-medicareLink px-4 text-white hover:bg-medicareLink/90"
                               >
                                 {isSubmittingThis && (
                                   <Loader2 className="mr-1 h-3.5 w-3.5 animate-spin" />
@@ -786,7 +786,7 @@ Selecting "Mark as Attendance" will convert the absent record into an approved a
                                 <AlertDialogTrigger asChild>
                                   <Button
                                     size="sm"
-                                    className="h-8 bg-watney px-4 text-white hover:bg-watney/90"
+                                    className="h-8 bg-medicareLink px-4 text-white hover:bg-medicareLink/90"
                                     disabled={
                                       submittingRotaId !== null ||
                                       editingRotaId === rota._id

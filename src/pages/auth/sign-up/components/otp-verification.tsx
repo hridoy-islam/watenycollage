@@ -175,7 +175,7 @@ const handleOtpSubmit = async (e: React.FormEvent) => {
             {/* Info Text */}
             <div className="w-full space-y-2 text-center">
               <p className="font-medium text-gray-700">
-                Thank you for registering with Care Square.
+                Thank you for registering with Medicare Link.
               </p>
               <p className="text-sm text-gray-600">
                 We've sent a 4-digit verification code to
@@ -217,7 +217,7 @@ const handleOtpSubmit = async (e: React.FormEvent) => {
               <Button
                 type="submit"
                 disabled={otp.some((digit) => digit === '') || isVerifying}
-                className="w-full bg-watney text-white hover:bg-watney/90 sm:w-[25%]"
+                className="w-full bg-medicareLink text-white hover:bg-medicareLink/90 sm:w-[25%]"
               >
                 {isVerifying ? 'Verifying...' : 'Verify OTP'}
               </Button>
@@ -233,7 +233,7 @@ const handleOtpSubmit = async (e: React.FormEvent) => {
                 className={`font-medium transition-opacity duration-200 ${
                   isCooldownActive
                     ? 'cursor-not-allowed opacity-70'
-                    : 'text-watney hover:underline'
+                    : 'text-medicareLink hover:underline'
                 }`}
               >
                 {isCooldownActive

@@ -90,7 +90,7 @@ const AddressDetails: React.FC<AddressProps> = (props) => {
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700">
+              <label className="block text-sm font-medium text-black">
                 Address Line 1
               </label>
               {isEditing ? (
@@ -110,7 +110,7 @@ const AddressDetails: React.FC<AddressProps> = (props) => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700">
+              <label className="block text-sm font-medium text-black">
                 Address Line 2
               </label>
               {isEditing ? (
@@ -130,7 +130,7 @@ const AddressDetails: React.FC<AddressProps> = (props) => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700">
+              <label className="block text-sm font-medium text-black">
                 City
               </label>
               {isEditing ? (
@@ -150,7 +150,7 @@ const AddressDetails: React.FC<AddressProps> = (props) => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700">
+              <label className="block text-sm font-medium text-black">
                 Country
               </label>
               {isEditing ? (
@@ -210,7 +210,7 @@ const AddressDetails: React.FC<AddressProps> = (props) => {
 
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700">
+              <label className="block text-sm font-medium text-black">
                 Post Code
               </label>
               {isEditing ? (

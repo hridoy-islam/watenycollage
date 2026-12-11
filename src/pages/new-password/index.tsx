@@ -23,7 +23,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useDispatch, useSelector } from 'react-redux';
-import watney from '@/assets/imges/home/watney.jpg';
+import medicareLink from '@/assets/imges/home/medicareLink.jpg';
 import logo from '@/assets/imges/home/logo.png';
 
 import { Link } from 'react-router-dom';
@@ -99,7 +99,7 @@ export default function NewPassword() {
               </p>
               <Button
                 onClick={() => router.push('/')}
-                className="w-full hover:bg-watney/90 bg-watney text-white hover:text-white"
+                className="w-full hover:bg-medicareLink/90 bg-medicareLink text-white hover:text-white"
               >
                 Login Now
               </Button>
@@ -113,7 +113,7 @@ export default function NewPassword() {
                   </Link>
 
                   <div className="h-12 border"></div>
-                  <h1 className='font-semibold text-2xl'>Care Square</h1>
+                  <h1 className='font-semibold text-2xl'>Medicare Link</h1>
                 </div> */}
                 <h1 className="text-2xl font-semibold tracking-tight">
                   Enter New Password
@@ -175,7 +175,7 @@ export default function NewPassword() {
 
                     <Button
                       disabled={loading || fieldsDisabled}
-                      className="w-full bg-watney text-white hover:bg-watney/90"
+                      className="w-full bg-medicareLink text-white hover:bg-medicareLink/90"
                       type="submit"
                     >
                       Submit

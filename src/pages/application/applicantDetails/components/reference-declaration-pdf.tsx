@@ -18,7 +18,8 @@ const styles = StyleSheet.create({
   },
   logo: {
     width: 150,
-    height: "auto",
+    height: 46,
+    objectFit: 'contain',
   },
   title: {
     fontSize: 14,
@@ -94,7 +95,7 @@ export const ReferenceDeclarationPdf = ({
 
       <Text style={styles.bodyParagraph}>
         I, <Text style={styles.nameValue}>{name || DOTS}</Text> hereby authorize
-        Care Square to contact the mentioned referees to avail my reference
+        Medicare Link to contact the mentioned referees to avail my reference
         as a part of the recruitment process.
       </Text>
 

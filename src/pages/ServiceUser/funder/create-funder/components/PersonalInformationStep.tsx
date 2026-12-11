@@ -39,7 +39,7 @@ const rateSheetOptions = [
 ];
 
 const branchOptions = [
-  { value: 'everycare-romford', label: 'Care Square' },
+  { value: 'medicarelink-romford', label: 'Medicare Link' },
   { value: 'staff-hours', label: 'Staff Hours' }
 ];
 
@@ -50,7 +50,7 @@ const defaultAreaOptions = [
 
 // Area options by branch
 const branchToAreas: Record<string, { value: string; label: string }[]> = {
-  'everycare-romford': [
+  'medicarelink-romford': [
     { value: 'romford-north', label: 'Romford North' },
     { value: 'romford-south', label: 'Romford South' }
   ],

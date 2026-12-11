@@ -92,7 +92,7 @@ export default function Department() {
       if (response.data && response.data.success === true) {
         toast({
           title: response.data.message || 'Record Updated successfully',
-          className: 'bg-watney border-none text-white'
+          className: 'bg-medicareLink border-none text-white'
         });
       } else {
         toast({
@@ -187,7 +187,7 @@ export default function Department() {
               <Button
                 onClick={handleSearch}
                 size="sm"
-                className="min-w-[100px] border-none bg-watney text-white hover:bg-watney/90"
+                className="min-w-[100px] border-none bg-medicareLink text-white hover:bg-medicareLink/90"
               >
                 Search
               </Button>
@@ -195,7 +195,7 @@ export default function Department() {
           </div>
           {canCreate('hr', 'settings') && (
             <Button
-              className="bg-watney text-white hover:bg-watney/90"
+              className="bg-medicareLink text-white hover:bg-medicareLink/90"
               size={'sm'}
               onClick={() => setDialogOpen(true)}
             >

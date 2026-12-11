@@ -762,7 +762,7 @@ setUserData(serviceUsersRes.data?.data || null);
         {/* Header with Generate Button */}
         <div className="flex flex-col items-start justify-between gap-4 border-b border-slate-200 bg-gradient-to-r from-theme/5 to-transparent p-3 md:flex-row md:items-center">
           <div className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-watney shadow-lg">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-medicareLink shadow-lg">
               <CalendarIcon className="h-6 w-6 text-white" />
             </div>
             <div>
@@ -802,7 +802,7 @@ setUserData(serviceUsersRes.data?.data || null);
             )}
             <Button
               onClick={handleOpenGenerateDialog}
-              className="bg-watney text-white shadow-md hover:bg-watney/90"
+              className="bg-medicareLink text-white shadow-md hover:bg-medicareLink/90"
             >
               <Plus className="mr-2 h-4 w-4" />
               Generate Rota
@@ -851,7 +851,7 @@ className="w-full rounded-xl h-12 border border-gray-300 px-3 py-2 text-sm"
 
               <Button
                 onClick={handleSearch}
-                className="bg-watney text-white shadow-md hover:bg-watney/90"
+                className="bg-medicareLink text-white shadow-md hover:bg-medicareLink/90"
               >
                 Search
               </Button>
@@ -879,7 +879,7 @@ className="w-full rounded-xl h-12 border border-gray-300 px-3 py-2 text-sm"
         <div className="flex-1 p-0">
           {loading ? (
             <div className="flex h-64 flex-col items-center justify-center text-black">
-              <BlinkingDots size="large" color="bg-watney" />
+              <BlinkingDots size="large" color="bg-medicareLink" />
             </div>
           ) : schedules.length === 0 ? (
             <div className="flex h-64 flex-col items-center justify-center text-black">
@@ -1136,7 +1136,7 @@ className="w-full rounded-xl h-12 border border-gray-300 px-3 py-2 text-sm"
                                   size="sm"
                                   onClick={handleSaveReconcile}
                                   disabled={isSaveDisabled}
-                                  className="bg-watney text-white hover:bg-watney/90 disabled:cursor-not-allowed disabled:opacity-50"
+                                  className="bg-medicareLink text-white hover:bg-medicareLink/90 disabled:cursor-not-allowed disabled:opacity-50"
                                   title={
                                     !validation.isValid
                                       ? validation.errors.join(', ')
@@ -1278,7 +1278,7 @@ className="w-full rounded-xl h-12 border border-gray-300 px-3 py-2 text-sm"
                                     {/* Menu Items */}
                                     <div className="absolute right-0 top-full z-50 mt-1 min-w-[200px] overflow-hidden rounded-md border border-slate-200 bg-white shadow-lg">
                                       <div
-                                        className="flex cursor-pointer items-center gap-2 px-4 py-2 text-sm text-black hover:bg-watney hover:text-white"
+                                        className="flex cursor-pointer items-center gap-2 px-4 py-2 text-sm text-black hover:bg-medicareLink hover:text-white"
                                         onClick={() =>
                                           handleOpenAssignCarerDialog(schedule)
                                         }
@@ -1395,7 +1395,7 @@ className="w-full rounded-xl h-12 border border-gray-300 px-3 py-2 text-sm"
             <Button
               onClick={handleGenerateRota}
               disabled={isGenerating }
-              className="bg-watney text-white hover:bg-watney/90"
+              className="bg-medicareLink text-white hover:bg-medicareLink/90"
             >
               {isGenerating ? (
                 <>
@@ -1457,7 +1457,7 @@ className="w-full rounded-xl h-12 border border-gray-300 px-3 py-2 text-sm"
             <Button
               onClick={handleAssignCarer}
               disabled={isAssigning}
-              className="bg-watney text-white hover:bg-watney/90"
+              className="bg-medicareLink text-white hover:bg-medicareLink/90"
             >
               {isAssigning ? (
                 <>

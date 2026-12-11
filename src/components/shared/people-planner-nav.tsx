@@ -86,7 +86,7 @@ export function PeoplePlannerNav() {
         <div className="flex h-16 items-center justify-between px-4">
           <Link
             to="/dashboard"
-            className="flex items-center gap-2 text-sm font-medium hover:text-watney"
+            className="flex items-center gap-2 text-sm font-medium hover:text-medicareLink"
           >
             <ArrowLeft className="h-4 w-4" />
             Back
@@ -95,7 +95,7 @@ export function PeoplePlannerNav() {
       )}
 
       <div className="flex items-center justify-center px-4 py-2">
-        <img src={logo} className="w-24" />
+        <img src={logo} className="w-48" />
       </div>
 
       <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-3">
@@ -105,7 +105,7 @@ export function PeoplePlannerNav() {
               <>
                 <button
                   onClick={() => toggleSubmenu(item.label)}
-                  className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-watney/10 hover:text-watney"
+                  className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-medicareLink/10 hover:text-medicareLink"
                 >
                   <div className="flex items-center gap-3">
                     <item.icon className="h-5 w-5" />
@@ -125,7 +125,7 @@ export function PeoplePlannerNav() {
                         key={subItem.label}
                         to={subItem.href}
                         onClick={() => setSidebarOpen(false)}
-                        className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-gray-600 transition-colors hover:bg-watney/10 hover:text-watney"
+                        className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-gray-600 transition-colors hover:bg-medicareLink/10 hover:text-medicareLink"
                       >
                         <subItem.icon className="h-4 w-4" />
                         <span>{subItem.label}</span>
@@ -138,7 +138,7 @@ export function PeoplePlannerNav() {
               <Link
                 to={item.href}
                 onClick={() => setSidebarOpen(false)}
-                className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-watney/10 hover:text-watney"
+                className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-medicareLink/10 hover:text-medicareLink"
               >
                 <item.icon className="h-5 w-5" />
                 <span>{item.label}</span>

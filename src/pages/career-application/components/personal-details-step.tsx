@@ -566,7 +566,7 @@ export function PersonalDetailsStep({
                         name="shareCode"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-watney">
+                            <FormLabel className="text-medicareLink">
                               <div>
                                 
                               Please give your Share Code:
@@ -613,21 +613,21 @@ export function PersonalDetailsStep({
     type="button"
     variant="outline"
     onClick={handleBack}
-    className="bg-watney text-lg text-white hover:bg-watney/90 w-full sm:w-auto"
+    className="bg-medicareLink text-lg text-white hover:bg-medicareLink/90 w-full sm:w-auto"
   >
     Back
   </Button>
 
   <Button
     onClick={() => saveAndLogout()}
-    className="bg-watney text-white hover:bg-watney/90 w-full sm:w-auto"
+    className="bg-medicareLink text-white hover:bg-medicareLink/90 w-full sm:w-auto"
   >
     Save And Exit
   </Button>
 
   <Button
     type="submit"
-    className="bg-watney text-lg text-white hover:bg-watney/90 w-full sm:w-auto"
+    className="bg-medicareLink text-lg text-white hover:bg-medicareLink/90 w-full sm:w-auto"
   >
     Save And Next
   </Button>

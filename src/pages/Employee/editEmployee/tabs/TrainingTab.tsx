@@ -389,7 +389,7 @@ const TrainingTab: React.FC = () => {
             type="button"
             size="sm"
             onClick={openDialog}
-            className="flex items-center gap-2 bg-watney text-white hover:bg-watney/90"
+            className="flex items-center gap-2 bg-medicareLink text-white hover:bg-medicareLink/90"
           >
             <Plus className="h-4 w-4" /> Assign Training
           </Button>
@@ -411,7 +411,7 @@ const TrainingTab: React.FC = () => {
               {loading ? (
                 <TableRow>
                   <TableCell colSpan={5} className="h-24 text-center">
-                    <BlinkingDots size="large" color="bg-watney" />
+                    <BlinkingDots size="large" color="bg-medicareLink" />
                   </TableCell>
                 </TableRow>
               ) : sortedTrainings.length > 0 ? (
@@ -611,7 +611,7 @@ const TrainingTab: React.FC = () => {
               <Button
                 onClick={handleSave}
                 disabled={!formData.assignedDate}
-                className="bg-watney text-white hover:bg-watney/90"
+                className="bg-medicareLink text-white hover:bg-medicareLink/90"
               >
                 Assign Training
               </Button>

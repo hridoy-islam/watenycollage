@@ -157,7 +157,7 @@ export function TopControls({
             <div className="h-[21px]" />
             <Button
               variant="default"
-              className="flex h-[36px] items-center gap-1 bg-watney px-6 text-xs font-medium text-white shadow-sm hover:bg-watney/90"
+              className="flex h-[36px] items-center gap-1 bg-medicareLink px-6 text-xs font-medium text-white shadow-sm hover:bg-medicareLink/90"
               onClick={() => onScheduleClick()}
             >
               Add Schedule

@@ -111,7 +111,7 @@ const NoteTab: React.FC<NoteTabProps> = ({
         <Button
           type="button"
           onClick={addNote}
-          className="bg-watney text-white hover:bg-watney/90"
+          className="bg-medicareLink text-white hover:bg-medicareLink/90"
         >
           Add Note
         </Button>

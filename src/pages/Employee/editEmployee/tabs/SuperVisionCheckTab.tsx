@@ -420,7 +420,7 @@ function SupervisionTab() {
       await fetchSupervisionData();
       toast({
         title: 'Supervision scheduled successfully',
-        className: 'bg-watney text-white'
+        className: 'bg-medicareLink text-white'
       });
       setShowScheduleModal(false);
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -458,7 +458,7 @@ function SupervisionTab() {
       await fetchSupervisionData();
       toast({
         title: 'Supervision marked as completed',
-        className: 'bg-watney text-white'
+        className: 'bg-medicareLink text-white'
       });
       setShowCompleteModal(false);
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -594,7 +594,7 @@ function SupervisionTab() {
         title: isClosed
           ? 'Supervision reopened successfully!'
           : 'Supervision closed successfully!',
-        className: 'bg-watney text-white'
+        className: 'bg-medicareLink text-white'
       });
       setShowToggleConfirm(false);
     } catch (err: any) {
@@ -650,7 +650,7 @@ function SupervisionTab() {
       await fetchSupervisionData();
       toast({
         title: 'Log document updated successfully!',
-        className: 'bg-watney text-white'
+        className: 'bg-medicareLink text-white'
       });
       setShowEditLogModal(false);
     } catch (err: any) {
@@ -715,7 +715,7 @@ function SupervisionTab() {
         </p>
         <Button
           onClick={() => handleForceDownload(previewUrl)}
-          className="bg-watney text-white hover:bg-watney/90"
+          className="bg-medicareLink text-white hover:bg-medicareLink/90"
         >
           <Download className="mr-2 h-4 w-4" /> Download to View
         </Button>
@@ -729,7 +729,7 @@ function SupervisionTab() {
   if (isLoading) {
     return (
       <div className="flex h-64 w-full items-center justify-center">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }
@@ -824,7 +824,7 @@ function SupervisionTab() {
         <div className="lg:col-span-1">
           <div className="h-auto rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
             <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-black">
-              <Users className="h-5 w-5 text-watney" />
+              <Users className="h-5 w-5 text-medicareLink" />
               Supervision Status
             </h2>
             <div className="space-y-6">
@@ -880,7 +880,7 @@ function SupervisionTab() {
                 <Button
                   onClick={handleOpenSchedule}
                   disabled={leaverData.length > 0 || isClosed}
-                  className="w-full bg-watney text-white hover:bg-watney/90"
+                  className="w-full bg-medicareLink text-white hover:bg-medicareLink/90"
                 >
                   <CalendarClock className="mr-2 h-4 w-4" />
                   {scheduledDate
@@ -929,7 +929,7 @@ function SupervisionTab() {
         <div className="lg:col-span-2">
           <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
             <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold text-black">
-              <History className="h-5 w-5 text-watney" />
+              <History className="h-5 w-5 text-medicareLink" />
               History Log
             </h2>
             <div className="overflow-hidden rounded-md border border-gray-100">
@@ -1063,7 +1063,7 @@ function SupervisionTab() {
                 selected={inputDate}
                 onChange={(date) => setInputDate(date)}
                 dateFormat="dd-MM-yyyy"
-                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-watney focus:outline-none focus:ring-2 focus:ring-watney"
+                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-medicareLink focus:outline-none focus:ring-2 focus:ring-medicareLink"
                 placeholderText="Select date..."
                 // minDate={new Date()}
                 showYearDropdown
@@ -1113,7 +1113,7 @@ function SupervisionTab() {
               Cancel
             </Button>
             <Button
-              className="bg-watney text-white hover:bg-watney/90"
+              className="bg-medicareLink text-white hover:bg-medicareLink/90"
               onClick={submitSchedule}
               disabled={!inputDate || isSubmitting || isUploading}
             >
@@ -1139,7 +1139,7 @@ function SupervisionTab() {
                 selected={inputDate}
                 onChange={(date) => setInputDate(date)}
                 dateFormat="dd-MM-yyyy"
-                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-watney focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-medicareLink focus:outline-none focus:ring-2 focus:ring-blue-500"
                 placeholderText="Select date..."
                 showMonthDropdown
                 showYearDropdown
@@ -1268,7 +1268,7 @@ function SupervisionTab() {
                     selected={editScheduledDate}
                     onChange={(date) => setEditScheduledDate(date)}
                     dateFormat="dd-MM-yyyy"
-                    className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-watney focus:outline-none focus:ring-2 focus:ring-watney"
+                    className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-medicareLink focus:outline-none focus:ring-2 focus:ring-medicareLink"
                     placeholderText="Select date..."
                     showYearDropdown
                     dropdownMode="select"
@@ -1283,7 +1283,7 @@ function SupervisionTab() {
                     selected={editCompletionDate}
                     onChange={(date) => setEditCompletionDate(date)}
                     dateFormat="dd-MM-yyyy"
-                    className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-watney focus:outline-none focus:ring-2 focus:ring-watney"
+                    className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-medicareLink focus:outline-none focus:ring-2 focus:ring-medicareLink"
                     placeholderText="Select date..."
                     showYearDropdown
                     dropdownMode="select"
@@ -1304,7 +1304,7 @@ function SupervisionTab() {
                   value={editNote}
                   onChange={(e) => setEditNote(e.target.value)}
                   rows={3}
-                  className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-watney focus:outline-none focus:ring-2 focus:ring-watney"
+                  className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-medicareLink focus:outline-none focus:ring-2 focus:ring-medicareLink"
                   placeholder="Add a note..."
                 />
               </div>
@@ -1459,7 +1459,7 @@ function SupervisionTab() {
               Cancel
             </Button>
             <Button
-              className="bg-watney text-white hover:bg-watney/90"
+              className="bg-medicareLink text-white hover:bg-medicareLink/90"
               onClick={handleSubmitEditLog}
               disabled={isEditLogSubmitting || isUploading}
             >
@@ -1517,7 +1517,7 @@ function SupervisionTab() {
             <div className="flex items-center gap-3">
               <Button
                 onClick={() => previewUrl && handleForceDownload(previewUrl)}
-                className="bg-watney text-white shadow-sm hover:bg-watney/90"
+                className="bg-medicareLink text-white shadow-sm hover:bg-medicareLink/90"
                 size="sm"
               >
                 <Download className="mr-2 h-4 w-4" /> Download

@@ -95,7 +95,7 @@ export default function ServiceUserAssessmentPage() {
               onChange={(e) => setSearchTerm(e.target.value)}
             />
             <Button
-              className="bg-watney text-white hover:bg-watney/90"
+              className="bg-medicareLink text-white hover:bg-medicareLink/90"
               onClick={handleSearch}
             >
               <Search className="h-4 w-4" />
@@ -104,7 +104,7 @@ export default function ServiceUserAssessmentPage() {
           </div>
         </div>
         <Button
-          className="flex gap-2 bg-watney text-white hover:bg-watney/90"
+          className="flex gap-2 bg-medicareLink text-white hover:bg-medicareLink/90"
           onClick={() => navigate('create')}
           disabled={loading}
         >
@@ -127,7 +127,7 @@ export default function ServiceUserAssessmentPage() {
           {loading ? (
             <TableRow>
               <TableCell colSpan={6} className="py-4 text-center">
-                <BlinkingDots size="large" color="bg-watney" />
+                <BlinkingDots size="large" color="bg-medicareLink" />
               </TableCell>
             </TableRow>
           ) : assessments.length === 0 ? (
@@ -163,7 +163,7 @@ export default function ServiceUserAssessmentPage() {
                       <Button
                       size={'sm'}
                         onClick={() => handleMakeServiceUser(assessment._id)}
-                        className="bg-watney h-9 rounded-md text-white hover:bg-watney/90"
+                        className="bg-medicareLink h-9 rounded-md text-white hover:bg-medicareLink/90"
                         title="Create a service user from this assessment"
                       >
                         Make Service User
@@ -173,7 +173,7 @@ export default function ServiceUserAssessmentPage() {
                       variant="ghost"
                       size="icon"
                       onClick={() => navigate(`${assessment._id}`)}
-                      className="bg-watney text-white hover:bg-watney/90"
+                      className="bg-medicareLink text-white hover:bg-medicareLink/90"
                       title="View details"
                     >
                       <Eye className="h-4 w-4" />

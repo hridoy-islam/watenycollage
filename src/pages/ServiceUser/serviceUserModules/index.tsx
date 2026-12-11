@@ -185,7 +185,7 @@ const ServiceUserModulePage = () => {
                 >
                   <div className="flex items-start justify-between">
                     <div className="flex flex-row items-center gap-4">
-                      <div className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-gray-50 text-theme transition-colors duration-300 group-hover:bg-watney group-hover:text-white">
+                      <div className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-gray-50 text-theme transition-colors duration-300 group-hover:bg-medicareLink group-hover:text-white">
                         <IconComponent className="h-6 w-6" />
                       </div>
                       

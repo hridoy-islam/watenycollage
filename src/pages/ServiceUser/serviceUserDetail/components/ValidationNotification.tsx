@@ -155,7 +155,7 @@ export const ValidationNotification: React.FC<ValidationNotificationProps> = ({
           return (
             <div
               key={tabId}
-              className={`group cursor-pointer rounded-md border px-2 py-1 transition-all duration-200 hover:border-watney ${
+              className={`group cursor-pointer rounded-md border px-2 py-1 transition-all duration-200 hover:border-medicareLink ${
                 isInvalid ? 'border-red-300' : 'border-gray-300'
               }`}
               onClick={() => onTabClick(tabId)}
@@ -171,7 +171,7 @@ export const ValidationNotification: React.FC<ValidationNotificationProps> = ({
                     </span>
                   )}
                 </div>
-                <ChevronRight className="h-4 w-4 text-watney transition-transform group-hover:translate-x-1" />
+                <ChevronRight className="h-4 w-4 text-medicareLink transition-transform group-hover:translate-x-1" />
               </div>
             </div>
           );
@@ -179,48 +179,48 @@ export const ValidationNotification: React.FC<ValidationNotificationProps> = ({
 
         {/* Additional static items */}
         <div
-          className="group cursor-pointer rounded-md border border-gray-300 px-2 py-1 transition-all duration-200 hover:border-watney"
+          className="group cursor-pointer rounded-md border border-gray-300 px-2 py-1 transition-all duration-200 hover:border-medicareLink"
           onClick={() => navigate(`schedule`)}
         >
           <div className="flex items-center justify-between">
             <span className="text-sm font-medium text-black">Schedule</span>
-            <ChevronRight className="h-4 w-4 text-watney transition-transform group-hover:translate-x-1" />
+            <ChevronRight className="h-4 w-4 text-medicareLink transition-transform group-hover:translate-x-1" />
           </div>
         </div>
         {/* <div
-          className="group cursor-pointer rounded-md border border-gray-300 px-2 py-1 transition-all duration-200 hover:border-watney"
+          className="group cursor-pointer rounded-md border border-gray-300 px-2 py-1 transition-all duration-200 hover:border-medicareLink"
           onClick={() => navigate(`needs`)}
         >
           <div className="flex items-center justify-between">
             <span className="text-sm font-medium text-black">Needs</span>
-            <ChevronRight className="h-4 w-4 text-watney transition-transform group-hover:translate-x-1" />
+            <ChevronRight className="h-4 w-4 text-medicareLink transition-transform group-hover:translate-x-1" />
           </div>
         </div> */}
         <div
-          className="group cursor-pointer rounded-md border border-gray-300 px-2 py-1 transition-all duration-200 hover:border-watney"
+          className="group cursor-pointer rounded-md border border-gray-300 px-2 py-1 transition-all duration-200 hover:border-medicareLink"
           onClick={() => navigate(`emergency-contracts`)}
         >
           <div className="flex items-center justify-between">
             <span className="text-sm font-medium text-black">Emergency Contracts</span>
-            <ChevronRight className="h-4 w-4 text-watney transition-transform group-hover:translate-x-1" />
+            <ChevronRight className="h-4 w-4 text-medicareLink transition-transform group-hover:translate-x-1" />
           </div>
         </div>
         <div
-          className="group cursor-pointer rounded-md border border-gray-300 px-2 py-1 transition-all duration-200 hover:border-watney"
+          className="group cursor-pointer rounded-md border border-gray-300 px-2 py-1 transition-all duration-200 hover:border-medicareLink"
           onClick={() => navigate(`#`)}
         >
           <div className="flex items-center justify-between">
             <span className="text-sm font-medium text-black">Funder</span>
-            <ChevronRight className="h-4 w-4 text-watney transition-transform group-hover:translate-x-1" />
+            <ChevronRight className="h-4 w-4 text-medicareLink transition-transform group-hover:translate-x-1" />
           </div>
         </div>
         <div
-          className="group cursor-pointer rounded-md border border-gray-300 px-2 py-1 transition-all duration-200 hover:border-watney"
+          className="group cursor-pointer rounded-md border border-gray-300 px-2 py-1 transition-all duration-200 hover:border-medicareLink"
           onClick={() => navigate(`planner`)}
         >
           <div className="flex items-center justify-between">
             <span className="text-sm font-medium text-black">Call Time</span>
-            <ChevronRight className="h-4 w-4 text-watney transition-transform group-hover:translate-x-1" />
+            <ChevronRight className="h-4 w-4 text-medicareLink transition-transform group-hover:translate-x-1" />
           </div>
         </div>
         
@@ -231,13 +231,13 @@ export const ValidationNotification: React.FC<ValidationNotificationProps> = ({
               // Expandable menu item
               <>
                 <div
-                  className="group cursor-pointer rounded-md border border-gray-300 px-2 py-1 transition-all duration-200 hover:border-watney"
+                  className="group cursor-pointer rounded-md border border-gray-300 px-2 py-1 transition-all duration-200 hover:border-medicareLink"
                   onClick={() => toggleMenu(item.id)}
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-medium text-black">{item.label}</span>
                     <ChevronDown 
-                      className={`h-4 w-4 text-watney transition-transform duration-200 ${
+                      className={`h-4 w-4 text-medicareLink transition-transform duration-200 ${
                         expandedMenus[item.id] ? 'rotate-180' : ''
                       }`}
                     />
@@ -250,7 +250,7 @@ export const ValidationNotification: React.FC<ValidationNotificationProps> = ({
                     {item.subItems.map((subItem) => (
                       <div
                         key={subItem.id}
-                        className="group cursor-pointer rounded-md border border-gray-300 px-2 py-1 transition-all duration-200 hover:border-watney"
+                        className="group cursor-pointer rounded-md border border-gray-300 px-2 py-1 transition-all duration-200 hover:border-medicareLink"
                         onClick={() => {
                           if (subItem.tabId) onTabClick(subItem.tabId);
                           else navigate(`${subItem.path}`);
@@ -258,7 +258,7 @@ export const ValidationNotification: React.FC<ValidationNotificationProps> = ({
                       >
                         <div className="flex items-center justify-between">
                           <span className="text-sm font-medium text-black">{subItem.label}</span>
-                          <ChevronRight className="h-4 w-4 text-watney transition-transform group-hover:translate-x-1" />
+                          <ChevronRight className="h-4 w-4 text-medicareLink transition-transform group-hover:translate-x-1" />
                         </div>
                       </div>
                     ))}
@@ -268,12 +268,12 @@ export const ValidationNotification: React.FC<ValidationNotificationProps> = ({
             ) : (
               // Non-expandable menu item
               <div
-                className="group cursor-pointer rounded-md border border-gray-300 px-2 py-1 transition-all duration-200 hover:border-watney"
+                className="group cursor-pointer rounded-md border border-gray-300 px-2 py-1 transition-all duration-200 hover:border-medicareLink"
                 onClick={() => navigate(`${item.path}`)}
               >
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-medium text-black">{item.label}</span>
-                  <ChevronRight className="h-4 w-4 text-watney transition-transform group-hover:translate-x-1" />
+                  <ChevronRight className="h-4 w-4 text-medicareLink transition-transform group-hover:translate-x-1" />
                 </div>
               </div>
             )}
@@ -281,12 +281,12 @@ export const ValidationNotification: React.FC<ValidationNotificationProps> = ({
         ))}
 
         <div
-          className="group cursor-pointer rounded-md border border-gray-300 px-2 py-1 transition-all duration-200 hover:border-watney"
+          className="group cursor-pointer rounded-md border border-gray-300 px-2 py-1 transition-all duration-200 hover:border-medicareLink"
           onClick={() => onTabClick('settings')}
         >
           <div className="flex items-center justify-between">
             <span className="text-sm font-medium text-black">Settings</span>
-            <ChevronRight className="h-4 w-4 text-watney transition-transform group-hover:translate-x-1" />
+            <ChevronRight className="h-4 w-4 text-medicareLink transition-transform group-hover:translate-x-1" />
           </div>
         </div>
 
@@ -299,7 +299,7 @@ export const ValidationNotification: React.FC<ValidationNotificationProps> = ({
           return (
             <div
               key={tabId}
-              className={`group cursor-pointer rounded-md border px-2 py-1 transition-all duration-200 hover:border-watney ${
+              className={`group cursor-pointer rounded-md border px-2 py-1 transition-all duration-200 hover:border-medicareLink ${
                 isInvalid ? 'border-red-300' : 'border-gray-300'
               }`}
               onClick={() => onTabClick(tabId)}
@@ -315,7 +315,7 @@ export const ValidationNotification: React.FC<ValidationNotificationProps> = ({
                     </span>
                   )}
                 </div>
-                <ChevronRight className="h-4 w-4 text-watney transition-transform group-hover:translate-x-1" />
+                <ChevronRight className="h-4 w-4 text-medicareLink transition-transform group-hover:translate-x-1" />
               </div>
             </div>
           );

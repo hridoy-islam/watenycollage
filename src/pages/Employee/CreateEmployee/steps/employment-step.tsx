@@ -699,7 +699,7 @@ export function EmploymentStep({
                             responsibilities: '',
                           })
                         }
-                        className="bg-watney text-white hover:bg-watney/90"
+                        className="bg-medicareLink text-white hover:bg-medicareLink/90"
                       >
                         Add More Experiance
                       </Button>
@@ -799,7 +799,7 @@ export function EmploymentStep({
                     <Button
                       type="button"
                       variant="outline"
-                      className="bg-watney text-white hover:bg-watney/90"
+                      className="bg-medicareLink text-white hover:bg-medicareLink/90"
                       onClick={() => {
                         if (showFullForm) {
                           setShowFullForm(false);
@@ -812,7 +812,7 @@ export function EmploymentStep({
                     </Button>
                     <Button
                       type="submit"
-                      className="bg-watney text-white hover:bg-watney/90"
+                      className="bg-medicareLink text-white hover:bg-medicareLink/90"
                     >
                       Next
                     </Button>

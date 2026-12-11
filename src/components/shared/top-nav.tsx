@@ -71,12 +71,12 @@ export function TopNav() {
       <div className="flex h-16 items-center justify-center pt-4">
         {isCompleted ? (
           <Link to="/dashboard" className="flex items-center space-x-4">
-            <img src={logo} className="w-36" />
+            <img src={logo} className="24" />
             <span className="text-lg font-semibold text-black"></span>
           </Link>
         ) : (
           <div className="flex items-center space-x-4">
-            <img src={logo} className="w-36" />
+            <img src={logo} className="w-24" />
             <span className="text-lg font-semibold text-black"></span>
           </div>
         )}
@@ -94,7 +94,7 @@ export function TopNav() {
                     onClick={() => toggleSubMenu(item.label)}
                     className={cn(
                       'flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
-                      'text-gray-700 hover:bg-watney/10 hover:text-watney'
+                      'text-gray-700 hover:bg-medicareLink/10 hover:text-medicareLink'
                     )}
                   >
                     <div className="flex items-center gap-3">
@@ -109,7 +109,7 @@ export function TopNav() {
                     />
                   </button>
                   {isExpanded && (
-                    <div className="ml-4 mt-1 space-y-1 border-l-2 border-watney/20 pl-3">
+                    <div className="ml-4 mt-1 space-y-1 border-l-2 border-medicareLink/20 pl-3">
                       {item.subItems.map((sub) => (
                         <Link
                           key={sub.label}
@@ -118,8 +118,8 @@ export function TopNav() {
                           className={cn(
                             'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
                             isActive(sub.href)
-                              ? 'bg-watney text-white'
-                              : 'text-gray-600 hover:bg-watney/10 hover:text-watney'
+                              ? 'bg-medicareLink text-white'
+                              : 'text-gray-600 hover:bg-medicareLink/10 hover:text-medicareLink'
                           )}
                         >
                           <sub.icon className="h-4 w-4" />
@@ -140,8 +140,8 @@ export function TopNav() {
                 className={cn(
                   'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
                   isActive(item.href)
-                    ? 'bg-watney text-white'
-                    : 'text-gray-700 hover:bg-watney/10 hover:text-watney'
+                    ? 'bg-medicareLink text-white'
+                    : 'text-gray-700 hover:bg-medicareLink/10 hover:text-medicareLink'
                 )}
               >
                 <item.icon className="h-5 w-5" />

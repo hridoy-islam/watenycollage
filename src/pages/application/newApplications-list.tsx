@@ -82,7 +82,7 @@ export default function NewApplicationListPage() {
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-semibold">New Applications</h1>
         <Button
-          className="bg-watney text-white hover:bg-watney/90 "
+          className="bg-medicareLink text-white hover:bg-medicareLink/90 "
           onClick={() => navigate('/dashboard')}
         >
           {' '}
@@ -162,7 +162,7 @@ export default function NewApplicationListPage() {
                     <PDFGenerator application={application} /> */}
 
                     <div
-                      className="cursor-pointer rounded-sm border border-gray-200 bg-white p-1 hover:bg-watney hover:text-white"
+                      className="cursor-pointer rounded-sm border border-gray-200 bg-white p-1 hover:bg-medicareLink hover:text-white"
                       onClick={() =>
                         navigate(`/dashboard/recruitment/applications/${application._id}`)
                       }

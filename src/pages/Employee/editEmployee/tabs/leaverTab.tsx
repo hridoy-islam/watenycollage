@@ -401,7 +401,7 @@ terminationDate: new Date(
                         href={doc}
                         target="_blank"
                         rel="noreferrer"
-                        className="flex w-fit items-center gap-1.5 rounded-md border border-gray-200 bg-white px-3 py-1.5 text-watney shadow-sm hover:underline"
+                        className="flex w-fit items-center gap-1.5 rounded-md border border-gray-200 bg-white px-3 py-1.5 text-medicareLink shadow-sm hover:underline"
                       >
                         <FileText className="h-4 w-4" /> 
                         {/* <--- Displays the extracted file name here */}
@@ -476,7 +476,7 @@ terminationDate: new Date(
                 onChange={(date: Date) =>
                   setLeaverForm((prev) => ({ ...prev, terminationDate: date }))
                 }
-                className="flex h-10 w-full rounded-md border border-gray-300 bg-transparent px-3 py-2 text-sm placeholder:text-black focus:border-transparent focus:outline-none focus:ring-2 focus:ring-watney"
+                className="flex h-10 w-full rounded-md border border-gray-300 bg-transparent px-3 py-2 text-sm placeholder:text-black focus:border-transparent focus:outline-none focus:ring-2 focus:ring-medicareLink"
                 placeholderText="Select termination date"
                 dateFormat="dd-MM-yyyy"
               />
@@ -495,7 +495,7 @@ terminationDate: new Date(
                 </span>
               </Label>
               <textarea
-                className="flex min-h-[80px] w-full rounded-md border border-gray-300 bg-transparent px-3 py-2 text-sm placeholder:text-black focus:border-transparent focus:outline-none focus:ring-2 focus:ring-watney"
+                className="flex min-h-[80px] w-full rounded-md border border-gray-300 bg-transparent px-3 py-2 text-sm placeholder:text-black focus:border-transparent focus:outline-none focus:ring-2 focus:ring-medicareLink"
                 placeholder="Enter any additional notes..."
                 value={leaverForm.note}
                 onChange={(e) =>
@@ -519,7 +519,7 @@ terminationDate: new Date(
                 className={cn(
                   'relative flex flex-col items-center justify-center rounded-xl border-2 border-dashed p-6 transition-all',
                   isUploading
-                    ? 'border-watney bg-watney/5'
+                    ? 'border-medicareLink bg-medicareLink/5'
                     : formErrors.uploadedFiles
                       ? 'border-red-500 bg-red-50 hover:bg-red-100/50'
                       : 'border-gray-300 bg-gray-50 hover:border-gray-400 hover:bg-gray-100/80'
@@ -535,8 +535,8 @@ terminationDate: new Date(
                 />
                 {isUploading ? (
                   <div className="flex flex-col items-center gap-3">
-                    <div className="h-6 w-6 animate-spin rounded-full border-2 border-watney border-t-transparent"></div>
-                    <p className="text-sm font-medium text-watney">
+                    <div className="h-6 w-6 animate-spin rounded-full border-2 border-medicareLink border-t-transparent"></div>
+                    <p className="text-sm font-medium text-medicareLink">
                       Uploading files...
                     </p>
                   </div>
@@ -589,7 +589,7 @@ terminationDate: new Date(
                         className="flex items-center justify-between rounded-md border border-gray-200 bg-white px-3 py-2 text-sm shadow-sm"
                       >
                         <div className="flex items-center gap-2 overflow-hidden">
-                          <FileText className="h-4 w-4 flex-shrink-0 text-watney" />
+                          <FileText className="h-4 w-4 flex-shrink-0 text-medicareLink" />
                           <span className="truncate font-medium text-black">
                             {file.name}
                           </span>

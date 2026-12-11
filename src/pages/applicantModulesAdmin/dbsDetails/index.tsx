@@ -63,7 +63,7 @@ export default function AdminDBSDetails() {
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }
@@ -110,7 +110,7 @@ export default function AdminDBSDetails() {
         <CardHeader className="border-b border-gray-200 pb-6">
           <div className="flex items-center justify-between">
             <div>
-              <CardTitle className="text-2xl font-bold text-watney">
+              <CardTitle className="text-2xl font-bold text-medicareLink">
                 DBS Certificate Details
               </CardTitle>
               {/* <CardDescription>
@@ -192,7 +192,7 @@ export default function AdminDBSDetails() {
                 DBS Document
               </p>
               <Button
-                className="bg-watney text-white hover:bg-watney/90"
+                className="bg-medicareLink text-white hover:bg-medicareLink/90"
                 disabled={!dbsDetails.dbsDocumentUrl}
                 onClick={() => {
                   if (dbsDetails.dbsDocumentUrl) {

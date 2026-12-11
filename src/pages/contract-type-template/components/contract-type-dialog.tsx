@@ -69,8 +69,8 @@ const EXAMPLE_VALUES: Record<string, string> = {
   availableFromDate: '2025-09-15',
   applicationDate: '2025-09-01',
   jobTitle: 'Senior Care Assistant',
-  admin: 'Care Square',
-  adminEmail: 'info@caresquare.org.uk',
+  admin: 'Medicare Link',
+  adminEmail: 'info@medicarelink.co.uk',
   userSignature: '[userSignature] Represents the applicant signature',
   todayDate: '2025-06-01 Represents the current date',
   'signature id="1"': '[signature id="1"] Represents the officer signature with ID 1',
@@ -276,7 +276,7 @@ export function ContractTypeDialog({
                 </Button>
                 <Button
                   type="submit"
-                  className="bg-watney text-white hover:bg-watney/90"
+                  className="bg-medicareLink text-white hover:bg-medicareLink/90"
                 >
                   {initialData ? 'Update Contract Type' : 'Save Contract Type'}
                 </Button>

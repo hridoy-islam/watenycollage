@@ -250,7 +250,7 @@ export default function ServicePlannerPage() {
   if (loadingUser && !currentUser) {
     return (
       <div className="flex h-[calc(100vh-14vh)] w-full items-center justify-center">
-        <BlinkingDots size="large" color="bg-watney" />
+        <BlinkingDots size="large" color="bg-medicareLink" />
       </div>
     );
   }

@@ -82,7 +82,7 @@ export default function CompanyTrainingPage() {
             <Button
               onClick={handleSearch}
               size="sm"
-              className="bg-watney hover:bg-watney/90 min-w-[100px] border-none text-white"
+              className="bg-medicareLink hover:bg-medicareLink/90 min-w-[100px] border-none text-white"
             >
               Search
             </Button>
@@ -90,7 +90,7 @@ export default function CompanyTrainingPage() {
         </div>
         {canCreate('hr', 'settings') && (
           <Button
-            className="bg-watney hover:bg-watney/90 text-white"
+            className="bg-medicareLink hover:bg-medicareLink/90 text-white"
             size={'sm'}
             onClick={() => {
               navigate(`create-training`);
@@ -105,7 +105,7 @@ export default function CompanyTrainingPage() {
       <div className="">
         {initialLoading ? (
           <div className="flex justify-center py-6">
-            <BlinkingDots size="large" color="bg-watney" />
+            <BlinkingDots size="large" color="bg-medicareLink" />
           </div>
         ) : training.length === 0 ? (
           <div className="flex justify-center py-6 text-black">
@@ -134,7 +134,7 @@ export default function CompanyTrainingPage() {
                     {canEdit('hr', 'settings') && (
                       <Button
                         variant="ghost"
-                        className="bg-watney hover:bg-watney/90 border-none text-white"
+                        className="bg-medicareLink hover:bg-medicareLink/90 border-none text-white"
                         size="icon"
                         onClick={() => {
                           navigate(`edit-training/${training._id}`);

@@ -5,7 +5,7 @@ import moment from '@/lib/moment-setup';
 
 const SectionHeader = ({ icon: Icon, title }: { icon: any; title: string }) => (
   <div className="flex items-center gap-2 border-b border-gray-200 bg-gray-50/80 px-4 py-3">
-    <Icon className="h-4 w-4 text-watney" />
+    <Icon className="h-4 w-4 text-medicareLink" />
     <h3 className="text-sm font-bold uppercase tracking-wide text-black">{title}</h3>
   </div>
 );
@@ -14,7 +14,7 @@ const FormRow = ({ label, children, isSaving }: { label: string; children: React
   <div className="group flex flex-col border-b border-gray-100 last:border-0 sm:flex-row">
     <div className="flex items-center justify-between bg-gray-50/30 px-4 py-3 sm:w-1/3 lg:w-2/5 xl:w-1/3">
       <span className="text-sm font-medium text-black">{label}</span>
-      {isSaving && <Loader2 className="h-3.5 w-3.5 animate-spin text-watney" />}
+      {isSaving && <Loader2 className="h-3.5 w-3.5 animate-spin text-medicareLink" />}
     </div>
     <div className="flex items-center bg-white px-4 py-2 sm:w-2/3 lg:w-3/5 xl:w-2/3">
       <div className="w-full">{children}</div>

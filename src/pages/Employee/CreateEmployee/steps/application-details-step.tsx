@@ -404,7 +404,7 @@ export function ApplicationDetailsStep({
                       type="button"
                       size="sm"
                       variant="outline"
-                      className="bg-watney hover:bg-watney/90"
+                      className="bg-medicareLink hover:bg-medicareLink/90"
                       onClick={() => {
                         const days = [
                           'monday',
@@ -562,13 +562,13 @@ export function ApplicationDetailsStep({
                 type="button"
                 variant="outline"
                 onClick={handleBack}
-                className="bg-watney text-white hover:bg-watney/90"
+                className="bg-medicareLink text-white hover:bg-medicareLink/90"
               >
                 Back
               </Button>
               <Button
                 type="submit"
-                className="bg-watney text-white hover:bg-watney/90"
+                className="bg-medicareLink text-white hover:bg-medicareLink/90"
               >
                 Next
               </Button>

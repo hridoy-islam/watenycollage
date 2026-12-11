@@ -125,7 +125,7 @@ const InductionExpiryPage = () => {
         <div className="">
           {loading ? (
             <div className="flex h-64 items-center justify-center">
-              <BlinkingDots size="large" color="bg-watney" />
+              <BlinkingDots size="large" color="bg-medicareLink" />
             </div>
           ) : (
             <div className="overflow-hidden rounded-lg border border-gray-100">
@@ -195,7 +195,7 @@ const InductionExpiryPage = () => {
                               e.stopPropagation(); // Prevent row click
                               handleEmployeeClick(emp._id);
                             }}
-                            className="bg-watney text-white hover:bg-watney/90"
+                            className="bg-medicareLink text-white hover:bg-medicareLink/90"
                           >
                             Set Induction
                           </Button>
