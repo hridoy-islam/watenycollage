@@ -1,6 +1,7 @@
 import React from 'react';
 import moment from 'moment';
 import { Award } from 'lucide-react';
+import DocumentLink from '../../components/DocumentLink';
 import { Badge } from '@/components/ui/badge';
 
 interface AssignmentContentProps {
@@ -73,6 +74,9 @@ export const AssignmentContent: React.FC<AssignmentContentProps> = ({
   const assignmentDetails = getAssignmentDetails();
   const assignmentName = assignmentDetails.title;
   const assignmentContent = assignmentDetails.content;
+  const documentUrls: string[] =
+    assignmentSettings.find((s: any) => s._id.toString() === assignmentSettingId)
+      ?.assignmentDocumentUrls || [];
 
   return (
     <div className="border-b border-gray-200 bg-white p-4 w-full">
@@ -179,6 +183,20 @@ export const AssignmentContent: React.FC<AssignmentContentProps> = ({
                 __html: assignmentContent
               }}
             />
+          </div>
+        )}
+
+        {documentUrls.length > 0 && (
+          <div className="flex flex-wrap gap-2">
+            {documentUrls.map((url: string, i: number) => (
+              <DocumentLink
+                key={`${url}-${i}`}
+                url={url}
+                index={i}
+                withIcon
+                className="rounded-md border border-black px-3 py-1.5 text-xs font-medium text-black hover:bg-black hover:text-white sm:text-sm"
+              />
+            ))}
           </div>
         )}
       </div>
